@@ -1,0 +1,308 @@
+import { playAudio, stopAudio } from './audio.mjs';
+import { stories, wordTokens } from './stories.mjs';
+
+const paths = {
+  book: '<path d="M12 6.5C9 4.5 5.9 4 3 5v14c2.9-1 6-.5 9 1.5 3-2 6.1-2.5 9-1.5V5c-2.9-1-6-.5-9 1.5Zm0 0v14"/>',
+  pin: '<path d="M20 10c0 5-8 10.5-8 10.5S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  download: '<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+  shelf: '<rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="m16 5 3.5-1 4 15-3.5 1z"/>',
+  play: '<path d="M8 5v14l11-7-11-7Z" fill="currentColor"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+  sound: '<path d="M10 5 5.8 9H3v6h2.8l4.2 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>',
+  tap: '<path d="M8 13V6a1.5 1.5 0 0 1 3 0v5-1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v3.5c0 3-2 5.5-5 5.5h-2.5c-1.6 0-3.2-.8-4-2l-4-5a1.5 1.5 0 0 1 2.3-2L8 13Z"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+};
+
+function icon(name) {
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</svg>`;
+}
+
+for (const slot of document.querySelectorAll('[data-icon]')) slot.innerHTML = icon(slot.dataset.icon);
+
+const byId = (id) => document.getElementById(id);
+const library = byId('library');
+const reader = byId('reader');
+const title = byId('reader-title');
+const panel = byId('word-panel');
+const wordDetail = byId('word-detail');
+const closeWord = byId('close-word');
+const wordAnnouncement = byId('word-announcement');
+const narration = byId('narration');
+const audioError = byId('audio-error');
+const englishAudio = byId('english-audio');
+const spanishAudio = byId('spanish-audio');
+const textSize = byId('text-size');
+const startReading = byId('start-reading');
+const install = byId('install');
+const bundledApp = location.origin === 'https://appassets.androidplatform.net';
+
+let currentStory;
+let focusedWord;
+let selection;
+let activeAudio;
+let installPrompt;
+
+function preference(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(`bay-stories-${key}`);
+    localStorage.setItem(`bay-stories-${key}`, value);
+  } catch {
+    // The reader is usable in contexts where storage is disabled.
+  }
+}
+
+function applyTextSize(isLarge) {
+  reader.classList.toggle('large-text', isLarge);
+  textSize.setAttribute('aria-pressed', String(isLarge));
+}
+
+applyTextSize(preference('large-text') === 'true');
+textSize.addEventListener('click', () => {
+  const large = textSize.getAttribute('aria-pressed') === 'false';
+  applyTextSize(large);
+  preference('large-text', large);
+});
+
+function paintAudio(button, playing = false) {
+  const isStory = button === narration;
+  button.innerHTML = icon(playing ? 'stop' : isStory ? 'play' : 'sound');
+  button.setAttribute('aria-pressed', String(playing));
+  if (isStory) button.append(playing ? 'Stop audio' : 'Listen to story');
+}
+
+for (const button of [narration, englishAudio, spanishAudio]) paintAudio(button);
+
+function clearPlayback() {
+  stopAudio();
+  if (activeAudio) paintAudio(activeAudio.button);
+  activeAudio = undefined;
+  audioError.hidden = true;
+}
+
+async function toggleAudio(button, bank, key) {
+  const wasPlaying = activeAudio?.button === button;
+  clearPlayback();
+  if (wasPlaying) return;
+
+  const playback = { button };
+  activeAudio = playback;
+  paintAudio(button, true);
+  try {
+    await playAudio(bank, key, () => {
+      if (activeAudio === playback) clearPlayback();
+    });
+  } catch {
+    if (activeAudio !== playback) return;
+    clearPlayback();
+    audioError.textContent = 'Audio could not play. Tap the sound button to try again.';
+    audioError.hidden = false;
+  }
+}
+
+narration.addEventListener('click', () => toggleAudio(narration, 'english', currentStory.id));
+spanishAudio.addEventListener('click', () => toggleAudio(spanishAudio, 'spanish', selection.word.spanish));
+englishAudio.addEventListener('click', () => toggleAudio(englishAudio, 'english', selection.word.key));
+window.addEventListener('pagehide', clearPlayback);
+
+function setWordFocus(button) {
+  if (focusedWord) focusedWord.tabIndex = -1;
+  button.tabIndex = 0;
+  focusedWord = button;
+}
+
+function dismissWord(restoreFocus = false) {
+  if (!selection) return;
+  if (activeAudio?.button !== narration) clearPlayback();
+  selection.button.setAttribute('aria-pressed', 'false');
+  if (restoreFocus) selection.button.focus({ preventScroll: true });
+  selection = undefined;
+  panel.classList.remove('has-word');
+  reader.classList.remove('has-word');
+  byId('word-placeholder').hidden = false;
+  wordDetail.hidden = true;
+  closeWord.hidden = true;
+  wordAnnouncement.textContent = '';
+}
+
+closeWord.addEventListener('click', () => dismissWord(true));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !byId('install-dialog').open) dismissWord(true);
+});
+
+function showWord(word, button) {
+  dismissWord();
+  clearPlayback();
+  setWordFocus(button);
+  selection = { word, button };
+  button.setAttribute('aria-pressed', 'true');
+  byId('selected-word').textContent = word.text;
+  const phrase = byId('phrase-context');
+  phrase.textContent = word.phrase ? `In “${word.phrase}”` : '';
+  phrase.hidden = !word.phrase;
+  byId('translation').textContent = word.spanish;
+  byId('pronunciation').textContent = word.pronunciation;
+  wordAnnouncement.replaceChildren(`${word.text}. Mexican Spanish. `);
+  const spanish = document.createElement('span');
+  spanish.lang = 'es-MX';
+  spanish.textContent = word.spanish;
+  wordAnnouncement.append(spanish, `. English pronunciation ${word.pronunciation}.`);
+  byId('word-placeholder').hidden = true;
+  wordDetail.hidden = false;
+  closeWord.hidden = false;
+  panel.classList.add('has-word');
+  reader.classList.add('has-word');
+
+  if (getComputedStyle(panel).position === 'fixed') {
+    const overlap = button.getBoundingClientRect().bottom - panel.getBoundingClientRect().top;
+    if (overlap > -16) window.scrollBy(0, overlap + 16);
+  }
+}
+
+function writeWords(container, text, words) {
+  const tokens = wordTokens(currentStory, text);
+  const opening = /[“‘(]+$/u;
+  const closing = /^[”’).,!?:;…]+/u;
+  const nodes = [document.createTextNode(tokens[0].text.replace(opening, ''))];
+  for (let index = 1; index < tokens.length; index += 2) {
+    const token = tokens[index];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'word';
+    button.tabIndex = -1;
+    button.setAttribute('aria-controls', 'word-detail');
+    button.setAttribute('aria-pressed', 'false');
+    button.textContent = token.text;
+    button.addEventListener('click', () => showWord(token, button));
+    words.push(button);
+
+    const before = tokens[index - 1].text.match(opening)?.[0] ?? '';
+    const following = tokens[index + 1].text;
+    const after = following.match(closing)?.[0] ?? '';
+    const unit = document.createElement('span');
+    unit.className = 'word-unit';
+    unit.append(before, button, after);
+    nodes.push(unit, document.createTextNode(following.slice(after.length).replace(opening, '')));
+  }
+  container.replaceChildren(...nodes);
+}
+
+reader.addEventListener('keydown', (event) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!step || !event.target.matches('.word') || event.altKey || event.metaKey || event.ctrlKey) return;
+  const words = [...reader.querySelectorAll('.word')];
+  const next = words[words.indexOf(event.target) + step];
+  if (!next) return;
+  event.preventDefault();
+  setWordFocus(next);
+  next.focus();
+});
+
+function openStory(story) {
+  currentStory = story;
+  const cover = byId('reader-cover');
+  cover.src = `media/${story.cover}.webp`;
+  byId('reader-place').replaceChildren();
+  byId('reader-place').insertAdjacentHTML('beforeend', icon('pin'));
+  byId('reader-place').append(story.place);
+  const words = [];
+  focusedWord = undefined;
+  writeWords(title, story.title, words);
+  const paragraphs = story.paragraphs.map((text) => {
+    const paragraph = document.createElement('p');
+    writeWords(paragraph, text, words);
+    return paragraph;
+  });
+  byId('passages').replaceChildren(...paragraphs);
+  setWordFocus(words.find((word) => word.closest('#passages')) ?? words[0]);
+
+  const next = stories[stories.indexOf(story) + 1];
+  const nextLink = byId('next-story');
+  nextLink.href = next ? `#${next.id}` : '#stories';
+  nextLink.replaceChildren();
+  nextLink.insertAdjacentHTML('afterbegin', icon('book'));
+  nextLink.append(next ? `Next story · ${next.title}` : 'Back to all stories');
+  preference('last-story', story.id);
+}
+
+function renderRoute(focus) {
+  const name = location.hash.slice(1);
+  const story = stories.find(({ id }) => id === name);
+  clearPlayback();
+  dismissWord();
+  reader.hidden = !story;
+  library.hidden = Boolean(story);
+  let destination;
+  if (story) {
+    openStory(story);
+    destination = title;
+    document.title = `${story.title} · Bay Stories`;
+  } else {
+    const last = stories.find(({ id }) => id === preference('last-story'));
+    startReading.href = `#${(last ?? stories[0]).id}`;
+    startReading.lastElementChild.textContent = last ? 'Continue reading' : 'Start reading';
+    destination = byId(name === 'stories' ? 'shelf-title' : 'library-title');
+    document.title = 'Bay Stories';
+  }
+  if (focus) destination.focus({ preventScroll: true });
+  if (name === 'stories') destination.scrollIntoView({ block: 'start' });
+  else window.scrollTo(0, 0);
+}
+
+for (const story of stories) {
+  const link = document.createElement('a');
+  link.className = 'story-card';
+  link.href = `#${story.id}`;
+  const cover = document.createElement('img');
+  cover.src = `media/${story.cover}.webp`;
+  cover.alt = '';
+  const copy = document.createElement('div');
+  copy.className = 'card-copy';
+  const place = document.createElement('p');
+  place.className = 'card-place';
+  place.innerHTML = icon('pin');
+  place.append(story.place);
+  const heading = document.createElement('h3');
+  heading.textContent = story.title;
+  const summary = document.createElement('p');
+  summary.className = 'card-description';
+  summary.textContent = story.description;
+  copy.append(place, heading, summary);
+  link.append(cover, copy);
+  byId('story-grid').append(link);
+}
+
+window.addEventListener('hashchange', () => renderRoute(true));
+renderRoute(false);
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  installPrompt = event;
+});
+window.addEventListener('appinstalled', () => {
+  installPrompt = undefined;
+  install.hidden = true;
+});
+if (bundledApp || matchMedia('(display-mode: standalone)').matches) install.hidden = true;
+install.addEventListener('click', async () => {
+  if (installPrompt) {
+    const prompt = installPrompt;
+    installPrompt = undefined;
+    try {
+      await prompt.prompt();
+      return;
+    } catch {
+      // Show the browser menu path if the saved prompt is no longer valid.
+    }
+  }
+  byId('install-dialog').showModal();
+});
+
+if (bundledApp) {
+  byId('offline-status').hidden = false;
+} else if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => { byId('offline-status').hidden = false; })
+    .catch(() => {});
+}

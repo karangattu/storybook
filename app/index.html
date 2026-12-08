@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7ef">
+  <meta name="description" content="Read short Bay Area stories in English. Tap any word for Mexican Spanish help and pronunciation audio.">
+  <title>Bay Stories</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="media/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#">
+        <img src="media/icon-192.png" alt="" width="42" height="42">
+        <span>Bay Stories</span>
+      </a>
+      <button class="button button-outline" id="install" type="button">
+        <span data-icon="download"></span><span>Install app</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="library">
+      <section class="hero" aria-labelledby="library-title">
+        <picture class="hero-art"><img src="media/hero.webp" alt=""></picture>
+        <div class="hero-copy">
+          <p class="eyebrow"><span data-icon="pin"></span> THE BAY AREA COLLECTION</p>
+          <h1 id="library-title" tabindex="-1">Small stories.<br><em>New words.</em></h1>
+          <p class="intro">Explore the San Francisco Bay Area in English. Tap any word for its meaning in Mexican Spanish and hear how it sounds.</p>
+          <a class="button button-primary" id="start-reading" href="#the-first-coat"><span data-icon="book"></span><span>Start reading</span></a>
+        </div>
+      </section>
+
+      <section class="shelf" aria-labelledby="shelf-title">
+        <div class="section-head">
+          <h2 id="shelf-title" tabindex="-1">Pick a story</h2>
+          <span class="offline-status" id="offline-status" hidden><span data-icon="check"></span> Ready to read offline</span>
+        </div>
+        <div class="story-grid" id="story-grid"></div>
+      </section>
+    </section>
+
+    <section id="reader" hidden aria-labelledby="reader-title">
+      <nav class="reader-nav" aria-label="Reading controls">
+        <a class="back-link" href="#stories"><span data-icon="shelf"></span> All stories</a>
+        <button class="button button-outline" id="text-size" type="button" aria-pressed="false"><span class="text-size-icon" aria-hidden="true">Aa</span> Larger text</button>
+      </nav>
+      <div class="reading-layout">
+        <article class="reading-page">
+          <header class="reading-head">
+            <div class="reading-heading">
+              <p class="eyebrow" id="reader-place"></p>
+              <h1 id="reader-title" tabindex="-1"></h1>
+              <button class="button button-primary" id="narration" type="button"></button>
+            </div>
+            <img id="reader-cover" alt="">
+          </header>
+          <div class="reading-body">
+            <div class="reading-notes">
+              <p class="reading-tip"><span data-icon="tap"></span> Tap any word for help.</p>
+              <p class="audio-credit">AI-generated audio</p>
+            </div>
+            <div id="passages" class="passages"></div>
+          </div>
+          <footer class="reading-footer">
+            <a id="next-story" class="button button-outline" href="#stories"></a>
+          </footer>
+        </article>
+
+        <aside class="glossary-panel" id="word-panel" aria-labelledby="word-panel-title">
+          <div class="panel-header">
+            <span class="panel-symbol" data-icon="book"></span>
+            <h2 id="word-panel-title">Word help</h2>
+            <button class="button icon-button close-word" id="close-word" type="button" aria-label="Close word help" hidden><span data-icon="close"></span></button>
+          </div>
+          <div id="word-placeholder">
+            <span class="sample-word" aria-hidden="true">word<span data-icon="tap"></span></span>
+            <p>Tap a word to see what it means and hear it in both languages.</p>
+          </div>
+          <div id="word-detail" hidden>
+            <p id="selected-word"></p>
+            <p id="phrase-context" hidden></p>
+            <div class="language-row">
+              <div>
+                <p class="language-label">Español de México</p>
+                <p class="translation" lang="es-MX" id="translation"></p>
+              </div>
+              <button class="button icon-button sound-button" id="spanish-audio" type="button" aria-label="Hear the Mexican Spanish meaning"></button>
+            </div>
+            <div class="language-row">
+              <div>
+                <p class="language-label">English pronunciation</p>
+                <p class="phonetic" id="pronunciation"></p>
+              </div>
+              <button class="button icon-button sound-button" id="english-audio" type="button" aria-label="Hear the English word"></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <p class="visually-hidden" id="word-announcement" role="status"></p>
+    <p class="notice" id="audio-error" role="status" hidden></p>
+    <noscript><p>Turn on JavaScript to read the stories and play the pronunciation audio.</p></noscript>
+  </main>
+
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <form method="dialog">
+      <button class="button icon-button dialog-close" aria-label="Close install help"><span data-icon="close"></span></button>
+      <h2 id="install-title">Install Bay Stories</h2>
+      <p>On an Android tablet, open this page in Chrome. Tap the three-dot menu and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+      <button class="button button-primary">Got it</button>
+    </form>
+  </dialog>
+</body>
+</html>
