@@ -18,6 +18,7 @@ const assets = [
   'media/east-palo-alto.webp',
   'media/stanford.webp',
   'media/ikea.webp',
+  'media/palo-alto-baylands.webp',
   'media/icon-192.png',
   'media/icon-512.png',
   'media/cues.json',
@@ -25,10 +26,13 @@ const assets = [
   'media/spanish.mp3',
   'media/english-gemini.mp3',
   'media/spanish-gemini.mp3',
+  'media/english-kokoro.mp3',
+  'media/spanish-piper.mp3',
   'media/the-first-coat.mp3',
   'media/saturday-by-the-bay.mp3',
   'media/under-the-arches.mp3',
   'media/a-table-for-four.mp3',
+  'media/wings-over-the-marsh.mp3',
 ].map((asset) => new URL(asset, base).href);
 const offlineUrls = new Set(assets);
 

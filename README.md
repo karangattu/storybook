@@ -1,11 +1,12 @@
 # Bay Stories
 
-Bay Stories is a tablet-friendly reader for people learning English. It has four original, illustrated short stories.
+Bay Stories is a tablet-friendly reader for people learning English. It has five original, illustrated short stories.
 
 - **The First Coat** follows two stucco workers on a construction job in Redwood City.
 - **Saturday by the Bay** follows East Palo Alto neighbors to Cooley Landing.
 - **Under the Arches** follows two siblings on a tour of Stanford University.
 - **A Table for Four** follows a couple shopping for kitchen furniture at IKEA in East Palo Alto.
+- **Wings over the Marsh** follows two friends learning to identify four kinds of birds at the Palo Alto Baylands.
 
 Each story has four pages. Tap a word to see its meaning in Mexican Spanish and a written guide to the English pronunciation. The sound buttons play each language. Use **Listen to page** for English narration. The reader remembers where you left off and your text size on that device.
 
@@ -38,7 +39,7 @@ The Android APK workflow uploads a signed test APK and its SHA-256 checksum. Use
 
 ## Story and audio files
 
-The stories, context-specific translations, and written pronunciation guides live in `app/stories.mjs`. Both editions use the same bundled files. OpenAI’s `gpt-realtime-2.1-mini` generates audio for the first three stories using Marin for US English and Coral with a Mexican Spanish accent prompt, while Gemini’s `gemini-3.1-flash-tts-preview` generates audio for *A Table for Four* using `Sulafat` (US English) and `Aoede` (Mexican Spanish). Playback is entirely local. [OpenAI text-to-speech guide](https://developers.openai.com/api/docs/guides/text-to-speech)
+The stories, context-specific translations, and written pronunciation guides live in `app/stories.mjs`. Both editions use the same bundled files. OpenAI’s `gpt-realtime-2.1-mini` generates audio for the first three stories using Marin for US English and Coral with a Mexican Spanish accent prompt, while Gemini’s `gemini-3.1-flash-tts-preview` generates audio for *A Table for Four* using `Sulafat` (US English) and `Aoede` (Mexican Spanish). *Wings over the Marsh* uses Kokoro’s `af_heart` voice for US English and Piper’s `es_MX-claude-high` voice for Mexican Spanish. Playback is entirely local. [OpenAI text-to-speech guide](https://developers.openai.com/api/docs/guides/text-to-speech)
 
 After editing the stories or glossary, regenerate the audio with Node.js, FFmpeg, and `OPENAI_API_KEY` or `GEMINI_API_KEY` set in your environment.
 
@@ -48,4 +49,6 @@ node scripts/generate-gemini-audio.mjs
 node --test
 ```
 
-The original illustrations show the Golden Gate Bridge, stucco work in Redwood City, Cooley Landing, a Stanford campus tour, and shopping for a table at IKEA in East Palo Alto. The stories draw on local settings and trade vocabulary. [Cooley Landing Park](https://www.openspace.org/what-we-do/projects/cooley-landing) · [Stanford campus guide](https://visit.stanford.edu/explore-campus) · [Portland Cement Association stucco guide](https://www.tsib.org/files/Repair%20of%20PCP%20-%20PCA.pdf)
+To regenerate the Baylands audio, run `uv run scripts/generate-baylands-audio.py` with Node.js and FFmpeg installed. The script downloads the voice models on first use and runs both locally without an API key. [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) · [Piper Mexican Spanish voice](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_MX/claude/high/MODEL_CARD)
+
+The original illustrations show the Golden Gate Bridge, stucco work in Redwood City, Cooley Landing, a Stanford campus tour, shopping for a table at IKEA, and birdwatching at the Palo Alto Baylands. The stories draw on local settings and trade vocabulary. [Cooley Landing Park](https://www.openspace.org/what-we-do/projects/cooley-landing) · [Stanford campus guide](https://visit.stanford.edu/explore-campus) · [Portland Cement Association stucco guide](https://www.tsib.org/files/Repair%20of%20PCP%20-%20PCA.pdf) · [Palo Alto Baylands birding guide](https://scvbirdalliance.org/self-guided-birding/palo-alto-baylands-spring)
