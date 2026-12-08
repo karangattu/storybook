@@ -35,21 +35,48 @@ const assets = [
   'media/under-the-arches.mp3',
   'media/a-table-for-four.mp3',
   'media/wings-over-the-marsh.mp3',
-].map((asset) => new URL(asset, base).href);
-const offlineUrls = new Set(assets);
+];
+
+function versionedUrl(url) {
+  const versioned = new URL(url);
+  versioned.searchParams.set('v', version);
+  return versioned.href;
+}
+
+function isReaderPage(url) {
+  return url.origin === base.origin
+    && (url.pathname === base.pathname || url.pathname === `${base.pathname}index.html`);
+}
+
+const offlineUrls = new Map(assets.map((asset) => {
+  const url = new URL(asset, base);
+  return [url.href, versionedUrl(url)];
+}));
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(cacheName).then((cache) =>
-    cache.addAll(assets.map((asset) => new Request(asset, { cache: 'reload' }))),
-  ));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll([...offlineUrls.values()].map((url) => new Request(url, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const names = await caches.keys();
-    await Promise.all(names.filter((name) => name.startsWith(prefix) && name !== cacheName)
-      .map((name) => caches.delete(name)));
+    const oldCaches = (await caches.keys()).filter((name) => name.startsWith(prefix) && name !== cacheName);
+    const oldShells = await Promise.all(oldCaches.map((name) => caches.match(base.href, { cacheName: name })));
+    await Promise.all(oldCaches.map((name) => caches.delete(name)));
     await self.clients.claim();
+    if (!oldShells.some(Boolean)) return;
+
+    // Only the old, unversioned shell needs a worker-initiated reload.
+    const windows = await self.clients.matchAll({ type: 'window' });
+    const readers = windows.filter((window) => window.focused && isReaderPage(new URL(window.url)));
+    const client = readers.find((reader) => !new URL(reader.url).hash) ?? readers[0];
+    if (client) {
+      // The navigation can fetch from this worker only after activation completes.
+      client.navigate(versionedUrl(client.url)).catch(() => {});
+    }
   })());
 });
 
@@ -57,14 +84,11 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (request.mode === 'navigate' && url.origin === base.origin
-    && (url.pathname === base.pathname || url.pathname === `${base.pathname}index.html`)) {
-    event.respondWith(caches.open(cacheName).then(async (cache) =>
-      (await cache.match(base.href)) ?? fetch(request),
-    ));
-  } else if (offlineUrls.has(url.href)) {
-    event.respondWith(caches.open(cacheName).then(async (cache) =>
-      (await cache.match(request)) ?? fetch(request),
-    ));
-  }
+  const offlineUrl = request.mode === 'navigate' && isReaderPage(url)
+    ? offlineUrls.get(base.href)
+    : offlineUrls.get(url.href);
+  if (!offlineUrl) return;
+  event.respondWith(caches.open(cacheName).then(async (cache) =>
+    (await cache.match(offlineUrl)) ?? fetch(request),
+  ));
 });

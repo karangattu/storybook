@@ -333,7 +333,23 @@ install.addEventListener('click', async () => {
 if (bundledApp) {
   byId('offline-status').hidden = false;
 } else if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+  const serviceWorker = navigator.serviceWorker;
+  let hadController = Boolean(serviceWorker.controller);
+  let reloading = false;
+  serviceWorker.addEventListener('controllerchange', () => {
+    if (!serviceWorker.controller) return;
+    if (hadController && !reloading) {
+      reloading = true;
+      location.reload();
+    }
+    hadController = true;
+  });
+
+  const registration = serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) registration.then((worker) => worker.update()).catch(() => {});
+  });
+  registration
     .then(() => navigator.serviceWorker.ready)
     .then(() => { byId('offline-status').hidden = false; })
     .catch(() => {});
