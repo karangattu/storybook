@@ -17,14 +17,18 @@ const assets = [
   'media/stucco.webp',
   'media/east-palo-alto.webp',
   'media/stanford.webp',
+  'media/ikea.webp',
   'media/icon-192.png',
   'media/icon-512.png',
   'media/cues.json',
   'media/english.mp3',
   'media/spanish.mp3',
+  'media/english-gemini.mp3',
+  'media/spanish-gemini.mp3',
   'media/the-first-coat.mp3',
   'media/saturday-by-the-bay.mp3',
   'media/under-the-arches.mp3',
+  'media/a-table-for-four.mp3',
 ].map((asset) => new URL(asset, base).href);
 const offlineUrls = new Set(assets);
 

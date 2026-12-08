@@ -20,7 +20,8 @@ await mkdir(cache, { recursive: true });
 
 const english = new Map();
 const spanish = new Map();
-for (const story of stories) {
+const openaiStories = stories.filter((story) => !story.audio);
+for (const story of openaiStories) {
   for (const passage of [story.title, ...story.pages.flat()]) {
     for (const word of wordTokens(story, passage)) {
       if (!word.key) continue;
@@ -32,7 +33,7 @@ for (const story of stories) {
 const banks = {
   english,
   spanish,
-  ...Object.fromEntries(stories.map(({ id, pages }) => [
+  ...Object.fromEntries(openaiStories.map(({ id, pages }) => [
     id, new Map(pages.map((paragraphs, index) => [index + 1, paragraphs])),
   ])),
 };
@@ -213,7 +214,12 @@ await Promise.all(Array.from({ length: 8 }, async () => {
   }
 }));
 
-const cues = { model, voices };
+const cuesPath = join(media, 'cues.json');
+const existingCues = await readFile(cuesPath, 'utf8').then(JSON.parse).catch((error) => {
+  if (error.code !== 'ENOENT') throw error;
+  return {};
+});
+const cues = { ...existingCues, model, voices };
 const padding = Buffer.alloc(bytesPerSecond * 0.06);
 for (const bank of Object.keys(banks)) {
   cues[bank] = {};
@@ -229,4 +235,4 @@ for (const bank of Object.keys(banks)) {
     '-i', 'pipe:0', '-b:a', '48k', join(media, `${bank}.mp3`),
   ], { input: Buffer.concat(data) });
 }
-await writeFile(join(media, 'cues.json'), JSON.stringify(cues, null, 2) + '\n');
+await writeFile(cuesPath, JSON.stringify(cues, null, 2) + '\n');

@@ -9,10 +9,10 @@ async function storiesModule() {
   });
 }
 
-test('each of the three stories has four substantial pages and word help throughout', async () => {
+test('each of the four stories has four substantial pages and word help throughout', async () => {
   const { stories, wordTokens } = await storiesModule();
-  assert.equal(stories.length, 3);
-  assert.deepEqual(stories.map(({ id }) => id), ['the-first-coat', 'saturday-by-the-bay', 'under-the-arches']);
+  assert.equal(stories.length, 4);
+  assert.deepEqual(stories.map(({ id }) => id), ['the-first-coat', 'saturday-by-the-bay', 'under-the-arches', 'a-table-for-four']);
   for (const story of stories) {
     assert.ok(story.pages?.length >= 4, `Missing reading pages for ${story.title}`);
     for (const page of story.pages) {
@@ -31,13 +31,17 @@ test('each of the three stories has four substantial pages and word help through
 
 test('word lookups retain apostrophes, distinguish senses and explain phrases', async () => {
   const { stories, wordTokens } = await storiesModule();
-  const [stucco, eastPaloAlto, stanford] = stories;
+  const [stucco, eastPaloAlto, stanford, ikea] = stories;
   const find = (story, text, target) => wordTokens(story, text).find((word) => word.text === target);
   assert.equal(find(stucco, 'His trowel.', 'trowel').spanish, 'llana');
   assert.equal(find(stucco, 'They step back.', 'back').spanish, 'se hacen para atrás');
   assert.equal(find(eastPaloAlto, 'I’m taking my grandson.', 'I’m').spanish, 'voy a');
   assert.equal(find(stanford, 'She writes down a new goal.', 'down').spanish, 'anota');
   assert.equal(find(stanford, 'Lucía nods.', 'Lucía').spanish, 'Lucía');
+  assert.equal(find(ikea, 'They need furniture.', 'furniture').spanish, 'muebles');
+  assert.equal(find(ikea, 'The IKEA store.', 'IKEA').spanish, 'IKEA');
+  assert.equal(find(ikea, 'A paper measuring tape.', 'measuring').spanish, 'cinta métrica');
+  assert.equal(find(ikea, 'A leaf that folds down.', 'down').spanish, 'se dobla');
 });
 
 test('all word pronunciations and story narrations have bundled audio cues', async () => {
@@ -45,20 +49,24 @@ test('all word pronunciations and story narrations have bundled audio cues', asy
   const cues = JSON.parse(await readFile(new URL('../app/media/cues.json', import.meta.url)));
   assert.equal(cues.model, 'gpt-realtime-2.1-mini');
   assert.deepEqual(cues.voices, { english: 'marin', spanish: 'coral' });
-  for (const bank of ['english', 'spanish', ...stories.map(({ id }) => id)]) {
+  assert.equal(cues.gemini?.model, 'gemini-3.1-flash-tts-preview');
+  assert.deepEqual(cues.gemini?.voices, { english: 'Sulafat', spanish: 'Aoede' });
+  for (const bank of ['english', 'spanish', 'english-gemini', 'spanish-gemini', ...stories.map(({ id }) => id)]) {
     assert.ok((await stat(new URL(`../app/media/${bank}.mp3`, import.meta.url))).size > 10000);
     for (const [start, duration] of Object.values(cues[bank])) {
       assert.ok(start >= 0 && duration > 0);
     }
   }
   for (const story of stories) {
+    const englishBank = story.audio?.english ?? 'english';
+    const spanishBank = story.audio?.spanish ?? 'spanish';
     for (const index of story.pages.keys()) {
       assert.ok(cues[story.id][index + 1], `Missing narration for ${story.title} page ${index + 1}`);
     }
     for (const passage of [story.title, ...story.pages.flat()]) {
       for (const word of wordTokens(story, passage).filter(({ pronunciation }) => pronunciation)) {
-        assert.ok(cues.english[word.key], `Missing English audio for ${word.key}`);
-        assert.ok(cues.spanish[word.spanish], `Missing Spanish audio for ${word.spanish}`);
+        assert.ok(cues[englishBank][word.key], `Missing English audio for ${word.key}`);
+        assert.ok(cues[spanishBank][word.spanish], `Missing Spanish audio for ${word.spanish}`);
       }
     }
   }

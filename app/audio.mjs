@@ -32,7 +32,8 @@ export function stopAudio() {
 export async function playAudio(bank, key, onEnd) {
   stopAudio();
   const currentRequest = request;
-  if (bank !== 'english' && bank !== 'spanish' && narrationBank !== bank) {
+  const isWordBank = bank.startsWith('english') || bank.startsWith('spanish');
+  if (!isWordBank && narrationBank !== bank) {
     if (narrationBank) files.delete(`${narrationBank}.mp3`);
     narrationBank = bank;
   }

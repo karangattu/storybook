@@ -105,8 +105,8 @@ async function toggleAudio(button, bank, key) {
 }
 
 narration.addEventListener('click', () => toggleAudio(narration, currentStory.id, currentPage));
-spanishAudio.addEventListener('click', () => toggleAudio(spanishAudio, 'spanish', selection.word.spanish));
-englishAudio.addEventListener('click', () => toggleAudio(englishAudio, 'english', selection.word.key));
+spanishAudio.addEventListener('click', () => toggleAudio(spanishAudio, currentStory.audio?.spanish ?? 'spanish', selection.word.spanish));
+englishAudio.addEventListener('click', () => toggleAudio(englishAudio, currentStory.audio?.english ?? 'english', selection.word.key));
 window.addEventListener('pagehide', clearPlayback);
 
 function setWordFocus(button) {
