@@ -9,12 +9,17 @@ async function storiesModule() {
   });
 }
 
-test('each of the three short stories has a glossary entry for every word', async () => {
+test('each of the three stories has four substantial pages and word help throughout', async () => {
   const { stories, wordTokens } = await storiesModule();
   assert.equal(stories.length, 3);
   assert.deepEqual(stories.map(({ id }) => id), ['the-first-coat', 'saturday-by-the-bay', 'under-the-arches']);
   for (const story of stories) {
-    for (const passage of [story.title, ...story.paragraphs]) {
+    assert.ok(story.pages?.length >= 4, `Missing reading pages for ${story.title}`);
+    for (const page of story.pages) {
+      const length = page.join(' ').match(/\p{L}+(?:[’']\p{L}+)*/gu).length;
+      assert.ok(length >= 100, `Page too short in ${story.title}: ${length} words`);
+    }
+    for (const passage of [story.title, ...story.pages.flat()]) {
       const tokens = wordTokens(story, passage);
       assert.equal(tokens.map(({ text }) => text).join(''), passage);
       const words = tokens.filter(({ pronunciation }) => pronunciation);
@@ -39,15 +44,17 @@ test('all word pronunciations and story narrations have bundled audio cues', asy
   const { stories, wordTokens } = await storiesModule();
   const cues = JSON.parse(await readFile(new URL('../app/media/cues.json', import.meta.url)));
   assert.equal(cues.model, 'gpt-4o-mini-tts');
-  for (const bank of ['english', 'spanish']) {
+  for (const bank of ['english', 'spanish', ...stories.map(({ id }) => id)]) {
     assert.ok((await stat(new URL(`../app/media/${bank}.mp3`, import.meta.url))).size > 10000);
     for (const [start, duration] of Object.values(cues[bank])) {
       assert.ok(start >= 0 && duration > 0);
     }
   }
   for (const story of stories) {
-    assert.ok(cues.english[story.id], `Missing narration for ${story.title}`);
-    for (const passage of [story.title, ...story.paragraphs]) {
+    for (const index of story.pages.keys()) {
+      assert.ok(cues[story.id][index + 1], `Missing narration for ${story.title} page ${index + 1}`);
+    }
+    for (const passage of [story.title, ...story.pages.flat()]) {
       for (const word of wordTokens(story, passage).filter(({ pronunciation }) => pronunciation)) {
         assert.ok(cues.english[word.key], `Missing English audio for ${word.key}`);
         assert.ok(cues.spanish[word.spanish], `Missing Spanish audio for ${word.spanish}`);

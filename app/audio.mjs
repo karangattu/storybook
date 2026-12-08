@@ -2,6 +2,7 @@ let context;
 let currentSource;
 let request = 0;
 const files = new Map();
+let narrationBank;
 
 function load(file, decode) {
   if (!files.has(file)) {
@@ -11,7 +12,7 @@ function load(file, decode) {
         return decode(response);
       })
       .catch((error) => {
-        files.delete(file);
+        if (files.get(file) === pending) files.delete(file);
         throw error;
       });
     files.set(file, pending);
@@ -31,6 +32,10 @@ export function stopAudio() {
 export async function playAudio(bank, key, onEnd) {
   stopAudio();
   const currentRequest = request;
+  if (bank !== 'english' && bank !== 'spanish' && narrationBank !== bank) {
+    if (narrationBank) files.delete(`${narrationBank}.mp3`);
+    narrationBank = bank;
+  }
   context ??= new AudioContext({ sampleRate: 24000 });
   const [cues, sound] = await Promise.all([
     load('cues.json', (response) => response.json()),

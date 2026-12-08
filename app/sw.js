@@ -22,6 +22,9 @@ const assets = [
   'media/cues.json',
   'media/english.mp3',
   'media/spanish.mp3',
+  'media/the-first-coat.mp3',
+  'media/saturday-by-the-bay.mp3',
+  'media/under-the-arches.mp3',
 ].map((asset) => new URL(asset, base).href);
 const offlineUrls = new Set(assets);
 

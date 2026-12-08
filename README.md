@@ -6,7 +6,7 @@ Bay Stories is a tablet-friendly reader for people learning English. It has thre
 - **Saturday by the Bay** follows East Palo Alto neighbors to Cooley Landing.
 - **Under the Arches** follows two siblings on a tour of Stanford University.
 
-Tap a word to see its meaning in Mexican Spanish and a written guide to the English pronunciation. The sound buttons play each language. Use **Listen to story** for full English narration. The reader remembers the last story you opened and your text size on that device.
+Each story has four pages. Tap a word to see its meaning in Mexican Spanish and a written guide to the English pronunciation. The sound buttons play each language. Use **Listen to page** for English narration. The reader remembers where you left off and your text size on that device.
 
 ## Read offline on Android
 

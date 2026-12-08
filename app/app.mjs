@@ -35,9 +35,13 @@ const spanishAudio = byId('spanish-audio');
 const textSize = byId('text-size');
 const startReading = byId('start-reading');
 const install = byId('install');
+const pageStatus = byId('page-status');
+const previousPage = byId('previous-page');
+const nextPage = byId('next-page');
 const bundledApp = location.origin === 'https://appassets.androidplatform.net';
 
 let currentStory;
+let currentPage = 1;
 let focusedWord;
 let selection;
 let activeAudio;
@@ -68,7 +72,7 @@ function paintAudio(button, playing = false) {
   const isStory = button === narration;
   button.innerHTML = icon(playing ? 'stop' : isStory ? 'play' : 'sound');
   button.setAttribute('aria-pressed', String(playing));
-  if (isStory) button.append(playing ? 'Stop audio' : 'Listen to story');
+  if (isStory) button.append(playing ? 'Stop audio' : 'Listen to page');
 }
 
 for (const button of [narration, englishAudio, spanishAudio]) paintAudio(button);
@@ -100,7 +104,7 @@ async function toggleAudio(button, bank, key) {
   }
 }
 
-narration.addEventListener('click', () => toggleAudio(narration, 'english', currentStory.id));
+narration.addEventListener('click', () => toggleAudio(narration, currentStory.id, currentPage));
 spanishAudio.addEventListener('click', () => toggleAudio(spanishAudio, 'spanish', selection.word.spanish));
 englishAudio.addEventListener('click', () => toggleAudio(englishAudio, 'english', selection.word.key));
 window.addEventListener('pagehide', clearPlayback);
@@ -198,8 +202,23 @@ reader.addEventListener('keydown', (event) => {
   next.focus();
 });
 
-function openStory(story) {
+function storyHref(story, page = 1) {
+  return page === 1 ? `#${story.id}` : `#${story.id}/${page}`;
+}
+
+function storyRoute(fragment) {
+  const [id, number] = fragment?.split('/') ?? [];
+  const story = stories.find(({ id: storyId }) => storyId === id);
+  const page = Number(number);
+  return {
+    story,
+    page: Number.isInteger(page) && page > 0 && page <= story?.pages.length ? page : 1,
+  };
+}
+
+function openStory(story, page) {
   currentStory = story;
+  currentPage = page;
   const cover = byId('reader-cover');
   cover.src = `media/${story.cover}.webp`;
   byId('reader-place').replaceChildren();
@@ -208,7 +227,7 @@ function openStory(story) {
   const words = [];
   focusedWord = undefined;
   writeWords(title, story.title, words);
-  const paragraphs = story.paragraphs.map((text) => {
+  const paragraphs = story.pages[page - 1].map((text) => {
     const paragraph = document.createElement('p');
     writeWords(paragraph, text, words);
     return paragraph;
@@ -216,31 +235,38 @@ function openStory(story) {
   byId('passages').replaceChildren(...paragraphs);
   setWordFocus(words.find((word) => word.closest('#passages')) ?? words[0]);
 
-  const next = stories[stories.indexOf(story) + 1];
-  const nextLink = byId('next-story');
-  nextLink.href = next ? `#${next.id}` : '#stories';
-  nextLink.replaceChildren();
-  nextLink.insertAdjacentHTML('afterbegin', icon('book'));
-  nextLink.append(next ? `Next story · ${next.title}` : 'Back to all stories');
-  preference('last-story', story.id);
+  pageStatus.textContent = `Page ${page} of ${story.pages.length}`;
+  previousPage.hidden = page === 1;
+  if (page > 1) previousPage.href = storyHref(story, page - 1);
+  if (page < story.pages.length) {
+    nextPage.href = storyHref(story, page + 1);
+    nextPage.textContent = 'Next page';
+  } else {
+    const next = stories[stories.indexOf(story) + 1];
+    nextPage.href = next ? storyHref(next) : '#stories';
+    nextPage.innerHTML = icon('book');
+    nextPage.append(next ? `Next story · ${next.title}` : 'Back to all stories');
+  }
+  preference('last-story', storyHref(story, page).slice(1));
 }
 
 function renderRoute(focus) {
   const name = location.hash.slice(1);
-  const story = stories.find(({ id }) => id === name);
+  const { story, page } = storyRoute(name);
+  const turningPage = !reader.hidden && currentStory === story;
   clearPlayback();
   dismissWord();
   reader.hidden = !story;
   library.hidden = Boolean(story);
   let destination;
   if (story) {
-    openStory(story);
-    destination = title;
+    destination = turningPage ? pageStatus : title;
+    openStory(story, page);
     document.title = `${story.title} · Bay Stories`;
   } else {
-    const last = stories.find(({ id }) => id === preference('last-story'));
-    startReading.href = `#${(last ?? stories[0]).id}`;
-    startReading.lastElementChild.textContent = last ? 'Continue reading' : 'Start reading';
+    const last = storyRoute(preference('last-story'));
+    startReading.href = storyHref(last.story ?? stories[0], last.page);
+    startReading.lastElementChild.textContent = last.story ? 'Continue reading' : 'Start reading';
     destination = byId(name === 'stories' ? 'shelf-title' : 'library-title');
     document.title = 'Bay Stories';
   }
@@ -252,7 +278,7 @@ function renderRoute(focus) {
 for (const story of stories) {
   const link = document.createElement('a');
   link.className = 'story-card';
-  link.href = `#${story.id}`;
+  link.href = storyHref(story);
   const cover = document.createElement('img');
   cover.src = `media/${story.cover}.webp`;
   cover.alt = '';

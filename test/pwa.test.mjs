@@ -24,6 +24,11 @@ test('the Pages build bundles the app and changes the offline cache when audio c
   for (const asset of ['index.html', 'media/english.mp3', 'media/spanish.mp3', 'media/cues.json']) {
     assert.deepEqual(await readFile(join(output, asset)), await readFile(join(source, asset)));
   }
+  for (const id of ['the-first-coat', 'saturday-by-the-bay', 'under-the-arches']) {
+    const narration = `media/${id}.mp3`;
+    assert.ok(worker.includes(`'${narration}'`), `Narration is missing from the offline cache: ${narration}`);
+    assert.deepEqual(await readFile(join(output, narration)), await readFile(join(source, narration)));
+  }
 
   await writeFile(join(source, 'media/english.mp3'), 'replaced audio');
   await buildPwa(source, output);

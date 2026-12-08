@@ -56,7 +56,10 @@
             <div class="reading-heading">
               <p class="eyebrow" id="reader-place"></p>
               <h1 id="reader-title" tabindex="-1"></h1>
-              <button class="button button-primary" id="narration" type="button"></button>
+              <div class="reading-actions">
+                <button class="button button-primary" id="narration" type="button" aria-describedby="page-status"></button>
+                <p id="page-status" class="page-status" tabindex="-1"></p>
+              </div>
             </div>
             <img id="reader-cover" alt="">
           </header>
@@ -67,9 +70,10 @@
             </div>
             <div id="passages" class="passages"></div>
           </div>
-          <footer class="reading-footer">
-            <a id="next-story" class="button button-outline" href="#stories"></a>
-          </footer>
+          <nav class="reading-footer" aria-label="Story pages">
+            <a id="previous-page" class="button button-outline" href="#stories" hidden>Previous page</a>
+            <a id="next-page" class="button button-outline" href="#stories"></a>
+          </nav>
         </article>
 
         <aside class="glossary-panel" id="word-panel" aria-labelledby="word-panel-title">
