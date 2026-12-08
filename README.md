@@ -8,7 +8,7 @@ Bay Stories is a tablet-friendly reader for people learning English. It has five
 - **A Table for Four** follows a couple shopping for kitchen furniture at IKEA in East Palo Alto.
 - **Wings over the Marsh** follows two friends learning to identify four kinds of birds at the Palo Alto Baylands.
 
-Each story has four pages. Tap a word to see its meaning in Mexican Spanish and a written guide to the English pronunciation. The sound buttons play each language. Use **Listen to page** for English narration. The reader remembers where you left off and your text size on that device.
+Each story has four pages. Tap a word for its Mexican Spanish and Simplified Chinese meanings and an English pronunciation guide. The sound buttons play English, Mexican Spanish, and Mandarin Chinese. Use **Listen to page** for English narration. The reader remembers where you left off and your text size on that device.
 
 ## Read offline on Android
 
@@ -50,5 +50,7 @@ node --test
 ```
 
 To regenerate the Baylands audio, run `uv run scripts/generate-baylands-audio.py` with Node.js and FFmpeg installed. The script downloads the voice models on first use and runs both locally without an API key. [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) · [Piper Mexican Spanish voice](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_MX/claude/high/MODEL_CARD)
+
+The Simplified Chinese meanings live in `app/chinese.mjs`. To regenerate Mandarin pronunciation audio for all stories, run `uv run scripts/generate-chinese-audio.py`. The script uses Kokoro’s `zf_xiaoyi` voice locally. [Kokoro voices](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md)
 
 The original illustrations show the Golden Gate Bridge, stucco work in Redwood City, Cooley Landing, a Stanford campus tour, shopping for a table at IKEA, and birdwatching at the Palo Alto Baylands. The stories draw on local settings and trade vocabulary. [Cooley Landing Park](https://www.openspace.org/what-we-do/projects/cooley-landing) · [Stanford campus guide](https://visit.stanford.edu/explore-campus) · [Portland Cement Association stucco guide](https://www.tsib.org/files/Repair%20of%20PCP%20-%20PCA.pdf) · [Palo Alto Baylands birding guide](https://scvbirdalliance.org/self-guided-birding/palo-alto-baylands-spring)

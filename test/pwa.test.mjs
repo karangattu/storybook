@@ -26,8 +26,8 @@ test('the Pages build bundles the app and changes the offline cache when audio c
     `media/${cover}.webp`, `media/${id}.mp3`,
     `media/${audio?.english ?? 'english'}.mp3`, `media/${audio?.spanish ?? 'spanish'}.mp3`,
   ]);
-  for (const asset of new Set(['index.html', 'media/cues.json', ...storyAssets])) {
-    if (asset.startsWith('media/')) {
+  for (const asset of new Set(['index.html', 'chinese.mjs', 'media/cues.json', 'media/chinese.mp3', ...storyAssets])) {
+    if (asset !== 'index.html') {
       assert.ok(worker.includes(`'${asset}'`), `Asset is missing from the offline cache: ${asset}`);
     }
     assert.deepEqual(await readFile(join(output, asset)), await readFile(join(source, asset)));

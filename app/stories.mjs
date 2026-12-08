@@ -1,3 +1,5 @@
+import { chineseMeaning } from './chinese.mjs';
+
 export const stories = [
   {
     id: 'the-first-coat',
@@ -948,5 +950,8 @@ export function wordTokens(story, passage) {
     }
   }
 
+  for (const token of tokens) {
+    if (token.key) token.chinese = chineseMeaning(token);
+  }
   return tokens;
 }

@@ -247,6 +247,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .language-row { display: flex; justify-content: space-between; align-items: center; gap: .55rem; padding-top: .85rem; margin-top: .85rem; border-top: 1px solid #d4decf; }
 .language-label { margin-bottom: .3rem; color: #415d4d; font-size: .85rem; font-weight: 700; }
 .translation { font: 500 1.28rem/1.2 var(--serif); overflow-wrap: anywhere; }
+#chinese-translation { font-family: system-ui, sans-serif; }
 .phonetic { font-size: 1.13rem; line-height: 1.25; font-weight: 650; }
 .sound-button { flex-shrink: 0; color: var(--green); background: #dce7d4; }
 .sound-button:hover { background: #cbddc2; }
@@ -301,7 +302,7 @@ dialog p { margin-block: .75rem 1.2rem; line-height: 1.55; }
     border-radius: 1rem 1rem 0 0;
     box-shadow: 0 -8px 28px #21392a20;
   }
-  #reader.has-word { padding-bottom: calc(min(15rem, 52dvh) + 2rem); }
+  #reader.has-word { padding-bottom: calc(min(19rem, 52dvh) + 2rem); }
   .panel-header { min-height: 3.5rem; padding-block: .35rem; }
   #word-detail { padding-top: .65rem; }
   .language-row { padding-top: .5rem; margin-top: .6rem; }

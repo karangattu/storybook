@@ -32,6 +32,7 @@ const narration = byId('narration');
 const audioError = byId('audio-error');
 const englishAudio = byId('english-audio');
 const spanishAudio = byId('spanish-audio');
+const chineseAudio = byId('chinese-audio');
 const textSize = byId('text-size');
 const startReading = byId('start-reading');
 const install = byId('install');
@@ -75,7 +76,7 @@ function paintAudio(button, playing = false) {
   if (isStory) button.append(playing ? 'Stop audio' : 'Listen to page');
 }
 
-for (const button of [narration, englishAudio, spanishAudio]) paintAudio(button);
+for (const button of [narration, englishAudio, spanishAudio, chineseAudio]) paintAudio(button);
 
 function clearPlayback() {
   stopAudio();
@@ -107,6 +108,7 @@ async function toggleAudio(button, bank, key) {
 narration.addEventListener('click', () => toggleAudio(narration, currentStory.id, currentPage));
 spanishAudio.addEventListener('click', () => toggleAudio(spanishAudio, currentStory.audio?.spanish ?? 'spanish', selection.word.spanish));
 englishAudio.addEventListener('click', () => toggleAudio(englishAudio, currentStory.audio?.english ?? 'english', selection.word.key));
+chineseAudio.addEventListener('click', () => toggleAudio(chineseAudio, 'chinese', selection.word.chinese));
 window.addEventListener('pagehide', clearPlayback);
 
 function setWordFocus(button) {
@@ -146,11 +148,15 @@ function showWord(word, button) {
   phrase.hidden = !word.phrase;
   byId('translation').textContent = word.spanish;
   byId('pronunciation').textContent = word.pronunciation;
+  byId('chinese-translation').textContent = word.chinese;
   wordAnnouncement.replaceChildren(`${word.text}. Mexican Spanish. `);
   const spanish = document.createElement('span');
   spanish.lang = 'es-MX';
   spanish.textContent = word.spanish;
-  wordAnnouncement.append(spanish, `. English pronunciation ${word.pronunciation}.`);
+  const chinese = document.createElement('span');
+  chinese.lang = 'zh-Hans';
+  chinese.textContent = word.chinese;
+  wordAnnouncement.append(spanish, `. English pronunciation ${word.pronunciation}. Simplified Chinese. `, chinese);
   byId('word-placeholder').hidden = true;
   wordDetail.hidden = false;
   closeWord.hidden = false;

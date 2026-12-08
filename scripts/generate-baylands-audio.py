@@ -3,16 +3,16 @@
 # dependencies = ["kokoro-onnx==0.6.1", "piper-tts==1.9.0"]
 # ///
 import json
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.request import urlopen
 
 import numpy as np
 from kokoro_onnx import Kokoro
 from piper_tts import PiperVoice, SynthesisConfig
+
+from local_audio import model_file, pack
 
 root = Path(__file__).resolve().parent.parent
 media = root / 'app' / 'media'
@@ -22,22 +22,10 @@ kokoro_url = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/mode
 piper_url = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/claude/high/'
 
 
-def model_file(url, name):
-    path = cache / name
-    if not path.exists():
-        print(f'Downloading {name}', flush=True)
-        with TemporaryDirectory(dir=cache) as temp:
-            partial = Path(temp) / name
-            with urlopen(url + name, timeout=60) as response, partial.open('wb') as output:
-                shutil.copyfileobj(response, output)
-            partial.replace(path)
-    return path
-
-
-kokoro = Kokoro(str(model_file(kokoro_url, 'kokoro-v1.0.onnx')),
-                str(model_file(kokoro_url, 'voices-v1.0.bin')))
-piper = PiperVoice.load(model_file(piper_url, 'es_MX-claude-high.onnx'),
-                        model_file(piper_url, 'es_MX-claude-high.onnx.json'))
+kokoro = Kokoro(str(model_file(cache, kokoro_url, 'kokoro-v1.0.onnx')),
+                str(model_file(cache, kokoro_url, 'voices-v1.0.bin')))
+piper = PiperVoice.load(model_file(cache, piper_url, 'es_MX-claude-high.onnx'),
+                        model_file(cache, piper_url, 'es_MX-claude-high.onnx.json'))
 piper_config = SynthesisConfig(length_scale=1.10)
 
 
@@ -51,23 +39,6 @@ def english(text):
 
 def spanish(text):
     return b''.join(chunk.audio_int16_bytes for chunk in piper.synthesize(text, piper_config))
-
-
-def pack(output, clips, rate):
-    pcm = bytearray()
-    positions = {}
-    padding = bytes(int(rate * 0.08) * 2)
-    for key, clip in clips:
-        if not np.any(np.abs(np.frombuffer(clip, dtype='<i2').astype(np.int32)) > 300):
-            raise ValueError(f'Silent audio for {output.stem}/{key}')
-        padded = padding + clip + padding
-        positions[key] = [len(pcm) / (rate * 2), len(padded) / (rate * 2)]
-        pcm.extend(padded)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(rate),
-                    '-ac', '1', '-i', 'pipe:0', '-b:a', '48k', str(output)],
-                   input=pcm, check=True)
-    print(f'Generated {len(positions)} clips for {output.stem}', flush=True)
-    return positions
 
 
 story_id = 'wings-over-the-marsh'
@@ -84,19 +55,19 @@ pages, english_words, spanish_words = json.loads(subprocess.check_output([
 ], cwd=root))
 
 cues_path = media / 'cues.json'
-cues = json.loads(cues_path.read_text(encoding='utf-8'))
 paragraph_pause = bytes(24000 // 4 * 2)
 with TemporaryDirectory(dir=root) as temp:
     output = Path(temp)
-    cues[story_id] = pack(output / f'{story_id}.mp3', (
+    narration = pack(output / f'{story_id}.mp3', (
         (index, paragraph_pause.join(map(english, paragraphs)))
         for index, paragraphs in enumerate(pages, start=1)
     ), 24000)
-    cues['english-kokoro'] = pack(output / 'english-kokoro.mp3',
-                                 ((key, english(word)) for key, word in english_words.items()), 24000)
-    cues['spanish-piper'] = pack(output / 'spanish-piper.mp3',
-                                ((key, spanish(word)) for key, word in spanish_words.items()),
-                                piper.config.sample_rate)
+    english_cues = pack(output / 'english-kokoro.mp3',
+                        ((key, english(word)) for key, word in english_words.items()), 24000)
+    spanish_cues = pack(output / 'spanish-piper.mp3',
+                        ((key, spanish(word)) for key, word in spanish_words.items()), piper.config.sample_rate)
+    cues = json.loads(cues_path.read_text(encoding='utf-8'))
+    cues.update({story_id: narration, 'english-kokoro': english_cues, 'spanish-piper': spanish_cues})
     (output / cues_path.name).write_text(json.dumps(cues, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for file in output.iterdir():
         file.replace(media / file.name)

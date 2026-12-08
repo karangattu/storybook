@@ -25,7 +25,10 @@ test('each story has four substantial pages and word help throughout', async () 
       assert.equal(tokens.map(({ text }) => text).join(''), passage);
       const words = tokens.filter(({ pronunciation }) => pronunciation);
       assert.equal(words.length, passage.match(/\p{L}+(?:[’'-]\p{L}+)*/gu).length);
-      for (const word of words) assert.ok(word.spanish, `Missing Spanish for ${word.text}`);
+      for (const word of words) {
+        assert.ok(word.spanish, `Missing Spanish for ${word.text}`);
+        assert.match(word.chinese ?? '', /\p{Script=Han}/u, `Missing Chinese for ${word.text} in ${story.title}`);
+      }
     }
   }
 });
@@ -44,6 +47,10 @@ test('word lookups retain apostrophes, distinguish senses and explain phrases', 
   assert.equal(find(ikea, 'A paper measuring tape.', 'measuring').spanish, 'cinta métrica');
   assert.equal(find(ikea, 'A leaf that folds down.', 'down').spanish, 'se dobla');
   assert.equal(find(baylands, 'A black-necked stilt.', 'stilt').spanish, 'candelero americano');
+  assert.equal(find(stucco, 'His trowel.', 'trowel').chinese, '抹泥刀');
+  assert.equal(find(ikea, 'Mugs of coffee.', 'coffee').chinese, '咖啡');
+  assert.equal(find(baylands, 'Brown feathers.', 'Brown').chinese, '棕色的');
+  assert.equal(find(baylands, 'A black-necked stilt.', 'stilt').chinese, '黑颈长脚鹬');
 });
 
 test('all word pronunciations and story narrations have bundled audio cues', async () => {
@@ -54,6 +61,7 @@ test('all word pronunciations and story narrations have bundled audio cues', asy
   assert.equal(cues.gemini?.model, 'gemini-3.1-flash-tts-preview');
   assert.deepEqual(cues.gemini?.voices, { english: 'Sulafat', spanish: 'Aoede' });
   const banks = new Set(stories.flatMap(({ id, audio }) => [id, audio?.english ?? 'english', audio?.spanish ?? 'spanish']));
+  banks.add('chinese');
   for (const bank of banks) {
     assert.ok((await stat(new URL(`../app/media/${bank}.mp3`, import.meta.url))).size > 10000);
     for (const [start, duration] of Object.values(cues[bank])) {
@@ -70,6 +78,7 @@ test('all word pronunciations and story narrations have bundled audio cues', asy
       for (const word of wordTokens(story, passage).filter(({ pronunciation }) => pronunciation)) {
         assert.ok(cues[englishBank][word.key], `Missing English audio for ${word.key}`);
         assert.ok(cues[spanishBank][word.spanish], `Missing Spanish audio for ${word.spanish}`);
+        assert.ok(cues.chinese[word.chinese], `Missing Chinese audio for ${word.chinese}`);
       }
     }
   }
