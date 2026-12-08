@@ -37,7 +37,7 @@ The Android APK workflow uploads a signed test APK and its SHA-256 checksum. Use
 
 ## Story and audio files
 
-The stories, context-specific translations, and written pronunciation guides live in `app/stories.mjs`. Both editions use the same bundled files. OpenAI’s `gpt-4o-mini-tts` generated the audio using Marin for US English and Coral with a Mexican Spanish accent prompt. Playback is entirely local.
+The stories, context-specific translations, and written pronunciation guides live in `app/stories.mjs`. Both editions use the same bundled files. OpenAI’s `gpt-realtime-2.1-mini` generates the audio ahead of time using Marin for US English and Coral with a Mexican Spanish accent prompt. Playback is entirely local. [OpenAI text-to-speech guide](https://developers.openai.com/api/docs/guides/text-to-speech)
 
 After editing the stories or glossary, regenerate the audio with Node.js, FFmpeg, and `OPENAI_API_KEY` set in your environment.
 

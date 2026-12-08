@@ -10,7 +10,7 @@ import { stories, wordTokens } from '../app/stories.mjs';
 const apiKey = process.env.OPENAI_API_KEY;
 if (!apiKey) throw new Error('Set OPENAI_API_KEY to generate voice clips.');
 
-const model = 'gpt-4o-mini-tts';
+const model = 'gpt-realtime-2.1-mini';
 const voices = { english: 'marin', spanish: 'coral' };
 const sampleRate = 24000;
 const bytesPerSecond = sampleRate * 2;
@@ -48,7 +48,60 @@ function containsSpeech(pcm) {
   return false;
 }
 
-async function synthesize(bank, key, input) {
+function speechResponse(socket, response) {
+  return new Promise((resolve, reject) => {
+    const listeners = new AbortController();
+    const options = { signal: listeners.signal };
+    const audio = [];
+    const transcripts = [];
+    const timeout = setTimeout(() => fail(new Error('Realtime speech timed out')), 45_000);
+
+    function finish() {
+      clearTimeout(timeout);
+      listeners.abort();
+    }
+
+    function fail(error) {
+      finish();
+      socket.close();
+      reject(error);
+    }
+
+    function send() {
+      socket.send(JSON.stringify({ type: 'response.create', response }));
+    }
+
+    socket.addEventListener('error', () => fail(new Error('Realtime speech connection failed')), options);
+    socket.addEventListener('close', () => fail(new Error('Realtime speech closed before finishing')), options);
+    socket.addEventListener('message', ({ data }) => {
+      const event = JSON.parse(data);
+      if (event.type === 'response.output_audio.delta') {
+        audio.push(Buffer.from(event.delta, 'base64'));
+      } else if (event.type === 'response.output_audio_transcript.done') {
+        transcripts.push(event.transcript);
+      } else if (event.type === 'error') {
+        fail(Object.assign(new Error(event.error.message), { code: event.error.code }));
+      } else if (event.type === 'response.done') {
+        if (event.response.status !== 'completed') {
+          const error = event.response.status_details?.error;
+          fail(Object.assign(new Error(error?.message ?? `Realtime speech ended as ${event.response.status}`),
+            { code: error?.code }));
+          return;
+        }
+        finish();
+        resolve({ pcm: Buffer.concat(audio), transcript: transcripts.join(' ') });
+      }
+    }, options);
+    if (socket.readyState === WebSocket.OPEN) send();
+    else socket.addEventListener('open', send, options);
+  });
+}
+
+function speechText(text) {
+  return text.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+async function synthesize(sockets, bank, key, input) {
   const narration = bank !== 'english' && bank !== 'spanish';
   const language = narration ? 'english' : bank;
   const articulation = {
@@ -78,38 +131,52 @@ async function synthesize(bank, key, input) {
       ? 'Narrate warmly at an unhurried pace for an adult learning English. Read each sentence verbatim, including the final sentence. Pause briefly between sentences.'
       : `Speak the single word clearly at a comfortable pace. ${pronunciation ?? ''}`}`);
 
-  const body = JSON.stringify({ model, voice: voices[language], input: articulation?.[0] ?? input, instructions, response_format: articulation ? 'wav' : 'pcm' });
-  const path = join(cache, createHash('sha256').update(body).digest('hex'));
+  const text = articulation?.[0] ?? input;
+  const response = {
+    conversation: 'none',
+    reasoning: { effort: 'minimal' },
+    output_modalities: ['audio'],
+    audio: { output: { voice: voices[language], format: { type: 'audio/pcm', rate: sampleRate } } },
+    input: [{ type: 'message', role: 'user', content: [{ type: 'input_text', text }] }],
+    instructions: `You are a studio narrator. Begin immediately with the first word of the input. Read it verbatim once and end on the final word. Omit greetings, acknowledgments, introductions, commentary, and sign-offs. ${instructions}`,
+    max_output_tokens: narration ? 1400 : 160,
+  };
+  const path = join(cache, createHash('sha256').update(JSON.stringify({ model, response })).digest('hex'));
   const cached = await readFile(path).catch((error) => {
     if (error.code !== 'ENOENT') throw error;
   });
   if (cached && containsSpeech(cached)) return cached;
 
+  const reducedPronunciation = language === 'english' ? { a: 'uh', the: 'thuh', to: 'tuh' }[key] : undefined;
+  const expected = [speechText(text), reducedPronunciation].filter(Boolean);
+  let reason;
   for (let attempt = 0; attempt < 6; attempt += 1) {
     while (backoffUntil > Date.now()) await delay(backoffUntil - Date.now());
-    const response = await fetch('https://api.openai.com/v1/audio/speech', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body,
-      signal: AbortSignal.timeout(60000),
-    });
-    if (response.ok) {
-      const audio = Buffer.from(await response.arrayBuffer());
-      const pcm = articulation
-        ? execFileSync('ffmpeg', ['-v', 'error', '-i', 'pipe:0', '-f', 's16le', '-ar', String(sampleRate), '-ac', '1', 'pipe:1'], { input: audio })
-        : audio;
-      if (pcm.length % 2 !== 0 || !containsSpeech(pcm)) continue;
-      await writeFile(path, pcm);
-      return pcm;
+    let socket = sockets.get(language);
+    if (!socket || socket.readyState >= WebSocket.CLOSING) {
+      socket = new WebSocket(`wss://api.openai.com/v1/realtime?model=${model}`, {
+        headers: { Authorization: `Bearer ${apiKey}` },
+      });
+      sockets.set(language, socket);
     }
-    const { error } = await response.json().catch(() => ({}));
-    if (error?.code === 'insufficient_quota' || (response.status < 500 && response.status !== 429)) {
-      throw new Error(`OpenAI speech request failed for ${key} (${response.status} ${error?.code ?? ''})`);
+    let clip;
+    try {
+      clip = await speechResponse(socket, response);
+    } catch (error) {
+      if (error.code && !['rate_limit_exceeded', 'server_error'].includes(error.code)) throw error;
+      reason = error.message;
+      backoffUntil = Math.max(backoffUntil, Date.now() + 2 ** attempt * 1000);
+      continue;
     }
-    const retryAfter = Number(response.headers.get('retry-after'));
-    backoffUntil = Math.max(backoffUntil, Date.now() + Math.max(retryAfter || 0, 2 ** attempt) * 1000);
+    const { pcm, transcript } = clip;
+    if (pcm.length % 2 !== 0 || !containsSpeech(pcm) || !expected.includes(speechText(transcript))) {
+      reason = `unexpected or silent transcript ${JSON.stringify(transcript)}`;
+      continue;
+    }
+    await writeFile(path, pcm);
+    return pcm;
   }
-  throw new Error(`OpenAI speech request did not recover for ${key}`);
+  throw new Error(`Could not verify speech for ${bank}/${key} (${JSON.stringify(text)}): ${reason}`);
 }
 
 const jobs = Object.entries(banks).flatMap(([bank, entries]) =>
@@ -119,22 +186,30 @@ let cursor = 0;
 let completed = 0;
 console.log(`Generating ${jobs.length} clips with ${model}`);
 await Promise.all(Array.from({ length: 8 }, async () => {
-  while (cursor < jobs.length) {
-    const job = jobs[cursor++];
-    if (Array.isArray(job.input)) {
-      const paragraphs = [];
-      for (const paragraph of job.input) {
-        paragraphs.push(await synthesize(job.bank, job.key, paragraph));
-        paragraphs.push(Buffer.alloc(bytesPerSecond * 0.18));
+  const sockets = new Map();
+  try {
+    while (cursor < jobs.length) {
+      const job = jobs[cursor++];
+      if (Array.isArray(job.input)) {
+        const paragraphs = [];
+        for (const paragraph of job.input) {
+          paragraphs.push(await synthesize(sockets, job.bank, job.key, paragraph));
+          paragraphs.push(Buffer.alloc(bytesPerSecond * 0.18));
+        }
+        job.pcm = Buffer.concat(paragraphs);
+      } else {
+        job.pcm = await synthesize(sockets, job.bank, job.key, job.input);
       }
-      job.pcm = Buffer.concat(paragraphs);
-    } else {
-      job.pcm = await synthesize(job.bank, job.key, job.input);
+      completed += 1;
+      if (completed % 25 === 0 || completed === jobs.length) {
+        console.log(`Generated ${completed}/${jobs.length} clips`);
+      }
     }
-    completed += 1;
-    if (completed % 25 === 0 || completed === jobs.length) {
-      console.log(`Generated ${completed}/${jobs.length} clips`);
-    }
+  } catch (error) {
+    cursor = jobs.length;
+    throw error;
+  } finally {
+    for (const socket of sockets.values()) socket.close();
   }
 }));
 

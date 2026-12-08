@@ -43,7 +43,8 @@ test('word lookups retain apostrophes, distinguish senses and explain phrases', 
 test('all word pronunciations and story narrations have bundled audio cues', async () => {
   const { stories, wordTokens } = await storiesModule();
   const cues = JSON.parse(await readFile(new URL('../app/media/cues.json', import.meta.url)));
-  assert.equal(cues.model, 'gpt-4o-mini-tts');
+  assert.equal(cues.model, 'gpt-realtime-2.1-mini');
+  assert.deepEqual(cues.voices, { english: 'marin', spanish: 'coral' });
   for (const bank of ['english', 'spanish', ...stories.map(({ id }) => id)]) {
     assert.ok((await stat(new URL(`../app/media/${bank}.mp3`, import.meta.url))).size > 10000);
     for (const [start, duration] of Object.values(cues[bank])) {
