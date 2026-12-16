@@ -2,12 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["pillow>=10"]
 # ///
-"""Generate placeholder cover and page art for the intermediate stories.
-
-Real illustrations will replace these later; each placeholder carries the
-story title, the page illustration caption, and decorations that differ per
-page so every image is distinct.
-"""
+"""Generate placeholders only for missing intermediate story artwork."""
 
 import json
 import random
@@ -79,13 +74,18 @@ stories = json.loads(subprocess.check_output([
 
 for story in stories:
     top, bottom = palettes[story['cover']]
-    cover = placeholder((900, 507), top, bottom, story['title'],
-                        'Intermediate story · Bay Area collection',
-                        'PLACEHOLDER', story['id'])
-    cover.save(media / f"{story['cover']}.webp", quality=88)
-    print(f"cover {story['cover']}.webp", flush=True)
+    cover_path = media / f"{story['cover']}.webp"
+    if not cover_path.exists():
+        cover = placeholder((900, 507), top, bottom, story['title'],
+                            'Intermediate story · Bay Area collection',
+                            'PLACEHOLDER', story['id'])
+        cover.save(cover_path, quality=88)
+        print(f"cover {cover_path.name}", flush=True)
     for index, alt in enumerate(story['illustrations'], start=1):
+        page_path = media / 'pages' / f"{story['cover']}-{index}.webp"
+        if page_path.exists():
+            continue
         page = placeholder((1280, 720), top, bottom, story['title'], alt['en'],
                            f"PLACEHOLDER · PAGE {index}", f"{story['id']}-{index}")
-        page.save(media / 'pages' / f"{story['cover']}-{index}.webp", quality=88)
-        print(f"page {story['cover']}-{index}.webp", flush=True)
+        page.save(page_path, quality=88)
+        print(f"page {page_path.name}", flush=True)
