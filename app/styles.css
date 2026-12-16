@@ -345,6 +345,10 @@ dialog p { margin-block: .75rem 1.2rem; line-height: 1.55; }
   .story-grid { grid-template-columns: minmax(0, 1fr); }
   .story-card { display: grid; grid-template-columns: minmax(7rem, .82fr) minmax(0, 1fr); }
   .story-card img { height: 100%; min-height: 8.25rem; object-fit: cover; }
+  .story-card[href="#the-night-the-city-shook"] img,
+  .story-card[href="#building-the-golden-gate"] img,
+  .story-card[href="#morning-at-the-ferry-building"] img,
+  .story-card[href="#under-the-bay"] img { object-position: 25% center; }
   .story-card h3 { font-size: 1.25rem; }
   .card-description { font-size: .9rem; line-height: 1.4; }
   .reader-nav { padding-block: .85rem; }

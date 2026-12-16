@@ -1,6 +1,6 @@
 # Bay Stories
 
-Bay Stories is a tablet-friendly reader for people learning English. It has ten short stories set in the Bay Area: five illustrated beginner stories and five intermediate stories about Bay Area history and present-day life (their illustrations are placeholders for now).
+Bay Stories is a tablet-friendly reader for people learning English. It has ten illustrated stories about Bay Area history and everyday life, with five stories each for beginner and intermediate readers.
 
 Each story has four pages. In the library, choose a reading level — Beginner, Intermediate, or All stories — to filter the shelf. Tap a page illustration to enlarge it, or tap an English word to see its meaning in Mexican Spanish and Simplified Chinese and hear it in all three languages. The reader remembers your level, language, and where you left off.
 
