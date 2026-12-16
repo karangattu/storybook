@@ -1,10 +1,10 @@
 # Bay Stories
 
-Bay Stories is a tablet-friendly reader for people learning English. It has ten illustrated stories about Bay Area history and everyday life, with five stories each for beginner and intermediate readers.
+Bay Stories is a tablet-friendly reader for people learning English. It has thirteen illustrated stories about Bay Area history and everyday life — eight for beginner readers and five for intermediate readers.
 
 Each story has four pages. In the library, choose a reading level — Beginner, Intermediate, or All stories — to filter the shelf. Tap a page illustration to enlarge it, or tap an English word to see its meaning in Mexican Spanish and Simplified Chinese and hear it in all three languages. The reader remembers your level, language, and where you left off.
 
-Switch languages at any point and choose **Listen to page** to hear the page in that language. [The local narration script](scripts/generate-local-narration.py) uses Kokoro for English and Mandarin and Piper for Mexican Spanish; [the intermediate audio script](scripts/generate-intermediate-audio.py) generates the intermediate stories' word audio the same way.
+Switch languages at any point and choose **Listen to page** to hear the page in that language. [The local narration script](scripts/generate-local-narration.py) uses Kokoro for English and Mandarin and Piper for Mexican Spanish; [the intermediate audio script](scripts/generate-intermediate-audio.py) and [the South Bay audio script](scripts/generate-south-bay-audio.py) generate those stories' word audio the same way.
 
 [Try Bay Stories](https://karangattu.github.io/storybook/) · Works offline once installed.
 
@@ -15,6 +15,9 @@ Switch languages at any point and choose **Listen to page** to hear the page in 
 - **Under the Arches** — Stanford University
 - **A Table for Four** — IKEA East Palo Alto
 - **Wings over the Marsh** — Palo Alto Baylands
+- **Two Friends and a Garage** — Palo Alto
+- **The Great Hangars** — Mountain View
+- **The House With Secret Doors** — San Jose
 
 ### Intermediate
 

@@ -349,6 +349,8 @@ dialog p { margin-block: .75rem 1.2rem; line-height: 1.55; }
   .story-card[href="#building-the-golden-gate"] img,
   .story-card[href="#morning-at-the-ferry-building"] img,
   .story-card[href="#under-the-bay"] img { object-position: 25% center; }
+  .story-card[href="#two-friends-and-a-garage"] img { object-position: 47% center; }
+  .story-card[href="#the-great-hangars"] img { object-position: 88% center; }
   .story-card h3 { font-size: 1.25rem; }
   .card-description { font-size: .9rem; line-height: 1.4; }
   .reader-nav { padding-block: .85rem; }

@@ -481,4 +481,148 @@ export const translations = {
       ],
     ],
   },
+  'two-friends-and-a-garage': {
+    titles: { es: 'Dos amigos y un garaje', zh: '两个朋友和一间车库' },
+    places: { es: 'Palo Alto', zh: '帕洛阿尔托' },
+    es: [
+      [
+        'En una calle tranquila de Palo Alto hay un pequeño garaje detrás de una casa. Mucha gente pasa frente a él cada día y no se detiene. Pero este pequeño garaje es famoso. En 1939, el negocio de las computadoras en Silicon Valley empezó dentro de una sala como esta.',
+        'Dos amigos jóvenes trabajaban en el garaje. Sus nombres eran Bill Hewlett y Dave Packard. Eran estudiantes de la Universidad Stanford, no muy lejos. Les gustaba construir máquinas y querían fundar una empresa juntos.',
+        'Los amigos no tenían mucho dinero. Pidieron prestado algo a un maestro en quien confiaban. En el garaje construyeron una máquina que hacía salir música de un altavoz. Fue una de las primeras máquinas de su tipo en el mundo.',
+      ],
+      [
+        'El garaje tenía una mesa de trabajo, herramientas en la pared y una pequeña oficina al fondo. Bill y Dave trabajaban muchas horas y almorzaban en la mesa. Su empresa hacía radios y otras máquinas que la gente quería comprar.',
+        'Un día, una empresa de cine en Los Ángeles pidió una máquina especial. Bill y Dave la construyeron en el garaje y la enviaron al sur. La máquina ayudaba a hacer sonidos para una película de dibujos animados. La empresa les pagó quinientos dólares. Fue su primer gran trabajo.',
+        'Los dos amigos estaban felices, pero también tenían un problema. El garaje era demasiado pequeño para su empresa en crecimiento. Necesitaban más espacio, más trabajadores y más mesas para sus máquinas. Una sala pequeña puede guardar ideas grandes, pero no empresas grandes por mucho tiempo.',
+      ],
+      [
+        'Hoy, los visitantes pueden pararse frente al garaje y mirar por las ventanas. Un pequeño letrero cuenta la historia de los dos amigos. Los guías muestran la mesa de trabajo donde Bill y Dave construyeron sus primeras máquinas hace más de ochenta años.',
+        'De este garaje creció una empresa con trabajadores en muchos países. Sus máquinas fueron a oficinas, escuelas, hospitales y hogares de todo el mundo. Mucha gente en Silicon Valley dice que su propia historia también empezó en un garaje.',
+        'Nora escucha al guía y mira la sencilla mesa junto a la ventana. —No se ve grande —dice—. El guía sonríe. —Las grandes empresas —responde él—, a menudo empiezan en salas pequeñas.',
+      ],
+      [
+        'Después de la visita, Nora camina a casa pasando los grandes árboles de Palo Alto. Piensa en Bill y Dave, dos amigos con herramientas, ideas y quinientos dólares prestados. Su garaje no era grande, pero su plan sí.',
+        'En garajes de todo el South Bay, la gente sigue trabajando hasta tarde en la noche. Unos construyen máquinas de música. Otros construyen juegos de computadora. Algunos todavía no han encontrado su idea, y eso está bien.',
+        'Toda empresa famosa necesita una primera sala, una primera mesa y amigos que se quedan después de medianoche. En Palo Alto, esa sala todavía está en pie, con su puerta verde y todo, esperando a que el próximo visitante se detenga y mire.',
+      ],
+    ],
+    zh: [
+      [
+        '在帕洛阿尔托一条安静的街道上，一栋房子后面立着一间小车库。每天有很多人从它门前走过，却不停下来。但这间小车库很有名。1939年，硅谷的计算机生意就是在一间这样的屋子里开始的。',
+        '两个年轻朋友在这间车库里工作。他们的名字是比尔·休利特和戴夫·帕卡德。他们是附近斯坦福大学的学生。他们喜欢造机器，想一起创办一家公司。',
+        '朋友们没多少钱。他们向一位信任的老师借了一些钱。在车库里，他们造了一台能让音乐从扬声器里出来的机器。它是世界上同类机器里最早的之一。',
+      ],
+      [
+        '车库里有一张工作台，墙上挂着工具，后面还有一间小办公室。比尔和戴夫每天工作很长时间，在桌边吃午饭。他们的公司生产收音机和其他人们想买的机器。',
+        '一天，洛杉矶的一家电影公司要一台特别的机器。比尔和戴夫在车库里把它造出来，送到了南方。这台机器帮助为一部动画片制作音效。那家公司付给他们五百美元。这是他们接到的第一笔大活儿。',
+        '两个朋友很高兴，但也有一个问题。车库对他们正在成长的公司来说太小了。他们需要更多的空间、更多的工人和更多放机器的桌子。一间小屋子能装下大想法，却装不下大公司太久。',
+      ],
+      [
+        '今天，游客可以站在车库前面，透过窗户往里看。一块小牌子讲述着两个朋友的故事。讲解员向人们展示比尔和戴夫八十多年前造第一批机器时用的那张工作台。',
+        '从这间车库成长起来的公司，在许多国家都有工人。它的机器被送往全世界的办公室、学校、医院和家庭。硅谷的许多人说，他们自己的故事也是从一间车库里开始的。',
+        '诺拉听着讲解员说话，看着窗边那张简单的桌子。她说：“它看起来不大。”讲解员笑了。“大公司，”他回答说，“常常从小房间开始。”',
+      ],
+      [
+        '参观之后，诺拉走回家，路过帕洛阿尔托高大的树木。她想着比尔和戴夫，两个朋友带着工具、想法和借来的五百美元。他们的车库不大，但他们的计划很大。',
+        '在整个南湾的车库里，人们至今仍在深夜工作。有的造音乐机器，有的做电脑游戏。有的还没有找到自己的想法，这也没关系。',
+        '每家著名公司都需要第一间屋子、第一张桌子，还有愿意陪到午夜之后的朋友。在帕洛阿尔托，那间屋子还立着，连绿色大门都还在，等着下一位游客停下来看一看。',
+      ],
+    ],
+  },
+  'the-great-hangars': {
+    titles: { es: 'Los grandes hangares', zh: '巨大的机库' },
+    places: { es: 'Mountain View', zh: '芒廷维尤' },
+    es: [
+      [
+        'Desde la casa de Leo en Sunnyvale, se puede ver un enorme edificio blanco sobre los árboles. Es más largo que un campo de fútbol americano y más ancho que una calle. El abuelo de Leo lo llama el Hangar, y trabajó allí cuando era joven.',
+        'El edificio está en Moffett Field en Mountain View. Hace mucho tiempo, dirigibles gigantes llamados blimps dormían dentro de él por la noche. Un blimp es como un globo grande con un bote pequeño debajo. Lleva a la gente lentamente por el cielo.',
+        'La gente de Sunnyvale y Mountain View creció con el hangar en el horizonte. En las mañanas despejadas, sus puertas brillan al sol. El abuelo de Leo dice que cuando las puertas estaban abiertas, todo el edificio parecía una boca.',
+      ],
+      [
+        'Dentro del hangar, el espacio vacío se siente más grande que cualquier salón de escuela. Antes los ingenieros construían y reparaban dirigibles ahí, en andamios muy por encima del piso. Leo camina por el largo piso y sus pasos hacen eco en la enorme sala.',
+        'Hoy los científicos trabajan en el centro de la NASA junto al hangar. Prueban aviones en túneles de viento gigantes, donde el aire fuerte empuja modelos de alas. También prueban robots que un día podrían conducir en Marte.',
+        '—¿Por qué el edificio es tan grande? —pregunta Leo a la guía—. Porque los dirigibles eran grandes —responde ella—, y porque las ideas grandes a veces necesitan salas grandes para crecer. Leo asiente y toca la pared de metal frío.',
+      ],
+      [
+        'Las puertas del hangar también son famosas. Pesan más que muchos autos, y equipos de trabajadores las abren lentamente para máquinas especiales. Cuando las puertas se deslizan, el sonido viaja por todo Mountain View, y la gente levanta la vista desde sus jardines.',
+        'El abuelo de Leo recuerda blimps pasando sobre Sunnyvale de noche, formas oscuras moviéndose sin hacer mucho ruido. Los niños salían corriendo a mirar. Algunas personas saludaban desde los porches, sin estar seguras de que los pilotos pudieran verlas, y saludaban de todos modos.',
+        'En el centro de visitantes, Leo prueba un pequeño túnel de viento con las manos. Una pantalla muestra números cuando el aire empuja más fuerte. —Así aprenden los ingenieros —dice la guía—. Primero en el viento. Después en el cielo.',
+      ],
+      [
+        'De camino a casa, en carro, Leo mira por el espejo cómo el hangar se hace más pequeño. Su abuelo le cuenta otra vez sobre los dirigibles, y esta vez Leo hace mejores preguntas. El pasado, está aprendiendo, no está solo en los libros.',
+        'Algunas noches el viejo hangar todavía guarda máquinas nuevas: telescopios, robots y aeronaves de alas extrañas. Los blimps se fueron, le dijo la guía, pero el trabajo adentro nunca se detuvo de verdad.',
+        'Leo levanta la vista cuando un avión cruza el cielo de la tarde sobre Mountain View. En alguna parte debajo de él, la gente está probando la próxima máquina en una sala llena de viento. Él saluda al cielo, solo por si acaso.',
+      ],
+    ],
+    zh: [
+      [
+        '从利奥在森尼维尔的家里，可以看到树梢上方一座巨大的白色建筑。它比一个橄榄球场还长，比一条街还宽。利奥的祖父叫它“机库”，他年轻时在那里工作过。',
+        '这座建筑位于芒廷维尤的莫菲特机场。很久以前，巨大的飞艇在夜里就停在里面休息。一艘飞艇像一个大气球，下面吊着一艘小船。它在天空中慢慢地载着人们飞行。',
+        '森尼维尔和芒廷维尤的人们从小就看着地平线上的机库长大。晴朗的早晨，它的门在阳光下闪耀。利奥的祖父说，门打开的时候，整座建筑看起来像一张大嘴。',
+      ],
+      [
+        '机库内部的空旷空间，感觉比任何学校礼堂都大。过去工程师们在里面搭建和修理飞艇，脚手架高到地板上方很远。利奥走过长长的地板，脚步声在巨大的房间里回响。',
+        '今天，科学家们在机库旁的美国宇航局中心工作。他们在巨大的风洞里测试飞机，强风推着机翼的模型。他们还测试机器人，希望有一天它们能在火星上行驶。',
+        '“这座建筑为什么这么大？”利奥问讲解员。“因为飞艇很大，”她回答，“而且因为大想法有时需要大房间来成长。”利奥点点头，摸了摸冰凉的金属墙。',
+      ],
+      [
+        '机库的门也很有名。它们比很多汽车都重，工人们团队合作，慢慢地为特殊机器打开它们。当大门滑动时，声音传遍芒廷维尤，人们会从花园里抬起头来。',
+        '利奥的祖父记得，夜里飞艇从森尼维尔上空经过，黑色的身影移动时几乎没有什么声音。孩子们跑出去看。有些人从门廊挥手，不确定飞行员能不能看见他们，还是挥了挥手。',
+        '在游客中心，利奥用手试了一个小风洞。空气推得越用力，屏幕上的数字就越大。“工程师就是这样学习的，”讲解员说。“先在风里。然后在天上。”',
+      ],
+      [
+        '回家去森尼维尔的路上，利奥从后视镜里看着机库渐渐变小。祖父又给他讲飞艇的事，这一次利奥问的问题更好了。他正在学到，过去不只在书本里。',
+        '有些夜晚，老机库里还放着新机器：望远镜、机器人和翅膀形状奇怪的飞行器。飞艇已经离开了，讲解员告诉他，但里面的工作从来没有真正停过。',
+        '一架飞机飞过芒廷维尤傍晚的天空时，利奥抬起头。在它下方某处，人们正在一间满是风的房间里测试下一台机器。他向天空挥了挥手，以防万一。',
+      ],
+    ],
+  },
+  'the-house-with-secret-doors': {
+    titles: { es: 'La casa de las puertas secretas', zh: '有许多秘密门的房子' },
+    places: { es: 'San Jose', zh: '圣何塞' },
+    es: [
+      [
+        'Detrás de una puerta de jardín en San Jose hay una casa muy extraña. Tiene escaleras que suben hasta un techo y puertas que se abren sobre paredes. Gente de toda California viene a visitarla, porque ninguna casa en América está construida exactamente como esta.',
+        'Nuestra guía se llama Rosa, y ha trabajado en la casa durante diez años. —Síganme y quédense cerca —dice, abriendo la puerta del jardín—. Algunas salas aquí no están terminadas. Algunas nunca debieron terminarse.',
+        'Amy visita la casa con su hermano, Tom. A Tom le encantan las puertas secretas en los libros y las películas. —¿Hay una puerta secreta en esta casa? —le pregunta a Rosa. Ella sonríe. —Hay puertas por todas partes aquí. Ese es el problema.',
+      ],
+      [
+        'La casa era de Sarah Winchester. Su esposo hacía rifles en una fábrica muy lejos, y cuando él murió, Sarah estaba muy triste y muy rica. Se mudó a San Jose y compró una pequeña casa de campo de ocho habitaciones.',
+        'Entonces Sarah empezó a construir. Los carpinteros trabajaban día y noche, año tras año. Agregaron habitaciones, torres, ventanas y escaleras. Los periódicos decían que ella construía sin un plan, y el trabajo en la casa no se detuvo por treinta y ocho años.',
+        'Amy sube una escalera que termina en un techo plano. Tom encuentra una puerta que se abre sobre una pared. —¿Sarah cometía errores? —pregunta Amy. Rosa niega con la cabeza. —Ella no estaba terminada. Hay una diferencia.',
+      ],
+      [
+        'Algunas personas dicen que Sarah creía que la casa tenía que crecer para siempre para alejar la mala suerte. Otros dicen que simplemente le encantaba construir. Nadie conoce todas sus razones. La casa las guarda, detrás de sus muchas puertas.',
+        'La casa tiene cientos de ventanas y puertas, y algunas escaleras suben solo para bajar otra vez. Amy cuenta las puertas en voz alta y pierde la cuenta dos veces. Tom fotografía una ventana dentro de otra ventana y se ríe.',
+        'En el jardín después del recorrido, Amy y Tom compran limonada y se sientan bajo un árbol. —Me gustaron las escaleras a ninguna parte —dice Tom—. A mí también —dice Amy—. Quiero una casa con uno o dos secretos. No doscientas habitaciones de ellos.',
+      ],
+      [
+        'Cada año, miles de visitantes caminan los pasillos de la casa de Sarah en San Jose. Suben las escaleras extrañas, abren las puertas curiosas, y hacen la pregunta que Rosa escucha cada semana: —¿Por qué construyó así?',
+        'Los historiadores todavía estudian la casa hoy. Encuentran nuevos detalles en fotografías viejas y aprenden cómo trabajaban los carpinteros hace cien años. La casa es un rompecabezas que la gente disfruta resolviendo, aunque falta la última pieza.',
+        'En el tren a casa, Amy mira sus fotos de puertas y ventanas. —La próxima vez —le dice a Tom—, contaremos las escaleras. Tom cierra los ojos y sonríe. Algunas casas son famosas por ser grandes, piensa. Esta es famosa por ser interesante.',
+      ],
+    ],
+    zh: [
+      [
+        '在圣何塞一扇花园门后面，立着一栋非常奇怪的房子。它有通向天花板的楼梯，还有打开就对着墙的门。加利福尼亚各地的人都来参观它，因为美国没有一栋房子像这样建。',
+        '我们的讲解员叫罗莎，她在这栋房子里工作了十年。“跟着我，别走远，”她打开花园门说。“有些房间还没有建完。有些本来就不应该建完。”',
+        '艾米和哥哥汤姆一起来参观这栋房子。汤姆喜欢书和电影里的秘密门。“这栋房子里有秘密门吗？”他问罗莎。她笑了笑。“这里到处都是门。那就是问题所在。”',
+      ],
+      [
+        '这栋房子原来是莎拉·温彻斯特的。她的丈夫在很远的一家工厂造步枪，他去世时，莎拉非常难过，也非常富有。她搬到圣何塞，买了一栋有八个房间的小农舍。',
+        '然后莎拉开始建造。木匠们日夜工作，一年又一年。他们加建房间、塔楼、窗户和楼梯。报纸说她没有计划地建造，这栋房子的工程三十八年没有停过。',
+        '艾米爬上一段通向平坦天花板的楼梯。汤姆找到一扇打开就对着墙的门。“莎拉是犯了错误吗？”艾米问。罗莎摇摇头。“她还没有建完。这是有区别的。”',
+      ],
+      [
+        '有些人说，莎拉相信这栋房子必须不断长大，才能挡开厄运。另一些人说她只是喜欢建造。没有人知道她所有的原因。房子把它们藏在许多门后面。',
+        '这栋房子有数百扇窗户和门，有些楼梯上去只是为了再下来。艾米大声数门，数丢了两次。汤姆拍下一扇坐在另一扇窗户里的窗户，笑了起来。',
+        '参观结束后，在花园里，艾米和汤姆买了柠檬水，坐在树下。“我喜欢那些通向无处可去的楼梯，”汤姆说。“我也是，”艾米说。“我想要一栋有一两个秘密的房子。不是两百个房间的秘密。”',
+      ],
+      [
+        '每年，成千上万的游客走过莎拉在圣何塞的房子的走廊。他们爬奇怪的楼梯，打开好奇的门，问罗莎每周都听到的同一个问题：“她为什么这样建？”',
+        '历史学家们今天仍在研究这栋房子。他们从老照片里发现新细节，了解一百年前木匠们是怎样工作的。这栋房子是一个谜题，人们喜欢解开它，哪怕最后一块拼图不见了。',
+        '在回家的火车上，艾米看着她拍的门和窗户的照片。“下一次，”她对汤姆说，“我们来数楼梯。”汤姆闭上眼睛笑了。有些房子因为大而出名，他想。这栋房子因为有趣而出名。',
+      ],
+    ],
+  },
 };

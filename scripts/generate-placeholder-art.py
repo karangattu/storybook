@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["pillow>=10"]
 # ///
-"""Generate placeholders only for missing intermediate story artwork."""
+"""Generate placeholders only for stories listed in palettes with missing artwork."""
 
 import json
 import random
@@ -23,6 +23,9 @@ palettes = {
     'angel-island': ((28, 66, 70), (150, 138, 92)),
     'ferry-building': ((30, 58, 74), (86, 128, 110)),
     'under-bay': ((16, 36, 54), (52, 96, 110)),
+    'little-garage': ((44, 54, 40), (140, 108, 66)),
+    'great-hangars': ((24, 62, 92), (96, 148, 152)),
+    'secret-doors': ((52, 36, 54), (150, 98, 70)),
 }
 
 
@@ -67,17 +70,17 @@ stories = json.loads(subprocess.check_output([
     'node', '--input-type=module', '-e', '''
     import { stories } from './app/stories.mjs';
     console.log(JSON.stringify(stories
-      .filter(({ level }) => level === 'intermediate')
       .map(({ id, title, cover, illustrations }) => ({ id, title, cover, illustrations }))));
     ''',
 ], cwd=root))
 
+stories = [story for story in stories if story['cover'] in palettes]
 for story in stories:
     top, bottom = palettes[story['cover']]
     cover_path = media / f"{story['cover']}.webp"
     if not cover_path.exists():
         cover = placeholder((900, 507), top, bottom, story['title'],
-                            'Intermediate story · Bay Area collection',
+                            'Bay Area collection · placeholder art',
                             'PLACEHOLDER', story['id'])
         cover.save(cover_path, quality=88)
         print(f"cover {cover_path.name}", flush=True)
