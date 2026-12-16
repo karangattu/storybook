@@ -241,4 +241,244 @@ export const translations = {
       ],
     ],
   },
+  'the-night-the-city-shook': {
+    titles: { es: 'La noche en que tembló la ciudad', zh: '城市震动的那一夜' },
+    places: { es: 'San Francisco, 1906', zh: '1906年的旧金山' },
+    es: [
+      [
+        'San Francisco, abril de 1906. Elias Roth abría su pequeña panadería en la avenida Columbus antes del amanecer, como hacía todas las mañanas desde hacía veinte años. Mezclaba la masa, alimentaba el horno de ladrillo y escuchaba las carretas más tempranas traquetear sobre los adoquines. A las cinco en punto, los primeros clientes estarían esperando pan caliente en la puerta.',
+        'A diez minutos después de las cinco empezó el temblor. Los platos traqueteaban en sus estantes, las ventanas se agrietaron como hielo fino, y el gran horno crujió como si intentara ponerse de pie. Elias se lanzó bajo la pesada mesa de trabajo mientras frascos, herramientas y sacos de harina caían a su alrededor en una nube blanca.',
+        'Cuando la tierra finalmente se quedó quieta, Elias salió arrastrándose del polvo de harina y miró su panadería. El frente de la tienda se había derrumbado sobre la calle, y el olor a gas se extendía desde una tubería rota. Más allá de los techos, una campana de iglesia sonaba y sonaba sin parar. Todavía nadie entendía cuánto de la ciudad se había caído.',
+      ],
+      [
+        'Por todo San Francisco empezaban incendios en cocinas y hoteles. Elias cargaba cubetas de agua desde una cisterna con sus vecinos, pero la presión había desaparecido porque las tuberías principales se habían roto bajo tierra. Cuadra por cuadra, las llamas se extendían más rápido de lo que los bomberos podían seguirlas, alimentadas por vientos fuertes y casas de madera apretadas unas contra otras.',
+        'Al mediodía llegaron soldados con órdenes de sacar a la gente de los edificios que estaban a punto de quemarse. Elias cerró con llave lo que quedaba de su panadería, envolvió sus libros de cuentas en hule y empujó su carrito de mano hacia el parque Golden Gate. A su alrededor fluía un río de familias que cargaban maletas, jaulas de pájaros, colchones y el único objeto que cada persona se negaba a dejar atrás.',
+        'Esa primera noche en el parque, miles de extraños durmieron en filas de tiendas de campaña y cobijas abiertas. Elias, que lo había perdido casi todo, encendió una estufa prestada al amanecer y horneó pan para cualquiera que se acercara. El trabajo mantenía sus manos ocupadas. También le impedía pensar en la calle que quizá nunca volvería a ver.',
+      ],
+      [
+        'Durante semanas, los campamentos del parque crecieron hasta convertirse en ciudades pequeñas. Elias horneaba en una cocina comunitaria junto a enfermeras, maestros y cocineros que también habían perdido sus hogares. La gente compartía café, clasificaba ropa donada e intercambiaba noticias de familiares perdidos. Aunque los refugiados no tenían casi nada, casi todos insistían en pagarle con algo: una moneda, un botón, una historia sobre un hermano en Oakland.',
+        'La esposa de Elias, Marta, organizaba a las mujeres que clasificaban la ropa donada bajo los árboles. Llevaba un cuaderno de nombres, en parte para ayudar a las familias a encontrarse y en parte para robar un momento de orden al caos. —Reconstruiremos —decía a una niña asustada que se aferraba a la misma muñeca desde la mañana del terremoto—. Las ciudades no son solo edificios. Las ciudades son gente que se niega a irse.',
+        'Los incendios ardieron tres días, pero no fueron lo peor del desastre. Los ingenieros discutían después que la mayoría de los edificios había sobrevivido al temblor mismo, solo para ser destruidos después por las llamas y por la dinamita usada para detenerlas. Elias escuchaba estos argumentos con las manos en la masa. Ya conocía la parte que le importaba a un panadero: el fuego necesita combustible, agua y tiempo, y la ciudad se había quedado sin las tres cosas a la vez.',
+      ],
+      [
+        'Cuando Elias finalmente regresó a la avenida Columbus, encontró un campo de ladrillo e hierro retorcido donde había estado su tienda. Sin embargo, el pesado horno de ladrillo, construido por su padre, seguía en pie entre los escombros, chamuscado pero intacto. Elias se quedó ante él un largo minuto. Entonces hizo lo que los panaderos han hecho siempre después de los desastres: limpió las cenizas y encendió un fuego en él.',
+        'El nuevo San Francisco se levantó más rápido de lo que muchos expertos habían predicho, pero se levantó de otra manera. Los inspectores exigían paredes más fuertes, y los arquitectos aprendieron a construir estructuras que podían doblarse sin romperse. Elias reconstruyó su panadería con un horno reforzado y una puerta de acero, y contrató a dos jóvenes que habían dormido junto a él en el parque.',
+        'Años después, los escolares a veces le preguntaban a Elias cómo se había sentido el terremoto. Siempre respondía con honestidad: —Como si el mundo fuera una mesa y alguien hubiera levantado una esquina—. Entonces les daba a cada niño un panecillo caliente y señalaba la calle, donde la gente se apresuraba al trabajo. —El suelo se mueve —decía—. Así que construyan bien, horneen pan y cuiden a sus vecinos. Esa es toda la lección.',
+      ],
+    ],
+    zh: [
+      [
+        '1906年4月，旧金山。伊莱亚斯·罗斯像过去二十年里每一个清晨那样，在日出前打开他在哥伦布大街上的小面包房。他和面、给砖烤炉添柴，听着最早的马车在石块路面上哐当作响地驶过。五点整，第一批顾客就会在门口等着买热面包。',
+        '五点过十分，震动开始了。盘子在架子上哐当作响，窗户像薄冰一样裂开，大烤炉嘎吱作响，好像想站起来似的。伊莱亚斯扑到沉重的工作台下面，罐子、工具和一袋袋面粉在他周围落下来，扬起一片白雾。',
+        '大地终于安静下来时，伊莱亚斯从面粉灰里爬出来，盯着自己的面包房。店面已经塌到街上，破裂的管道里散发出煤气味。屋顶那头，一口教堂的钟一下一下地敲个不停。还没有人明白，这座城市到底塌了多少。',
+      ],
+      [
+        '整个旧金山，厨房和酒店里都开始起火。伊莱亚斯和邻居们从蓄水池里提水桶救火，但主管道在地下破裂，水压已经没了。一条街接一条街，火焰蔓延得比消防员赶到的速度还快，强风和紧挨在一起的木屋为它添柴。',
+        '中午时分，士兵们赶到，奉命把人们从即将烧毁的建筑里撤出来。伊莱亚斯锁上他面包房的残余部分，把账本用油布包起来，推着手推车朝金门公园走去。他身边流淌着一队队家庭，长龙一般，他们扛着手提箱、鸟笼、床垫，还有每个人都不肯丢下的那一样东西。',
+        '在公园里的第一个夜晚，成千上万的陌生人排成一行行，睡在帐篷和摊开的毯子里。伊莱亚斯几乎失去了一切，他在黎明时点起借来的炉子，为任何走近他的人烤面包。干活让他的双手忙个不停。这也让他不用去想那条他或许再也见不到的街道。',
+      ],
+      [
+        '接下来的几个星期，公园里的营地越长越大，变成了小小的城市。伊莱亚斯在一个公共厨房里烤面包，身边是护士、老师和同样失去家园的厨师。人们分享咖啡、整理捐来的衣服，互通失踪亲人的消息。虽然难民们几乎一无所有，但几乎每个人都坚持要给他点什么——一枚硬币、一颗纽扣、一个在奥克兰的兄弟的故事。',
+        '伊莱亚斯的妻子玛尔塔组织女人们在树下整理捐来的衣服。她记着一本名字名单，部分是为了帮家人彼此找到，部分是为了从混乱里偷走片刻的秩序。她对一个受惊的孩子说：“我们会重建的。”那孩子从地震那天早上起就一直紧抱着同一个娃娃。“城市不只是建筑。城市是拒绝离开的人们。”',
+        '大火烧了三天，但那还不是这场灾难里最糟的部分。工程师们后来争论说，大多数建筑其实扛住了震动本身，却还是被随后的火焰、还有用来阻挡火焰的炸药毁掉了。伊莱亚斯双手揉着面团听他们争论。他早就知道对一个面包师来说要紧的部分：火需要燃料、水和时间——而这座城市那段时间一样都没有了。',
+      ],
+      [
+        '当伊莱亚斯终于回到哥伦布大街时，他发现自己的店曾经站着的地方只剩一片砖块和扭曲的铁。不过那座沉重的砖烤炉——他父亲建的——还立在废墟里，被熏黑了却完好无损。伊莱亚斯在它面前站了长长一分钟。然后他做了面包师在灾难之后总是做的事：清掉灰烬，在炉子里生起火。',
+        '新的旧金山崛起的速度比许多专家预料的还快，但它是用不同的方式崛起的。检查员要求更坚固的墙，建筑师们学会了建造能弯曲而不折断的结构。伊莱亚斯用加固的烤炉和钢门重建了面包房，还雇了两个曾睡在他旁边的年轻人。',
+        '多年以后，小学生有时会问伊莱亚斯地震是什么感觉。他总是诚实地回答：“就像世界是一张桌子，有人抬起了桌子的一角。”然后他递给每个孩子一个热乎乎的小面包，指向街道，那里的人们正匆匆赶去上班。“地面会动，”他说。“所以要打好地基、烤好面包、照顾好邻居。这就是全部的教训。”',
+      ],
+    ],
+  },
+  'building-the-golden-gate': {
+    titles: { es: 'La construcción del puente Golden Gate', zh: '建造金门大桥' },
+    places: { es: 'Puente Golden Gate', zh: '金门大桥' },
+    es: [
+      [
+        'Cuando Frank Doyle se apuntó para construir el puente Golden Gate en enero de 1933, su madre se persignó y preguntó si los hombres pensaban de verdad colgar una carretera en el aire. Frank, que había crecido trabajando en la máquina de su padre, solo sonrió. Alguien tenía que conectar San Francisco con los condados del otro lado del estrecho, y él pensaba cobrar por hacerlo.',
+        'Joseph Strauss, el ingeniero jefe del puente, había luchado por el proyecto durante más de quince años antes de que alguien volteara una pala de tierra. Los escépticos llamaban imposible al estrecho: agua profunda, mareas violentas, niebla que tragaba barcos enteros y vientos que podían arrancar una llave de una mano descuidada. Strauss les respondió con dibujos, cálculos y una paciencia que duró más que cualquier comité.',
+        'Frank empezó en la torre sur, donde el agua era menos profunda, pero el trabajo no era más suave. Las cuadrillas de remachadores se movían como bailarines en parejas: un hombre lanzaba el remache caliente, otro lo atrapaba en un cono y un tercero lo clavaba de un martillazo que sonaba en toda la bahía. Si perdías una señal, alguien dejaba caer acero sobre los dedos de otro.',
+      ],
+      [
+        'Para el segundo año, las torres salían de la niebla como las patas de un animal enorme que pensara quedarse ahí para siempre. Frank trabajaba a setecientos pies sobre el agua, donde el viento le empujaba los hombros y la ciudad bajo él parecía el dibujo de casas de un niño. Aprendió a confiar en el arnés, en la cuerda y en los hombres a su lado.',
+        'Hilar los cables era el trabajo que Frank más amaba y más temía. Las cuadrillas llamadas hilanderos cruzaban el aire abierto por pasarelas estrechas, guiando miles de alambres individuales de torre a torre y tejiéndolos en una sola cuerda brillante. Un solo error podía enredar todo el cable, y el viento, Frank lo sabía, esperaba exactamente ese error.',
+        'Bajo el tablero, los ingenieros extendieron una amplia red de seguridad de orilla a orilla. Los hombres bromeaban sobre ella, pero nadie cruzaba sin mirar hacia abajo al menos una vez. Frank estaba en la cuadrilla el día en que atrapó un derrick en caída, siete toneladas de acero que, si no, habrían matado a los hombres que trabajaban debajo.',
+      ],
+      [
+        'Con los años, la red atrapó a diecinueve hombres en caída, cada uno moreteado, aterrorizado y muy vivo. Los periódicos dieron a los sobrevivientes un apodo, el Club Camino al Infierno, y Frank, que había ayudado a subir a dos de ellos por la baranda, nunca más se quejó de abrocharse el arnés por la mañana. Había visto para qué servía la red.',
+        'La niebla era la compañera constante y la enemiga constante de la cuadrilla. Algunas mañanas las torres desaparecían mientras Frank estaba sobre ellas, y la única prueba de la ciudad era el sonido de las bocinas de los barcos abriéndose camino a tientas por el estrecho. Los capataces miraban las banderas para medir el viento, y el trabajo se detenía cuando las ráfagas podían llevarse a un hombre de lado.',
+        'No todos los que trabajaban en el puente sobrevivían a la altura, al clima y al peso puro del acero. Frank asistió a más funerales en cuatro años que en toda su vida anterior, y llegó a entender algo que su madre nunca había entendido: los hombres no eran descuidados, y el puente no era maldito. Construirlo era simplemente un trabajo peligroso, hecho con cuidado, por gente que se negaba a rendirse por miedo.',
+      ],
+      [
+        'El puente se abrió en la primavera de 1937, adelantado al cronograma y por debajo del presupuesto: un milagro, decían los periódicos, después de cuatro años de niebla, viento y acero cayendo. El primer día, miles de peatones caminaron el tablero mientras Frank estaba junto a su madre en la torre sur, viendo a los extraños confiar en la carretera que su cuadrilla había tejido bajo sus pies.',
+        'El color sorprendió a todos los que esperaban que el puente desapareciera en la niebla. Su diseñador había querido un rojo anaranjado brillante que destacara contra el estrecho, y bajo el sol de la mañana las torres ardían como el interior de un horno. La madre de Frank tocó la baranda con un dedo, como si todavía estuviera caliente.',
+        'Frank nunca volvió a vivir lejos de un puente, aunque nunca trabajó en otro. Siempre que la niebla cerraba el estrecho, conducía hasta la orilla y escuchaba el zumbido del tráfico sobre su cabeza. —La gente cree que el puente es acero —solía decir—. No lo es. Es paciencia. Son remaches, cables, cálculos... y diecinueve hombres que vivieron porque alguien pensó en colgar una red.',
+      ],
+    ],
+    zh: [
+      [
+        '1933年1月，弗兰克·多伊尔报名去建金门大桥时，他母亲画起十字，问男人们是不是真的打算把一条路挂到空中。弗兰克从小在父亲的机器厂干活，他只是笑笑。总得有人把旧金山和海峡那头的郡县连起来，而他打算靠这份活儿赚钱。',
+        '大桥的总工程师约瑟夫·施特劳斯为这个工程奋斗了十五年多，才有人铲起第一锹土。怀疑者说这条海峡根本不可能架桥：水深、潮急、雾会吞没整艘船，风还能把扳手从粗心人的手里扯走。施特劳斯用图纸、计算和比任何委员会都更有耐心的等待，回答了他们。',
+        '弗兰克从南塔开始干活，那边的水没那么深，但活儿一点也不轻松。铆接队像舞者一样两人一组配合：一个人扔出烧红的铆钉，另一个用漏斗接住，第三个人一锤敲进去，锤声传遍整个海湾。错过一个信号，就会有人把钢块掉到别人的手指上。',
+      ],
+      [
+        '到第二年，桥塔从雾里升起，像一头庞然大物的双腿，打算永远站在这里。弗兰克在七百尺高的水面上方干活，风推着他的肩膀，下面的城市看起来像孩子画的房子图。他学会了信任安全带、绳子，还有身边的工友们。',
+        '编缆绳是弗兰克最爱、也最怕的活儿。被称为“编绳工”的工人们走在窄窄的猫道上，在高空引导成千上万根钢丝从一座塔到另一座塔，把它们编成一条闪亮的粗缆。一个错误就能缠乱整条缆绳，而风，弗兰克知道，正等着那个错误。',
+        '桥面下面，工程师们从一岸到另一岸张开了一张宽宽的安全网。工人们拿它开玩笑，但没有人过桥时不至少往下看一眼。弗兰克就在那天的工作队里，网子接住了一台坠落的起重机——七吨重的钢家伙，不然就要砸死下面干活的人了。',
+      ],
+      [
+        '这些年里，安全网接住了十九个坠落的男人，每一个都青一块紫一块，吓坏了，但都活着。报纸给幸存者们起了个绰号：“通往地狱俱乐部的半路站”。弗兰克帮着把其中两个拉过栏杆，从那以后再也不抱怨早上系安全带了。他见过这张网是干什么用的。',
+        '雾是工队不断的伙伴，也是不断的敌人。有些早晨，弗兰克站在塔上的时候，塔都消失在了雾里，城市存在的唯一证据是船只摸索着穿过海峡时的汽笛声。工头看旗判断风力，每当阵风能横着把人吹倒时，活儿就得停下来。',
+        '并不是所有在大桥上干活的人都熬过了高度、天气和纯粹的钢的重量。弗兰克四年来参加的葬礼，比他一生其余时间加起来还多，他也渐渐明白了一件他母亲永远不会懂的事：男人们不是粗心，大桥也不是被诅咒了。建造它就是危险的工作，由小心翼翼、拒绝被恐惧吓退的人们完成。',
+      ],
+      [
+        '1937年春天，大桥开通了，工期提前，预算还结余——报纸说这是个奇迹，此前经历了四年雾、风和坠落的钢。第一天，成千上万的行人走过桥面，弗兰克站在南塔边他母亲身旁，看着陌生人们踏上他们工队在他们脚下编织出的道路。',
+        '这颜色让所有以为大桥会消失在雾中的人感到惊讶。设计师想要一种鲜明的橘红色，能在海峡背景里跳出来，晨光下桥塔烧得像窑炉内部一样。弗兰克的母亲用一根手指碰了碰栏杆，好像它仍然是烫的一样。',
+        '弗兰克此后再也没有住在离桥很远的地方，虽然他再没在桥上干过活。每当雾笼罩海峡，他总会开车到岸边，听头顶上车流的嗡嗡声。“人们以为大桥是钢做的，”他常说。“不是。是耐心。是铆钉、缆绳、计算——还有十九个因为有人想起来挂一张网而活下来的人。”',
+      ],
+    ],
+  },
+  'poems-on-the-wall': {
+    titles: { es: 'Poemas en la pared', zh: '墙上的诗' },
+    places: { es: 'Angel Island', zh: '安热尔岛' },
+    es: [
+      [
+        'El ferry desde San Francisco cruzó la bahía en una mañana gris de 1924, y Mei estaba en la baranda con su paquete de ropa apretado contra el pecho. Frente a ella se levantaba Angel Island, verde y tranquila, tan diferente de los puertos llenos de gente de su tierra. Había viajado casi un mes para llegar a esta orilla, y creía que la parte más difícil del viaje ya había quedado atrás.',
+        'No era así. Los funcionarios llevaron a Mei y a los demás pasajeros chinos a un edificio grande de madera rodeado por una cerca alta, y por primera vez en el viaje sintió miedo. Su padre había enviado instrucciones desde Chinatown en San Francisco: responder cada pregunta de la misma manera, decir la verdad y no molestarse cuando los funcionarios preguntaran por nombres y pueblos.',
+        'Esa primera noche, Mei durmió en una sala larga de literas de madera, filas de mujeres y niños separados de los hombres por una sola pared. Los bebés lloraban, las toses hacían eco, y alguien junto a la ventana tarareaba una canción cantonés muy bajito. Mei miraba el techo e intentaba memorizar las respuestas a preguntas que podrían decidir si volvía a ver a su padre alguna vez.',
+      ],
+      [
+        'Los días se volvieron semanas. Cada mañana, los detenidos se formaban en fila para la lista de asistencia, comían en silencio y esperaban su turno para el interrogatorio. Desde el patio de ejercicios, Mei veía San Francisco brillar al otro lado del agua, lo bastante cerca para llegar allí en una tarde y lo bastante lejos para sentirse como otro mundo. Llegaban cartas de su padre, pero los funcionarios las abrían y las leían antes de que llegaran a sus manos.',
+        'Fue una mujer más mayor en la fila de literas de Mei quien le mostró primero los poemas. En las paredes de madera de los barracones, detenidos anteriores habían grabado caracteres chinos con las uñas y pinceles, línea tras línea de nostalgia. El papel estaba prohibido, la tinta era preciosa, y sin embargo las paredes estaban cubiertas de escritos: lamentos por los padres, quejas sobre los funcionarios, y un poema corto sobre la luna saliendo sobre la bahía.',
+        'Mei leía los poemas en voz alta a las mujeres que no podían leerlos, y por las tardes su voz se volvía el sonido de la sala. Había escrito poemas en su pueblo, en secreto, en el reverso de sus ejercicios escolares. Ahora, por primera vez, consideraba agregar sus propias palabras a la pared. Sus dedos, pensaba, eran tan buenos como las uñas de cualquiera.',
+      ],
+      [
+        'Cuando llegó la audiencia de Mei, un intérprete se sentó a su lado mientras los funcionarios preguntaban por la lavandería de su padre, la tumba de su madre y el callejón exacto donde había vivido su familia. Mei respondía despacio, aterrada de que una sola fecha equivocada la enviara de vuelta al otro lado del océano. Los funcionarios lo anotaban todo, lo comparaban con el testimonio anterior de su padre y le decían que esperara la decisión.',
+        'Esperar era más difícil que responder. Las mujeres aprobadas lloraban de alivio y volvían a sus literas a empacar, mientras las demás, todavía esperando, les pedían noticias del mundo exterior. Cuando finalmente llegó su aviso de aprobación, Mei sintió alegría y culpa en el mismo aliento. Otras se quedarían tras estas paredes de madera por meses, algunas por años, simplemente porque sus documentos contaban una historia que los funcionarios decidían no creer.',
+        'En su última noche, Mei pidió prestado un pincel a una amiga liberada semanas antes y grabó su poema junto a la ventana, donde caía la luz de la luna. Era corto: que el mar conecta en vez de separar, que un pueblo llevado en la memoria pesa casi nada, y que quien leyera sus palabras después supiera que ella también había esperado allí, y que luego había ido a casa.',
+      ],
+      [
+        'Su padre la esperaba en el muelle cuando el ferry llegó a San Francisco, más delgado de lo que recordaba y sosteniendo una bolsa de papel con naranjas, como si los regalos pudieran cerrar una década de distancia. Había dirigido una lavandería en Chinatown desde antes de que Mei naciera y había ahorrado, año tras año, para el pasaje de una hija que apenas conocía. Subieron en el teleférico por una calle empinada sin hablar mucho, ambos con miedo de decir algo equivocado.',
+        'La vida en la nueva ciudad se movía rápido alrededor de Mei: clases de inglés por las tardes, largas horas doblando camisas, y calles que olían a ajo frito y agua salada. Pero el poema de Angel Island se quedó con ella. Una noche de invierno se lo recitó a su padre, y él escuchó con los ojos cerrados, oyendo a su hija convertirse, finalmente, en alguien que pertenecía a ambas orillas a la vez.',
+        'Años después, Mei regresó a Angel Island como visitante. Los barracones habían sido restaurados como museo, y su poema, desvaído pero legible, estaba tras un cristal donde los escolares se detenían a leer. Mei no dijo nada a la guía. Solo puso la palma contra el cristal frío, cerca de los caracteres que había grabado como una joven en una sala de madera, y se quedó ahí un rato más que los demás.',
+      ],
+    ],
+    zh: [
+      [
+        '1924年一个灰蒙蒙的早上，渡轮从旧金山横渡海湾，梅站在栏杆边，把装着衣服的包裹紧紧抱在胸前。她面前是安热尔岛，青绿而宁静，和家乡那些挤满人的港口完全不同。她已经旅行了将近一个月才到达这片海岸，她以为旅程里最难的部分已经过去了。',
+        '并不是这样。官员们把梅和其他中国乘客带进一座被高栅栏围住的大木楼，这是她旅途中第一次感到害怕。父亲从旧金山的唐人街寄来指示：每个问题都用同样的方式回答，说实话，当官员们问起姓名和村庄时不要生气。',
+        '第一个夜晚，梅睡在一间长长的木头双层床宿舍里，一排排妇女和孩子只隔着一堵墙与男人们分开。婴儿哭着，咳嗽声回荡着，靠窗有人轻声哼唱一支广东歌谣。梅盯着天花板，试着背诵那些可能决定她还能不能再见到父亲的问题的答案。',
+      ],
+      [
+        '天数变成了星期。每天早上，被拘留者排队等候点名，默默地吃饭，然后等着轮到自己被盘问。从活动场上，梅能看到旧金山在水对岸发光，近到一个下午就能到达，又远得像另一个世界。父亲的信寄到了，但官员们在送到她手里之前就先打开读过了。',
+        '是梅同一排床铺上的一位年长的妇女先向她展示了那些诗。在营房的木墙上，以前的被拘留者用指甲和毛笔刻下汉字，一行行思乡之情。纸张是禁用的，墨水金贵，可墙上却写满了文字——对父母的哀叹、对官员的抱怨，还有一首关于月亮升起在海湾上空的短诗。',
+        '梅大声读诗给那些不识字的妇人们听，傍晚时她的声音成了整间屋子的声音。她在村子里偷偷写过诗，写在学校习题的背面。现在她第一次考虑把自己的话也刻到墙上。她想，她的手指和任何人的指甲一样好用。',
+      ],
+      [
+        '梅的听证终于来了，官员们问她父亲的洗衣店、她母亲的坟墓、她家人住过的确切小巷时，一位口译员坐在她身边。梅慢慢地回答，害怕一个错误的日期就会把她送回大洋那头。官员们把一切都记下来，和父亲先前的口供对照，然后叫她等决定。',
+        '等候比回答更难。获批的妇女们喜极而泣，回到床铺收拾行李，而还在等候的人向她们打听外面的世界。当梅的批准通知终于到达时，她在一口气里同时感到高兴和负罪。她们当中的其他人会在这些木墙后面再待上几个月，有些待上几年，只因为她们的文书讲述的故事，是官员们选择不相信的。',
+        '最后一晚，梅向几星期前获释的朋友借了一支毛笔，在窗边月光落下的地方刻下她的诗。诗很短：大海连接而不是分隔；一个装在记忆里的村庄几乎没有重量；后来读到她话的人应该知道，她也在这里等过——然后，她回家了。',
+      ],
+      [
+        '渡轮抵达旧金山时，父亲在码头等她，比她记忆中更瘦，手里拿着一袋纸包的橙子，好像礼物能拉近十年的距离。他在梅出生前就经营唐人街的洗衣店，一年又一年攒钱，为一个几乎不认识的女儿付路费。他们坐缆车上了一条陡坡的街道，没有多说话，两人都怕说错什么。',
+        '在新城市里，生活在梅身边飞快运转：傍晚的英语课、叠衬衫的长工时、闻起来有炸蒜和海水味的街道。但安热尔岛上的诗一直跟随着她。一个冬天夜里，她把诗背给父亲听，他闭着眼睛听着，听着女儿终于成为一个同时属于两岸的人。',
+        '多年以后，梅作为游客回到了安热尔岛。营房已经修复成了博物馆，她的诗褪了色却依然清晰可辨，陈列在玻璃后面，小学生们停下来阅读。梅没有对讲解员说什么。她只是把手掌贴在冰凉的玻璃上，靠近她年轻时在一间木屋里刻下的汉字，停留的时间比其他人长得多。',
+      ],
+    ],
+  },
+  'morning-at-the-ferry-building': {
+    titles: { es: 'Mañana en el Ferry Building', zh: '费里大楼的清晨' },
+    places: { es: 'Embarcadero, San Francisco', zh: '旧金山海滨大道' },
+    es: [
+      [
+        'Marco siempre abría con llave la puerta de servicio del Ferry Building antes de que el sol hubiera encontrado la parte superior de su torre del reloj. El edificio olía a pan, café y agua salada, y su larga galería todavía estaba vacía excepto por los panaderos que trabajaban tras el cristal. Marco saludó a Sofia, que estaba metiendo panes de masa madre en el horno, y le prometió un frasco de miel si le guardaba un extremo del pan.',
+        'En la azotea, sobre las palomas y el mástil, estaban las colmenas blancas de Marco, zumbando en el aire fresco de la mañana. Era apicultor, y sus abejas polinizaban los jardines y huertos que alimentaban los mercados bajo él. Cada primavera revisaba los marcos en busca de enfermedad, alimentaba las colonias cuando las flores escaseaban y reparaba los daños del clima con la paciencia de un hombre que había aprendido a no apresurarse dentro de una colmena.',
+        'Marco trabajaba con traje y velo blancos porque las abejas recuerdan las molestias, aunque no tengan ningún interés en picar a la mano que las alimenta. Esa mañana levantó un marco pesado que goteaba miel operculado, y toda la azotea pareció zumbar más fuerte. Abajo, el primer ferry cruzaba desde Oakland, con sus pasajeros bebiendo café y mirando cambiar la luz sobre el agua.',
+      ],
+      [
+        'A las siete, los agricultores echaban marcha atrás con sus camionetas por el Embarcadero y descargaban cajas de fresas, alcachofas y flores para el mercado del sábado. Marco bajó sus frascos, los acomodó en filas doradas y ámbar, y vio cómo la plaza se llenaba de chefs que compraban para cocinas de restaurantes que nunca vería, turistas que fotografiaban la torre del reloj y abuelas que discutían felizmente el precio de los duraznos.',
+        'Un niño pequeño se detuvo en el puesto de Marco y anunció que tenía miedo de las abejas. Marco levantó el velo de su sombrero, le mostró al niño un marco donde las abejas caminaban con calma sobre el panal, y explicó que una abeja que lleva polen a casa está normalmente demasiado ocupada para notar a un niño. En minutos el niño ya preguntaba cuántas flores podía visitar una abeja en un día, y Marco respondía con números que sonaban inventados.',
+        'A las nueve, el mercado alcanzó el caos alegre que adoraban los habituales. Un guitarrista tocaba bajo la galería, se afilaban cuchillos en una carpa blanca y se formaba una fila para el café que avanzaba, de algún modo, más rápido que la fila del pan. Marco vendió miel a una mujer que le dio una cucharada a su esposo como medicina, y a un ciclista que compró dos frascos y se alejó con ellos tintineando en su canasta.',
+      ],
+      [
+        'Los visitantes solían suponer que el Ferry Building era tan viejo como la ciudad misma, y en cierto modo tenían razón. Cuando el gran terremoto golpeó en 1906, la torre sobrevivió mientras las calles a su alrededor ardían, y los ferries llevaron a miles de personas —y sus muebles rescatados— a través de la bahía. El abuelo de Marco había llegado por ese mismo puerto de niño, con una caja de herramientas y sin una palabra de inglés.',
+        'La restauración décadas después devolvió al edificio su primer propósito, y ahora su mercado vende comida de granjas que Marco podía nombrar por sus colinas. Le gustaba decir a los clientes que sus abejas eran socias de la empresa: las mismas abejas que visitaban los huertos en primavera producían la miel que vendía en otoño, en frascos etiquetados con nombres de barrios que la mayoría de los visitantes nunca encontraría.',
+        'Esa tarde, detrás de su puesto, Marco giró un marco en un extractor de manivela y vio correr la miel en un lento hilo dorado. Sabía, pensó, a toda la mañana a la vez: tomillo de una colmena de la ladera, flores silvestres del pantano y humo de cien desayunos. Selló los frascos uno a uno. Las abejas, por supuesto, ya habían empezado con la próxima primavera.',
+      ],
+      [
+        'Cuando la luz se aplanaba hacia la tarde, el mercado se guardaba a sí mismo. Los agricultores cargaban cajas vacías, Sofia barría la harina de su entrada, y el último ferry del día se alejaba del muelle con las luces ya encendidas. Marco llevó sus frascos restantes a la azotea, donde las colmenas estaban en filas, y las abejas regresaban a casa en una corriente dorada y constante.',
+        'La gente que trabajaba en el Ferry Building entendía capas que los visitantes nunca veían: agricultores abajo, panaderos antes del amanecer, abejas arriba, ferries cruzando con horarios más viejos que la mayoría de los pasajeros. El mercado, le gustaba decir a Marco, era solo la décima parte visible del iceberg. El resto era trabajo hecho en la oscuridad, con trajes blancos, en hornos, sobre el agua.',
+        'Cerró las colmenas con llave, escuchó un momento el zumbido que se asentaba sobre la azotea, y bajó caminando junto a la galería oscurecida. Afuera, la bahía se volvía cobre bajo la puesta de sol, y el ferry de mañana ya era un rumor de luces sobre el agua. Marco compró un extremo de pan en la ventana de Sofia, se lo comió caminando, y pensó que eso también era una especie de miel: la ciudad alimentando a la gente que la alimenta.',
+      ],
+    ],
+    zh: [
+      [
+        '马可总是在太阳爬上钟楼顶之前，用钥匙打开费里大楼的后勤门。大楼里有面包、咖啡和海水的味道，长长的走廊还空着，只有玻璃后面的面包师在干活。马可向索菲亚点点头，她正把酸面团面包推进烤炉，他答应给她一罐蜂蜜，前提是她给他留一块面包边。',
+        '在屋顶上，在鸽子和旗杆上方，是马可白色的蜂箱，在清晨凉爽的空气中嗡嗡作响。他是养蜂人，他的蜜蜂为下面市场的花园和果园授粉。每到春天，他检查蜂框有没有病，花稀少时给蜂群喂食，用耐心修补天气造成的损坏——那耐心是一个学会了不在蜂箱里慌张的人才有的。',
+        '马可穿着白色的防护服、戴着面罩干活，因为蜜蜂会记住打扰，哪怕它们根本不想蜇喂养它们的手。这天早上，他举起一个滴着封盖蜂蜜的沉重蜂框，整个屋顶好像响得更厉害了。下面，第一班渡轮从奥克兰开过来，乘客们喝着咖啡，看着水面上的光线变化。',
+      ],
+      [
+        '七点，农夫们把卡车倒进海滨大道，卸下草莓、朝鲜蓟和鲜花，准备星期六的市场。马可把蜂蜜罐提下楼，把它们摆成金黄和琥珀色的两排，看着广场填满了人：为永远见不到的餐厅厨房买菜的大厨们、给钟楼拍照的游客们，还有开心地讨价桃子价钱的祖母们。',
+        '一个小男孩在马可的摊位前停下，宣布他怕蜜蜂。马可掀起帽子的面罩，让孩子看一个蜂框，蜜蜂平静地在蜂脾上爬，他解释说，一只忙着把花粉带回家的蜜蜂，通常忙得没有工夫注意一个男孩。几分钟之内，孩子已经在问一只蜜蜂一天能访多少花，马可的回答数字听起来像是编的。',
+        '九点，市场达到了常客们喜爱的热闹混乱。走廊下有吉他手弹着吉他，白色帐篷里磨着刀具，买咖啡的队伍不知怎么地排得比面包的队伍还快。马可把蜂蜜卖给一个女人，她像喂药一样给丈夫喂了一勺；又卖给一个骑自行车的人，他买了两罐，叮当作响地骑走了。',
+      ],
+      [
+        '游客们常常以为费里大楼和这座城市一样古老，从某种意义上说他们说对了。1906年大地震袭击时，周围街道都在燃烧，钟楼却挺了过来，渡轮载着成千上万的人——还有他们抢救出的家具——穿过海湾。马可的祖父小时候就是通过那个港口来到这里的，带着一个工具箱，一句英语也不会说。',
+        '几十年后的修复让大楼恢复了最初的用途，如今它的市场卖着马可能按山丘名字一一说出的农场的食物。他喜欢告诉顾客，他的蜜蜂是这门生意的合伙人：春天造访果园的同一批蜜蜂，在秋天为他产出他要卖的蜂蜜，罐子上贴着大多数游客永远找不到的街区名字。',
+        '那天下午，在他的摊位后面，马可转动手摇榨蜜机，看着蜂蜜像一道细细的金线流下来。它尝起来，他想，像一整个早晨的味道一起：山坡蜂箱的百里香、湿地的野花，和一百顿早餐的烟火气。他一罐一罐地封好。当然，蜜蜂已经开始为下个春天忙碌了。',
+      ],
+      [
+        '光线渐渐摊平向晚，市场自己收了起来。农夫们装上空箱子，索菲亚扫去门口的面粉，当天的最后一班渡轮亮着灯离开码头。马可把剩下的罐子拿到屋顶，蜂箱一排排立着，蜜蜂正化作一道金色的暖流回巢。',
+        '在费里大楼干活的人懂得游客永远看不见的层次：下面的农夫、天亮前的面包师、上方的蜜蜂，还有按比大多数乘客年纪都大的时刻表穿越的渡轮。马可常说，市场只是冰山能看见的十分之一。其余部分是在黑暗中、穿着白防护服、在烤炉里、在水上完成的工作。',
+        '他锁好蜂箱，听了一会儿屋顶上安顿下来的嗡嗡声，走下楼梯，经过变暗的走廊。外面，海湾在日落下变成铜色，明天的渡轮已经是水面上的一阵灯火传闻。马可从索菲亚的窗子买了一块面包边，一边走一边吃，想着这也是一种蜂蜜——城市在喂养喂养它的人。',
+      ],
+    ],
+  },
+  'under-the-bay': {
+    titles: { es: 'Bajo la bahía', zh: '海湾之下' },
+    places: { es: 'Túnel Transbay', zh: '跨海湾隧道' },
+    es: [
+      [
+        'El último tren salió de la estación a las doce y cuarenta, y Priya Nair por fin exhaló. Durante las próximas cinco horas, el túnel bajo la bahía de San Francisco pertenecería a su cuadrilla de mantenimiento: seis ingenieros, dos limpiadores y un aprendiz en su primer turno nocturno que intentaba con todas sus fuerzas parecer experimentado. A medianoche podía empezar la aventura del túnel.',
+        'El Túnel Transbay no es un túnel excavado en roca sólida, como imagina la mayoría de la gente. Los ingenieros lo construyeron en secciones prefabricadas en tierra, las flotaron hasta la bahía y las hundieron en una zanja del fondo del mar, sellando cada sección a la siguiente hasta que el tubo formó un collar bajo el agua. A Priya le gustaba esa imagen. Le recordaba a su cuadrilla que todo aquello había sido ensamblado una vez, pieza por pieza, por personas con listas de verificación.',
+        'Dentro, el túnel es un mundo estrecho de concreto, bandejas de cables y agua que gotea. El equipo de Priya caminaba las vías con lámparas, revisando juntas de rieles, pernos y canales de drenaje, mientras un vehículo de mantenimiento avanzaba detrás de ellos con los faros cortando conos en el aire húmedo. Todo sonido se transportaba: una llave caída sonaba como una campana, y el aprendiz saltaba cada vez.',
+      ],
+      [
+        'La cuadrilla de limpieza trabajaba detrás de ellos, aspirando grava y recuperando las pertenencias perdidas de miles de pasajeros: monedas, guantes, un anillo de boda y una vez, inexplicablemente, un pastel de cumpleaños completo. Priya registraba cada objeto en el informe nocturno, porque en su mundo hasta una broma tenía que quedar documentada. A las tres de la mañana, encontró un sujetador agrietado en la vía este y pidió un repuesto antes de que volvieran los trenes.',
+        'Los terremotos son la preocupación más antigua del túnel. El tubo cruza fallas principales, y después del gran terremoto de 1906, ningún ingeniero del Área de la Bahía diseña nada crítico sin pensar en el suelo moviéndose. Sensores a lo largo del tubo reportan vibración, intrusión de agua y temperatura a una sala de control que nunca duerme. Priya revisó las lecturas dos veces esa noche. Dos veces, los números dijeron que la bahía se mantenía quieta.',
+        'Reemplazar el sujetador agrietado tomó veinte minutos y ambos guantes de Priya. El aprendiz sostuvo la lámpara e intentó no dejarla caer, y cuando el trabajo estuvo hecho, Priya le hizo pasar su propia mano enguantada por la junta, para confirmar lo que sus ojos ya le habían dicho. —Las máquinas reportan números —dijo—. Las manos reportan la verdad. Usen ambas.',
+      ],
+      [
+        'A las cinco, el túnel había sido limpiado, inspeccionado, discutido y firmado por tres supervisores diferentes. La cuadrilla de Priya regresó en el vehículo de servicio hasta el portal cuando el cielo sobre Oakland se volvía gris dorado, y entonces, porque los trenes estaban a punto de correr otra vez, hicieron lo que hace toda cuadrilla nocturna: se pararon en la plataforma y vieron entrar el primer tren al tubo, lleno de pasajeros somnolientos que nunca sabrían sus nombres.',
+        'Los primeros pasajeros de la mañana ya mandaban mensajes, bebían café y se quejaban del precio del estacionamiento, sin saber para nada que seis personas habían pasado la noche bajo el agua para que su viaje pudiera sentirse aburrido. Priya consideraba que ese era el elogio más alto que su profesión podía recibir. Un túnel, creía, tiene éxito precisamente cuando nadie piensa en él en absoluto.',
+        'Subió a uno de esos trenes para volver a casa, sentada junto a la ventana mientras las luces del túnel pasaban como rayos, e intentó dormirse. El tubo se abrió en 1974, después de años de construcción que los ingenieros más viejos todavía describían con asombro, y su abuelo había viajado en su primera semana como pasajero. Tres generaciones de su familia habían cruzado ahora la bahía sin mojarse, y solo una lo había hecho despierta, bajo tierra, a las tres de la mañana.',
+      ],
+      [
+        'La noche siguiente empezó exactamente igual que la última: último tren, revisiones de seguridad. Priya había aprendido que la repetición no era aburrimiento sino la sustancia misma de la seguridad. Una lista de verificación repetida cuarenta mil veces eran cuarenta mil oportunidades de atrapar el único perno suelto, la única junta con fugas, la única lectura que discrepaba de todas las demás. Su aprendiz ya era más lento, más firme, y hacía mejores preguntas.',
+        'A las dos, el río de agua que goteaba por las bandejas de cables sonaba más fuerte de lo normal, y Priya envió a la cuadrilla de limpieza a investigar la fuente antes de registrarlo. Resultó ser un drenaje bloqueado, despejado en diez minutos. Lo escribió igualmente en el informe, en el lenguaje plano del informe nocturno, y el aprendiz se rió. —Arreglamos un drenaje —dijo—. Igual va en el libro.',
+        'Arriba de ellos, sin que nadie lo notara, la mañana se estaba ensamblando: ferries calentando sus motores, panaderos encendiendo hornos, y una ciudad preparándose para cruzar el agua otra vez en tubos de acero y barcos. Priya firmó la última página del informe cuando el primer tren tomaba velocidad bajo la bahía. En alguna parte sobre ellos, la luz del sol tocaba la superficie del agua. Abajo, en el aliento contenido del túnel, su cuadrilla terminó su turno, y la ciudad, como siempre, llegó a tiempo.',
+      ],
+    ],
+    zh: [
+      [
+        '最后一列火车在十二点四十分驶出车站，普里娅·奈尔终于长舒了一口气。接下来的五个小时，旧金山海湾下面的隧道属于她的维修队：六个工程师、两个清洁工，还有一个第一天上夜班、拼命装作有经验的学徒。到了午夜，隧道的冒险就可以开始了。',
+        '跨海湾隧道不是像大多数人想象的那样凿穿坚硬岩石挖出来的。工程师们在陆地上预制好管段，把它们浮运到海湾，沉放到海底的沟槽里，把每一段密封连接起来，直到管道在水下形成一串项链。普里娅喜欢这个比喻。它提醒她的工友们，这里的一切曾经是由拿着检查清单的人们，一段一段拼装起来的。',
+        '在里面，隧道是一个狭窄的世界：混凝土、电缆支架和滴水。普里娅的团队提着灯走轨道，检查钢轨接头、螺栓和排水沟，一辆维修车在他们后面爬行，大灯在潮湿空气中划开光圈。每一种声音都传得很远：一把扳手掉下去会像铃一样响，学徒每次都吓得一跳。',
+      ],
+      [
+        '清洁队在他们后面干活，吸走碎石，找回成千上万乘客丢失的物品：硬币、手套、一枚婚戒，还有一次莫名其妙地，一整个生日蛋糕。普里娅把每件东西都记进夜班报告，因为在她的世界里，连玩笑也要记录在案。凌晨三点，她在东侧轨道上发现一个裂开的紧固件，在列车恢复运行之前叫来了备用件。',
+        '地震是这条隧道最古老的担忧。管道穿过主要断层带，1906年大地震以后，海湾地区没有工程师在设计任何关键设施时不考虑地面移动。沿着管道的传感器把振动、渗漏和温度报告给一间从不休息的控制室。那天夜里普里娅看了两次读数。两次，数字都说海湾保持静止。',
+        '更换裂开的紧固件花了二十分钟，用上了普里娅的两只手套。学徒扶着灯，尽量不让它掉下来，活儿做完后，普里娅让他戴着手套的手沿着接头摸过去，确认眼睛已经告诉他的东西。“机器报告数字，”她说。“手报告真相。两个都要用。”',
+      ],
+      [
+        '五点时，隧道已经被清洁、检查、讨论过，并由三个不同的主管签了字。普里娅的工队乘服务车回到出入口时，奥克兰上空的天正变成灰金色，然后，因为列车马上就要再次运行，他们做了一切夜班队都会做的事：站在站台上，看着第一列火车满载困倦的通勤者进入管道，而他们永远不会知道这些人的名字。',
+        '早晨的第一批乘客已经在发着短信、喝着咖啡、抱怨停车费，浑然不知有六个人在水下度过了一夜，只为了让他们的旅程感觉无聊。普里娅认为这就是她的职业所能得到的最高赞誉。她相信，一条隧道恰恰在没有人想起它的时候，才是成功的。',
+        '她坐上其中一列火车回家，坐在窗边，隧道灯火如流光闪过，试着入睡。这条管道在1974年开通，此前经历了老工程师们至今仍带着惊叹描述的多年建设，她的祖父在开通的第一周就坐过它。现在她的家族三代人已经穿越海湾而不被淋湿，其中只有一个是醒着的，在地下，凌晨三点。',
+      ],
+      [
+        '下一个夜晚的开始和上一个一模一样：最后一列火车、安全检查。普里娅已经明白，重复不是无聊，而是安全本身的实质。一份检查清单重复四万次，就是四万次机会去抓住那唯一松动的螺栓、唯一漏水的接头、唯一与所有其他读数不一致的读数。她的学徒已经更从容、更稳健，问题也问得更好了。',
+        '两点时，沿着电缆支架滴水的细流比平时更响，普里娅派清洁队在记录之前先调查来源。结果是一个堵住的排水口，十分钟就疏通了。她还是把它写进报告，用夜班报告平平的措辞，学徒笑了。“我们修了一个排水口，”他说。“照样要记下来。”',
+        '他们上方，无人察觉地，早晨正在拼凑成形：渡轮预热着引擎，面包师点亮烤炉，一座城市准备再次以钢管道和船只穿越海水。第一列火车在海湾下加速时，普里娅签下报告的最后一页。在他们上方某处，阳光触到了水面。下面，在隧道屏住的呼吸里，她的工队结束夜班离开——城市，如往常一样，准时到达。',
+      ],
+    ],
+  },
 };

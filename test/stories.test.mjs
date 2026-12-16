@@ -14,6 +14,7 @@ test('each story has four substantial pages and word help throughout', async () 
   const { stories, wordTokens } = await storiesModule();
   assert.deepEqual(stories.map(({ id }) => id), [
     'the-first-coat', 'saturday-by-the-bay', 'under-the-arches', 'a-table-for-four', 'wings-over-the-marsh',
+    'the-night-the-city-shook', 'building-the-golden-gate', 'poems-on-the-wall', 'morning-at-the-ferry-building', 'under-the-bay',
   ]);
   for (const story of stories) {
     assert.ok(story.pages?.length >= 4, `Missing reading pages for ${story.title}`);
@@ -30,6 +31,20 @@ test('each story has four substantial pages and word help throughout', async () 
         assert.ok(word.spanish, `Missing Spanish for ${word.text}`);
         assert.match(word.chinese ?? '', /\p{Script=Han}/u, `Missing Chinese for ${word.text} in ${story.title}`);
       }
+    }
+  }
+});
+
+test('stories are labelled by level and intermediate pages are longer', async () => {
+  const { stories } = await storiesModule();
+  assert.deepEqual(stories.map(({ level }) => level), [
+    ...Array(5).fill('beginner'),
+    ...Array(5).fill('intermediate'),
+  ]);
+  for (const story of stories.filter(({ level }) => level === 'intermediate')) {
+    for (const page of story.pages) {
+      const length = page.join(' ').match(/\p{L}+(?:[’'-]\p{L}+)*/gu).length;
+      assert.ok(length >= 150, `Intermediate page too short in ${story.title}: ${length} words`);
     }
   }
 });
