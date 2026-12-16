@@ -9,6 +9,7 @@ const assets = [
   'app.mjs',
   'stories.mjs',
   'chinese.mjs',
+  'translations.mjs',
   'audio.mjs',
   'manifest.webmanifest',
   'fonts/dm-sans.woff2',

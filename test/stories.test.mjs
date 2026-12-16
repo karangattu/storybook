@@ -33,6 +33,32 @@ test('each story has four substantial pages and word help throughout', async () 
   }
 });
 
+test('each story can be read in full in Mexican Spanish and Simplified Chinese', async () => {
+  const { stories } = await storiesModule();
+  const { translations } = await import('../app/translations.mjs').catch((error) => {
+    if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
+    assert.fail('The full story translations are missing');
+  });
+  for (const story of stories) {
+    const translated = translations[story.id];
+    assert.ok(translated, `Missing translations for ${story.title}`);
+    assert.ok(translated.titles.es, `Missing Spanish title for ${story.title}`);
+    assert.match(translated.titles.zh, /\p{Script=Han}/u, `Missing Chinese title for ${story.title}`);
+    assert.ok(translated.places.es && translated.places.zh, `Missing translated place for ${story.title}`);
+    for (const language of ['es', 'zh']) {
+      assert.equal(translated[language].length, story.pages.length, `Missing ${language} pages for ${story.title}`);
+      translated[language].forEach((page, pageIndex) => {
+        assert.equal(page.length, story.pages[pageIndex].length, `Missing ${language} paragraphs on page ${pageIndex + 1} of ${story.title}`);
+        page.forEach((paragraph, paragraphIndex) => {
+          assert.ok(paragraph.trim().length >= 20, `Short ${language} paragraph on page ${pageIndex + 1} of ${story.title}`);
+          assert.notEqual(paragraph, story.pages[pageIndex][paragraphIndex], `Untranslated ${language} paragraph on page ${pageIndex + 1} of ${story.title}`);
+          if (language === 'zh') assert.match(paragraph, /\p{Script=Han}/u, `Missing Chinese text on page ${pageIndex + 1} of ${story.title}`);
+        });
+      });
+    }
+  }
+});
+
 test('word lookups retain apostrophes, distinguish senses and explain phrases', async () => {
   const { stories, wordTokens } = await storiesModule();
   const [stucco, eastPaloAlto, stanford, ikea, baylands] = stories;

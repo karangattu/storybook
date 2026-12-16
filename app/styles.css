@@ -193,11 +193,20 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .reading-heading h1 { margin-block: .6rem .95rem; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.045em; line-height: 1.08; }
 .reading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
 .page-status { color: var(--muted); font-size: .95rem; font-weight: 700; }
+.language-switch { display: inline-flex; overflow: hidden; border: 1px solid #c9d0c3; border-radius: .65rem; background: var(--card); }
+.language-switch button { min-height: 2.8rem; padding: .6rem .8rem; border: 0; border-right: 1px solid #c9d0c3; background: transparent; color: inherit; font-size: .95rem; font-weight: 650; cursor: pointer; }
+.language-switch button:last-child { border-right: 0; }
+.language-switch button:hover { background: var(--soft); }
+.language-switch button[aria-pressed="true"] { background: var(--green); color: #fffef6; }
+#reader.translated .reading-layout { grid-template-columns: minmax(0, 1fr); }
+#reader.translated .glossary-panel, #reader.translated .reading-notes { display: none; }
 .reading-body { padding: 1.45rem 2rem .25rem; }
 .reading-notes { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem 1rem; margin-bottom: 1.05rem; }
 .reading-tip { display: flex; align-items: center; gap: .55rem; color: #3d5d4b; font-size: .95rem; font-weight: 650; }
 .audio-credit { color: var(--muted); font-size: .83rem; }
 .passages { font-family: var(--serif); font-size: clamp(1.25rem, 2.3vw, 1.62rem); font-weight: 400; line-height: 1.7; }
+.passages[lang="zh-Hans"] { font-family: system-ui, sans-serif; }
+h1[lang="zh-Hans"] { font-family: system-ui, sans-serif; }
 .passages p + p { margin-top: .95rem; }
 .large-text .passages { font-size: clamp(1.58rem, 3.1vw, 2.02rem); }
 .word-unit { display: inline-block; white-space: nowrap; }

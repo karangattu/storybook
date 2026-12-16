@@ -1,5 +1,6 @@
 import { playAudio, stopAudio } from './audio.mjs';
 import { stories, wordTokens } from './stories.mjs';
+import { translations } from './translations.mjs';
 
 const paths = {
   book: '<path d="M12 6.5C9 4.5 5.9 4 3 5v14c2.9-1 6-.5 9 1.5 3-2 6.1-2.5 9-1.5V5c-2.9-1-6-.5-9 1.5Zm0 0v14"/>',
@@ -68,6 +69,32 @@ textSize.addEventListener('click', () => {
   applyTextSize(large);
   preference('large-text', large);
 });
+
+const languageButtons = [...document.querySelectorAll('[data-reading-language]')];
+const readingLanguages = { en: 'en', es: 'es-MX', zh: 'zh-Hans' };
+let readingLanguage = readingLanguages[preference('reading-language')] ? preference('reading-language') : 'en';
+
+function applyReadingLanguage(language) {
+  readingLanguage = language;
+  for (const button of languageButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.readingLanguage === language));
+  }
+  reader.classList.toggle('translated', language !== 'en');
+  byId('passages').lang = readingLanguages[language];
+  title.lang = readingLanguages[language];
+}
+
+applyReadingLanguage(readingLanguage);
+for (const button of languageButtons) {
+  button.addEventListener('click', () => {
+    if (button.dataset.readingLanguage === readingLanguage) return;
+    preference('reading-language', button.dataset.readingLanguage);
+    clearPlayback();
+    dismissWord();
+    applyReadingLanguage(button.dataset.readingLanguage);
+    if (currentStory) openStory(currentStory, currentPage);
+  });
+}
 
 function paintAudio(button, playing = false) {
   const isStory = button === narration;
@@ -227,19 +254,27 @@ function openStory(story, page) {
   currentPage = page;
   const cover = byId('reader-cover');
   cover.src = `media/${story.cover}.webp`;
+  const translated = readingLanguage === 'en' ? undefined : translations[story.id];
   byId('reader-place').replaceChildren();
   byId('reader-place').insertAdjacentHTML('beforeend', icon('pin'));
-  byId('reader-place').append(story.place);
+  byId('reader-place').append(translated?.places[readingLanguage] ?? story.place);
+  byId('reader-place').lang = readingLanguages[readingLanguage];
   const words = [];
   focusedWord = undefined;
-  writeWords(title, story.title, words);
-  const paragraphs = story.pages[page - 1].map((text) => {
+  if (translated) title.textContent = translated.titles[readingLanguage];
+  else writeWords(title, story.title, words);
+  const pageTexts = translated?.[readingLanguage]?.[page - 1] ?? story.pages[page - 1];
+  const paragraphs = pageTexts.map((text) => {
     const paragraph = document.createElement('p');
-    writeWords(paragraph, text, words);
+    if (translated) paragraph.textContent = text;
+    else writeWords(paragraph, text, words);
     return paragraph;
   });
-  byId('passages').replaceChildren(...paragraphs);
-  setWordFocus(words.find((word) => word.closest('#passages')) ?? words[0]);
+  const passages = byId('passages');
+  passages.lang = readingLanguages[readingLanguage];
+  passages.replaceChildren(...paragraphs);
+  const firstWord = words.find((word) => word.closest('#passages')) ?? words[0];
+  if (firstWord) setWordFocus(firstWord);
 
   pageStatus.textContent = `Page ${page} of ${story.pages.length}`;
   previousPage.hidden = page === 1;
