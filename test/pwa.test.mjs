@@ -24,7 +24,7 @@ test('the Pages build bundles the app and changes the offline cache when audio c
   assert.match(worker, /const version = '[0-9a-f]{16}';/);
   assert.ok(!(await readdir(output)).includes('old-file.html'));
   const storyAssets = stories.flatMap(({ id, cover, audio }) => [
-    `media/${cover}.webp`, `media/${id}.mp3`,
+    `media/${cover}.webp`, `media/${id}.mp3`, `media/${id}-spanish.mp3`, `media/${id}-chinese.mp3`,
     `media/${audio?.english ?? 'english'}.mp3`, `media/${audio?.spanish ?? 'spanish'}.mp3`,
   ]);
   for (const asset of new Set(['index.html', 'chinese.mjs', 'translations.mjs', 'media/cues.json', 'media/chinese.mp3', ...storyAssets])) {

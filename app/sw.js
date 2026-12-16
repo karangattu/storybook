@@ -36,6 +36,16 @@ const assets = [
   'media/under-the-arches.mp3',
   'media/a-table-for-four.mp3',
   'media/wings-over-the-marsh.mp3',
+  'media/the-first-coat-spanish.mp3',
+  'media/the-first-coat-chinese.mp3',
+  'media/saturday-by-the-bay-spanish.mp3',
+  'media/saturday-by-the-bay-chinese.mp3',
+  'media/under-the-arches-spanish.mp3',
+  'media/under-the-arches-chinese.mp3',
+  'media/a-table-for-four-spanish.mp3',
+  'media/a-table-for-four-chinese.mp3',
+  'media/wings-over-the-marsh-spanish.mp3',
+  'media/wings-over-the-marsh-chinese.mp3',
 ];
 
 function versionedUrl(url) {

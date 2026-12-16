@@ -2,7 +2,7 @@
 
 Bay Stories is a tablet-friendly reader for people learning English. It has five illustrated short stories set in the Bay Area.
 
-Tap any word to see its meaning in Mexican Spanish and Simplified Chinese, an English pronunciation guide, and audio in all three languages. **Listen to page** reads the page aloud. Next to it, the language switch reads the whole story in English (the default), Mexican Spanish, or Simplified Chinese. The reader remembers where you left off.
+Tap any word to see its meaning in Mexican Spanish and Simplified Chinese, an English pronunciation guide, and audio in all three languages. **Listen to page** reads the page aloud in the language you're reading — English, Mexican Spanish, or Simplified Chinese — with voiceovers generated locally (Piper `es_MX-claude-high` for Spanish, Kokoro for Chinese; see `scripts/generate-local-narration.py`). Next to it, the language switch reads the whole story in English (the default), Mexican Spanish, or Simplified Chinese. The reader remembers where you left off.
 
 [Try Bay Stories](https://karangattu.github.io/storybook/) · Works offline once installed.
 

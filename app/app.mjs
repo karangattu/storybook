@@ -132,7 +132,12 @@ async function toggleAudio(button, bank, key) {
   }
 }
 
-narration.addEventListener('click', () => toggleAudio(narration, currentStory.id, currentPage));
+narration.addEventListener('click', () => {
+  const bank = readingLanguage === 'en'
+    ? currentStory.id
+    : `${currentStory.id}-${readingLanguage === 'es' ? 'spanish' : 'chinese'}`;
+  toggleAudio(narration, bank, currentPage);
+});
 spanishAudio.addEventListener('click', () => toggleAudio(spanishAudio, currentStory.audio?.spanish ?? 'spanish', selection.word.spanish));
 englishAudio.addEventListener('click', () => toggleAudio(englishAudio, currentStory.audio?.english ?? 'english', selection.word.key));
 chineseAudio.addEventListener('click', () => toggleAudio(chineseAudio, 'chinese', selection.word.chinese));

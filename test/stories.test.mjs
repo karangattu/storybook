@@ -86,7 +86,7 @@ test('all word pronunciations and story narrations have bundled audio cues', asy
   assert.deepEqual(cues.voices, { english: 'marin', spanish: 'coral' });
   assert.equal(cues.gemini?.model, 'gemini-3.1-flash-tts-preview');
   assert.deepEqual(cues.gemini?.voices, { english: 'Sulafat', spanish: 'Aoede' });
-  const banks = new Set(stories.flatMap(({ id, audio }) => [id, audio?.english ?? 'english', audio?.spanish ?? 'spanish']));
+  const banks = new Set(stories.flatMap(({ id, audio }) => [id, `${id}-spanish`, `${id}-chinese`, audio?.english ?? 'english', audio?.spanish ?? 'spanish']));
   banks.add('chinese');
   for (const bank of banks) {
     assert.ok((await stat(new URL(`../app/media/${bank}.mp3`, import.meta.url))).size > 10000);
@@ -99,6 +99,8 @@ test('all word pronunciations and story narrations have bundled audio cues', asy
     const spanishBank = story.audio?.spanish ?? 'spanish';
     for (const index of story.pages.keys()) {
       assert.ok(cues[story.id][index + 1], `Missing narration for ${story.title} page ${index + 1}`);
+      assert.ok(cues[`${story.id}-spanish`][index + 1], `Missing Spanish narration for ${story.title} page ${index + 1}`);
+      assert.ok(cues[`${story.id}-chinese`][index + 1], `Missing Chinese narration for ${story.title} page ${index + 1}`);
     }
     for (const passage of [story.title, ...story.pages.flat()]) {
       for (const word of wordTokens(story, passage).filter(({ pronunciation }) => pronunciation)) {
