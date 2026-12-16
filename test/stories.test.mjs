@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
 
@@ -108,6 +109,26 @@ test('all word pronunciations and story narrations have bundled audio cues', asy
         assert.ok(cues[spanishBank][word.spanish], `Missing Spanish audio for ${word.spanish}`);
         assert.ok(cues.chinese[word.chinese], `Missing Chinese audio for ${word.chinese}`);
       }
+    }
+  }
+});
+
+test('every reading page has a distinct illustration and localized alt text', async () => {
+  const { stories } = await storiesModule();
+  const seen = new Set();
+  for (const story of stories) {
+    assert.equal(story.illustrations.length, story.pages.length);
+    for (const [index, alt] of story.illustrations.entries()) {
+      const name = `${story.cover}-${index + 1}.webp`;
+      const bytes = await readFile(new URL(`../app/media/pages/${name}`, import.meta.url));
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', name);
+      assert.ok(bytes.length > 5000, name);
+      const digest = createHash('sha256').update(bytes).digest('hex');
+      assert.ok(!seen.has(digest), `Repeated page art: ${name}`);
+      seen.add(digest);
+      assert.ok(alt.en.trim() && alt.es.trim(), name);
+      assert.notEqual(alt.en, alt.es);
+      assert.match(alt.zh, /\p{Script=Han}/u, name);
     }
   }
 });

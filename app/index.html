@@ -49,24 +49,30 @@
         <a class="back-link" href="#stories"><span data-icon="shelf"></span> All stories</a>
         <button class="button button-outline" id="text-size" type="button" aria-pressed="false"><span class="text-size-icon" aria-hidden="true">Aa</span> Larger text</button>
       </nav>
+      <header class="reading-head">
+        <div class="reading-heading">
+          <div class="reading-meta">
+            <p class="eyebrow" id="reader-place"></p>
+            <p id="page-status" class="page-status" tabindex="-1"></p>
+          </div>
+          <h1 id="reader-title" tabindex="-1"></h1>
+          <div class="reading-actions">
+            <button class="button button-primary" id="narration" type="button" aria-describedby="page-status"></button>
+            <div class="language-switch" role="group" aria-label="Read the story in">
+              <button type="button" data-reading-language="en" aria-pressed="true">English</button>
+              <button type="button" data-reading-language="es" lang="es-MX" aria-pressed="false">Español</button>
+              <button type="button" data-reading-language="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+            </div>
+          </div>
+        </div>
+        <button id="expand-art" type="button" aria-haspopup="dialog">
+          <img id="page-art" alt="" width="1280" height="720">
+          <span data-icon="expand" aria-hidden="true"></span>
+          <span class="visually-hidden">Enlarge illustration</span>
+        </button>
+      </header>
       <div class="reading-layout">
         <article class="reading-page">
-          <header class="reading-head">
-            <div class="reading-heading">
-              <p class="eyebrow" id="reader-place"></p>
-              <h1 id="reader-title" tabindex="-1"></h1>
-              <div class="reading-actions">
-                <button class="button button-primary" id="narration" type="button" aria-describedby="page-status"></button>
-                <div class="language-switch" role="group" aria-label="Read the story in">
-                  <button type="button" data-reading-language="en" aria-pressed="true">English</button>
-                  <button type="button" data-reading-language="es" lang="es-MX" aria-pressed="false">Español</button>
-                  <button type="button" data-reading-language="zh" lang="zh-Hans" aria-pressed="false">中文</button>
-                </div>
-                <p id="page-status" class="page-status" tabindex="-1"></p>
-              </div>
-            </div>
-            <img id="reader-cover" alt="" width="900" height="507">
-          </header>
           <div class="reading-body">
             <div class="reading-notes">
               <p class="reading-tip"><span data-icon="tap"></span> Tap any word for help.</p>
@@ -121,6 +127,13 @@
     <p class="notice" id="audio-error" role="status" hidden></p>
     <noscript><p>Turn on JavaScript to read the stories and play the pronunciation audio.</p></noscript>
   </main>
+
+  <dialog id="art-dialog" aria-label="Page illustration">
+    <form method="dialog">
+      <img id="enlarged-art" alt="">
+      <button class="button button-outline icon-button dialog-close" aria-label="Close illustration"><span data-icon="close"></span></button>
+    </form>
+  </dialog>
 
   <dialog id="install-dialog" aria-labelledby="install-title">
     <form method="dialog">

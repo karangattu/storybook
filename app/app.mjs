@@ -3,6 +3,7 @@ import { stories, wordTokens } from './stories.mjs';
 import { translations } from './translations.mjs';
 
 const paths = {
+  expand: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/>',
   book: '<path d="M12 6.5C9 4.5 5.9 4 3 5v14c2.9-1 6-.5 9 1.5 3-2 6.1-2.5 9-1.5V5c-2.9-1-6-.5-9 1.5Zm0 0v14"/>',
   pin: '<path d="M20 10c0 5-8 10.5-8 10.5S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   download: '<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',
@@ -38,6 +39,8 @@ const textSize = byId('text-size');
 const startReading = byId('start-reading');
 const install = byId('install');
 const pageStatus = byId('page-status');
+const pageArt = byId('page-art');
+const artDialog = byId('art-dialog');
 const previousPage = byId('previous-page');
 const nextPage = byId('next-page');
 const bundledApp = location.origin === 'https://appassets.androidplatform.net';
@@ -164,6 +167,18 @@ function dismissWord(restoreFocus = false) {
 }
 
 closeWord.addEventListener('click', () => dismissWord(true));
+byId('expand-art').addEventListener('click', () => {
+  dismissWord();
+  const enlarged = byId('enlarged-art');
+  enlarged.src = pageArt.src;
+  enlarged.lang = pageArt.lang;
+  enlarged.alt = pageArt.alt;
+  artDialog.showModal();
+});
+artDialog.addEventListener('click', (event) => {
+  if (event.target === artDialog || event.target.id === 'enlarged-art') artDialog.close();
+});
+
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !byId('install-dialog').open) dismissWord(true);
 });
@@ -257,8 +272,9 @@ function storyRoute(fragment) {
 function openStory(story, page) {
   currentStory = story;
   currentPage = page;
-  const cover = byId('reader-cover');
-  cover.src = `media/${story.cover}.webp`;
+  pageArt.src = `media/pages/${story.cover}-${page}.webp`;
+  pageArt.lang = readingLanguages[readingLanguage];
+  pageArt.alt = story.illustrations[page - 1][readingLanguage];
   const translated = readingLanguage === 'en' ? undefined : translations[story.id];
   byId('reader-place').replaceChildren();
   byId('reader-place').insertAdjacentHTML('beforeend', icon('pin'));
@@ -297,6 +313,7 @@ function openStory(story, page) {
 }
 
 function renderRoute(focus) {
+  if (artDialog.open) artDialog.close();
   const name = location.hash.slice(1);
   const { story, page } = storyRoute(name);
   const turningPage = !reader.hidden && currentStory === story;
@@ -373,9 +390,7 @@ install.addEventListener('click', async () => {
   byId('install-dialog').showModal();
 });
 
-if (bundledApp) {
-  byId('offline-status').hidden = false;
-} else if ('serviceWorker' in navigator) {
+if (!bundledApp && 'serviceWorker' in navigator) {
   const serviceWorker = navigator.serviceWorker;
   let hadController = Boolean(serviceWorker.controller);
   let reloading = false;
@@ -392,8 +407,5 @@ if (bundledApp) {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) registration.then((worker) => worker.update()).catch(() => {});
   });
-  registration
-    .then(() => navigator.serviceWorker.ready)
-    .then(() => { byId('offline-status').hidden = false; })
-    .catch(() => {});
+  registration.catch(() => {});
 }

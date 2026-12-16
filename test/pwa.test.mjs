@@ -23,7 +23,8 @@ test('the Pages build bundles the app and changes the offline cache when audio c
   const worker = await readFile(join(output, 'sw.js'), 'utf8');
   assert.match(worker, /const version = '[0-9a-f]{16}';/);
   assert.ok(!(await readdir(output)).includes('old-file.html'));
-  const storyAssets = stories.flatMap(({ id, cover, audio }) => [
+  const storyAssets = stories.flatMap(({ id, cover, audio, pages }) => [
+    ...pages.map((_, index) => `media/pages/${cover}-${index + 1}.webp`),
     `media/${cover}.webp`, `media/${id}.mp3`, `media/${id}-spanish.mp3`, `media/${id}-chinese.mp3`,
     `media/${audio?.english ?? 'english'}.mp3`, `media/${audio?.spanish ?? 'spanish'}.mp3`,
   ]);

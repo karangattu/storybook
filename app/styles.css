@@ -136,8 +136,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .shelf { padding-block: 2.35rem 3.5rem; }
 .section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.4rem; margin-bottom: 1.1rem; }
 .section-head h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.14; letter-spacing: -.032em; }
-.offline-status { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .87rem; font-weight: 600; }
-.offline-status svg { width: 1.05rem; height: 1.05rem; }
 .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .story-card {
   overflow: hidden;
@@ -155,7 +153,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
   box-shadow: 0 6px 16px #21392a15;
 }
 
-.story-card img { width: 100%; aspect-ratio: 2.25; object-fit: cover; object-position: 50% 49%; }
+.story-card img { width: 100%; height: auto; }
 .card-copy { padding: 1rem 1rem 1.2rem; }
 .card-place { display: flex; align-items: center; gap: .3rem; margin-bottom: .35rem; color: #466b54; font-size: .88rem; font-weight: 700; }
 .card-place svg { width: .96rem; height: .96rem; }
@@ -171,25 +169,31 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .reading-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17.5rem, .39fr); align-items: start; gap: 1.35rem; }
 .reading-page { overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
 .reading-head {
-  position: relative;
-  isolation: isolate;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(19rem, .85fr) minmax(0, 1.15fr);
   align-items: center;
   overflow: hidden;
-  min-height: 13rem;
+  margin-bottom: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
   background: #efeedf;
-  border-bottom: 1px solid var(--line);
 }
-
-.reading-head img { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 70%; height: 100%; object-fit: cover; object-position: center; }
-.reading-head::after {
-  content: '';
+.reading-heading { padding: clamp(1rem, 2.25vw, 1.9rem); }
+.reading-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+#expand-art { position: relative; padding: 0; border: 0; background: none; cursor: zoom-in; }
+#expand-art:focus-visible { outline-offset: -4px; }
+#page-art { width: 100%; height: auto; }
+#expand-art [data-icon] {
   position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(90deg, #efeedf 32%, #efeedfe8 46%, #efeedf82 64%, transparent 87%);
+  right: .65rem;
+  bottom: .65rem;
+  padding: .5rem;
+  border-radius: 50%;
+  color: var(--card);
+  background: #17281fc9;
 }
-.reading-heading { padding: 1.55rem 1.9rem; }
+#art-dialog { width: fit-content; max-width: 96vw; max-height: 96dvh; padding: 0; border: none; }
+#enlarged-art { max-width: 96vw; max-height: 96dvh; cursor: zoom-out; }
 .reading-heading h1 { margin-block: .6rem .95rem; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.045em; line-height: 1.08; }
 .reading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
 .page-status { color: var(--muted); font-size: .95rem; font-weight: 700; }
@@ -318,6 +322,11 @@ dialog p { margin-block: .75rem 1.2rem; line-height: 1.55; }
   #audio-error { top: 1rem; bottom: auto; }
 }
 
+@media (max-width: 740px) {
+  .reading-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 1rem; }
+  .reading-meta { justify-content: space-between; }
+}
+
 @media (max-width: 620px) {
   .wrap { width: calc(100% - 2rem); }
   .header-inner { min-height: 4rem; }
@@ -333,14 +342,13 @@ dialog p { margin-block: .75rem 1.2rem; line-height: 1.55; }
   .shelf { padding-block: 1.6rem 2.2rem; }
   .story-grid { grid-template-columns: minmax(0, 1fr); }
   .story-card { display: grid; grid-template-columns: minmax(7rem, .82fr) minmax(0, 1fr); }
-  .story-card img { height: 100%; min-height: 8.25rem; aspect-ratio: auto; }
+  .story-card img { height: 100%; min-height: 8.25rem; object-fit: cover; }
   .story-card h3 { font-size: 1.25rem; }
   .card-description { font-size: .9rem; line-height: 1.4; }
   .reader-nav { padding-block: .85rem; }
-  .reading-heading { padding: 1.3rem 1rem; }
+  .reading-heading { padding: 1rem; }
+  .language-switch button { padding-inline: .65rem; }
   .reading-body { padding: 1rem 1rem .15rem; }
-  .reading-head { min-height: 11rem; }
-  .reading-head::after { background: linear-gradient(90deg, #efeedf 25%, #efeedfe8 48%, #efeedf88 74%, transparent); }
   .passages { font-size: 1.28rem; }
   .reading-footer { padding: 1.05rem 1rem 1.25rem; }
 }
