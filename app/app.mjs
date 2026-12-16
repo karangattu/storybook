@@ -328,6 +328,9 @@ for (const story of stories) {
   const cover = document.createElement('img');
   cover.src = `media/${story.cover}.webp`;
   cover.alt = '';
+  cover.width = 900;
+  cover.height = 507;
+  cover.decoding = 'async';
   const copy = document.createElement('div');
   copy.className = 'card-copy';
   const place = document.createElement('p');

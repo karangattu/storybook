@@ -111,3 +111,14 @@ test('all word pronunciations and story narrations have bundled audio cues', asy
     }
   }
 });
+
+test('the hero and every story cover have valid WebP artwork', async () => {
+  const { stories } = await storiesModule();
+  for (const slug of ['hero', ...stories.map(({ cover }) => cover)]) {
+    const file = new URL(`../app/media/${slug}.webp`, import.meta.url);
+    assert.ok((await stat(file)).size > 5000, `Cover artwork too small: ${slug}.webp`);
+    const bytes = await readFile(file);
+    assert.equal(bytes.subarray(0, 4).toString('ascii'), 'RIFF', `Missing RIFF header in ${slug}.webp`);
+    assert.equal(bytes.subarray(8, 12).toString('ascii'), 'WEBP', `Missing WEBP header in ${slug}.webp`);
+  }
+});
