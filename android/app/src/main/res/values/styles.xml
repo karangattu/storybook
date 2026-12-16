@@ -1,4 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <color name="storybook_background">#294c3d</color>
+
     <style name="ReaderTheme" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">#f8f7ef</item>
         <item name="android:windowLightStatusBar">true</item>

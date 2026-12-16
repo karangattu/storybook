@@ -51,10 +51,10 @@ jobs:
             exit 1
           fi
           mkdir -p artifacts
-          cp "$apk" artifacts/bay-stories-test.apk
-          (cd artifacts && sha256sum bay-stories-test.apk > bay-stories-test.apk.sha256)
+          cp "$apk" artifacts/storybook-test.apk
+          (cd artifacts && sha256sum storybook-test.apk > storybook-test.apk.sha256)
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: bay-stories-test-apk
+          name: storybook-test-apk
           path: artifacts/
           if-no-files-found: error
