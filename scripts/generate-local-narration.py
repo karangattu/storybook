@@ -49,6 +49,7 @@ stories, translations = json.loads(subprocess.check_output([
     'node', '--input-type=module', '-e', '''
     import { stories } from './app/stories.mjs';
     import { translations } from './app/translations.mjs';
+    for (const { id, pages } of stories) translations[id].en = pages;
     console.log(JSON.stringify([stories.map(({ id }) => id), translations]));
     ''',
 ], cwd=root))
@@ -66,6 +67,16 @@ kokoro = Kokoro(str(model_file(cache, kokoro_url, 'kokoro-v1.0.onnx')),
 piper = PiperVoice.load(str(model_file(cache, piper_url, 'es_MX-claude-high.onnx')),
                         str(model_file(cache, piper_url, 'es_MX-claude-high.onnx.json')))
 piper_config = SynthesisConfig(length_scale=1.10)
+
+
+def english(text):
+    phonemes = kokoro.tokenizer.phonemize(text.replace('’', "'"), lang='en-us')
+    for default, spoken in [('lˈuːʃə', 'lusˈiːə'), ('ᵻlˈiːnə', 'ɛlˈɛnə'),
+                            ('ˈævɑːsɪt', 'ˈævəsɛt'), ('ˈɪzəbˌɛl', 'isabˈɛl'),
+                            ('təmˈɑːz', 'tomˈɑs')]:
+        phonemes = phonemes.replace(default, spoken)
+    samples, _ = kokoro.create(phonemes, voice='af_heart', speed=0.90, is_phonemes=True)
+    return (np.clip(samples, -1, 1) * 32767).astype('<i2').tobytes()
 
 
 def chinese_phonemes(text):
@@ -107,11 +118,12 @@ def spanish(text):
 cues_path = media / 'cues.json'
 cues = json.loads(cues_path.read_text(encoding='utf-8'))
 for story_id in stories:
-    for code, language, synthesize in (('es', 'spanish', spanish), ('zh', 'chinese', chinese)):
+    for code, language, synthesize in (('en', 'english', english), ('es', 'spanish', spanish),
+                                       ('zh', 'chinese', chinese)):
         pages = translations[story_id][code]
         rate = piper.config.sample_rate if language == 'spanish' else 24000
         paragraph_pause = bytes(int(rate * 0.35) * 2)
-        bank = f'{story_id}-{language}'
+        bank = story_id if code == 'en' else f'{story_id}-{language}'
         print(f'Generating {bank} narration for {len(pages)} pages', flush=True)
         with TemporaryDirectory(dir=root) as temp:
             output = Path(temp)
@@ -124,6 +136,8 @@ for story_id in stories:
             (output / f'{bank}.mp3').replace(media / f'{bank}.mp3')
             print(f'  cues: {narration}', flush=True)
 cues['local'] = {
+    **cues.get('local', {}),
+    'englishNarration': 'kokoro-onnx af_heart',
     'spanishNarration': 'piper es_MX-claude-high',
     'chineseNarration': 'kokoro-onnx zf_xiaoyi',
 }
