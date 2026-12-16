@@ -4,8 +4,6 @@ Storybook is a tablet-friendly reader for people learning English. It has thirte
 
 Each story has four pages. In the library, choose a reading level — Beginner, Intermediate, or All stories — to filter the shelf. Tap a page illustration to enlarge it, or tap an English word to see its meaning in Mexican Spanish and Simplified Chinese and hear it in all three languages. The reader remembers your level, language, and where you left off.
 
-Switch languages at any point and choose **Listen to page** to hear the page in that language. [The local narration script](scripts/generate-local-narration.py) uses Kokoro for English and Mandarin and Piper for Mexican Spanish; [the intermediate audio script](scripts/generate-intermediate-audio.py) and [the South Bay audio script](scripts/generate-south-bay-audio.py) generate those stories' word audio the same way.
-
 [Try Storybook](https://karangattu.github.io/storybook/) · Works offline once installed.
 
 ## Stories
