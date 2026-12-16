@@ -39,6 +39,11 @@
       <section class="shelf" aria-labelledby="shelf-title">
         <div class="section-head">
           <h2 id="shelf-title" tabindex="-1">Pick a story</h2>
+          <div class="level-switch" role="group" aria-label="Reading level">
+            <button type="button" data-reading-level="beginner" aria-pressed="true">Beginner</button>
+            <button type="button" data-reading-level="intermediate" aria-pressed="false">Intermediate</button>
+            <button type="button" data-reading-level="all" aria-pressed="false">All stories</button>
+          </div>
         </div>
         <div class="story-grid" id="story-grid"></div>
       </section>

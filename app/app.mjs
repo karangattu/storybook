@@ -359,9 +359,35 @@ for (const story of stories) {
   const summary = document.createElement('p');
   summary.className = 'card-description';
   summary.textContent = story.description;
-  copy.append(place, heading, summary);
+  const level = document.createElement('p');
+  level.className = 'card-level';
+  level.textContent = story.level === 'intermediate' ? 'Intermediate' : 'Beginner';
+  copy.append(place, heading, summary, level);
+  link.dataset.level = story.level;
   link.append(cover, copy);
   byId('story-grid').append(link);
+}
+
+const levelButtons = [...document.querySelectorAll('[data-reading-level]')];
+const readingLevels = ['beginner', 'intermediate', 'all'];
+let readingLevel = readingLevels.includes(preference('reading-level')) ? preference('reading-level') : 'beginner';
+
+function applyReadingLevel(level) {
+  readingLevel = level;
+  for (const button of levelButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.readingLevel === level));
+  }
+  for (const card of document.querySelectorAll('.story-card')) {
+    card.hidden = level !== 'all' && card.dataset.level !== level;
+  }
+}
+
+applyReadingLevel(readingLevel);
+for (const button of levelButtons) {
+  button.addEventListener('click', () => {
+    preference('reading-level', button.dataset.readingLevel);
+    applyReadingLevel(button.dataset.readingLevel);
+  });
 }
 
 window.addEventListener('hashchange', () => renderRoute(true));
