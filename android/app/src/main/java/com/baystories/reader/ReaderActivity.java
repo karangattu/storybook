@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowInsets;
+import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -51,6 +52,7 @@ public final class ReaderActivity extends ComponentActivity {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setMediaPlaybackRequiresUserGesture(true);
+        reader.addJavascriptInterface(new StorybookHost(), "StorybookAndroid");
 
         reader.setWebViewClient(new WebViewClient() {
             @Override
@@ -93,10 +95,33 @@ public final class ReaderActivity extends ComponentActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (reader != null && reader.canGoBack()) reader.goBack();
-                else finish();
+                if (reader == null) {
+                    finish();
+                    return;
+                }
+                reader.evaluateJavascript("Boolean(window.__storybookHandleBack?.())", result -> {
+                    if ("true".equals(result)) return;
+                    if (reader != null && reader.canGoBack()) reader.goBack();
+                    else finish();
+                });
             }
         });
+    }
+
+    @Override
+    protected void onPause() {
+        if (reader != null) {
+            reader.setKeepScreenOn(false);
+            reader.evaluateJavascript("window.__storybookPauseAudio?.()", null);
+            reader.onPause();
+        }
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (reader != null) reader.onResume();
     }
 
     @Override
@@ -116,5 +141,14 @@ public final class ReaderActivity extends ComponentActivity {
         ((FrameLayout) reader.getParent()).removeView(reader);
         reader.destroy();
         reader = null;
+    }
+
+    private final class StorybookHost {
+        @JavascriptInterface
+        public void setKeepScreenOn(boolean keepOn) {
+            runOnUiThread(() -> {
+                if (reader != null) reader.setKeepScreenOn(keepOn);
+            });
+        }
     }
 }
