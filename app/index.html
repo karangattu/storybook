@@ -52,8 +52,9 @@
 
     <section id="reader" hidden aria-labelledby="reader-title">
       <nav class="reader-nav" aria-label="Reading controls">
-        <a class="back-link" href="#stories"><span data-icon="shelf"></span> All stories</a>
-        <button class="button button-outline" id="text-size" type="button" aria-pressed="false"><span class="text-size-icon" aria-hidden="true">Aa</span> Larger text</button>
+        <a class="back-link" id="back-link" href="#stories"><span data-icon="shelf"></span> <span id="back-link-label">All stories</span></a>
+        <nav class="page-dots" id="page-dots" aria-label="Story pages"></nav>
+        <button class="button button-outline" id="text-size" type="button" aria-pressed="false"><span class="text-size-icon" aria-hidden="true">Aa</span> <span id="text-size-label">Larger text</span></button>
       </nav>
       <header class="reading-head">
         <div class="reading-heading">
@@ -74,17 +75,27 @@
         <button id="expand-art" type="button" aria-haspopup="dialog">
           <img id="page-art" alt="" width="1280" height="720">
           <span data-icon="expand" aria-hidden="true"></span>
-          <span class="visually-hidden">Enlarge illustration</span>
+          <span class="visually-hidden" id="expand-art-label">Enlarge illustration</span>
         </button>
       </header>
       <div class="reading-layout">
-        <article class="reading-page">
+        <article class="reading-page" id="reading-page">
           <div class="reading-body">
             <div class="reading-notes">
               <p class="reading-tip"><span data-icon="tap"></span> Tap any word for help.</p>
             </div>
             <div id="passages" class="passages"></div>
           </div>
+          <section class="word-review" id="word-review" hidden aria-labelledby="word-review-title">
+            <div class="word-review-head">
+              <div>
+                <h2 id="word-review-title">Words you looked up</h2>
+                <p class="word-review-hint" id="word-review-hint">Tap a speaker to hear each word again.</p>
+              </div>
+              <button class="button button-outline word-review-clear" id="clear-words" type="button">Clear</button>
+            </div>
+            <ul class="word-review-list" id="word-review-list"></ul>
+          </section>
           <nav class="reading-footer" aria-label="Story pages">
             <a id="previous-page" class="button button-outline" href="#stories" hidden>Previous page</a>
             <a id="next-page" class="button button-outline" href="#stories"></a>
@@ -134,14 +145,14 @@
     <noscript><p>Turn on JavaScript to read the stories and play the pronunciation audio.</p></noscript>
   </main>
 
-  <dialog id="art-dialog" aria-label="Page illustration">
+  <dialog id="art-dialog" closedby="any" aria-label="Page illustration">
     <form method="dialog">
       <img id="enlarged-art" alt="">
-      <button class="button button-outline icon-button dialog-close" aria-label="Close illustration"><span data-icon="close"></span></button>
+      <button class="button button-outline icon-button dialog-close" id="close-art" aria-label="Close illustration"><span data-icon="close"></span></button>
     </form>
   </dialog>
 
-  <dialog id="install-dialog" aria-labelledby="install-title">
+  <dialog id="install-dialog" closedby="any" aria-labelledby="install-title">
     <form method="dialog">
       <button class="button icon-button dialog-close" aria-label="Close install help"><span data-icon="close"></span></button>
       <h2 id="install-title">Install Storybook</h2>

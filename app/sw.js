@@ -7,6 +7,7 @@ const assets = [
   './',
   'styles.css',
   'app.mjs',
+  'reader-state.mjs',
   'stories.mjs',
   'chinese.mjs',
   'translations.mjs',

@@ -2742,14 +2742,16 @@ export function wordTokens(story, passage) {
     return { text, key, spanish: meaning[0], pronunciation: meaning[1] };
   });
 
+  let phraseGroup = 0;
   for (const [phrase, spanish] of Object.entries(story.phrases)) {
     const length = phrase.split(' ').length * 2 - 1;
     for (let index = 1; index < tokens.length; index += 2) {
       if (parts.slice(index, index + length).join('').toLowerCase() !== phrase) continue;
+      phraseGroup += 1;
       for (let offset = 0; offset < length; offset += 2) {
         const token = tokens[index + offset];
         const meaning = Array.isArray(spanish) ? spanish[offset / 2] : spanish;
-        Object.assign(token, { spanish: meaning, phrase });
+        Object.assign(token, { spanish: meaning, phrase, phraseGroup });
       }
     }
   }
