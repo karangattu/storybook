@@ -194,7 +194,7 @@ body.is-reading .site-header { display: none; }
 .page-dot[aria-current="page"] { background: var(--green); border-color: var(--green); color: #fffef6; }
 
 .reading-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17.5rem, .39fr); align-items: start; gap: 1.35rem; }
-.reading-page { overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
+.reading-page { overflow: hidden; scroll-margin-top: .75rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
 .reading-head {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(14rem, .75fr);
@@ -236,10 +236,11 @@ body.is-reading .site-header { display: none; }
 .card-progress.is-completed { color: #244736; background: #dce8d2; }
 .card-progress svg { width: .85rem; height: .85rem; }
 #reader.translated .reading-layout { grid-template-columns: minmax(0, 1fr); }
-#reader.translated .glossary-panel, #reader.translated .reading-notes { display: none; }
+#reader.translated .glossary-panel, #reader.translated .reading-tip { display: none; }
 .reading-body { padding: 1.45rem 2rem .25rem; }
 .reading-notes { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem 1rem; margin-bottom: 1.05rem; }
 .reading-tip { display: flex; align-items: center; gap: .55rem; color: #3d5d4b; font-size: .95rem; font-weight: 650; }
+.reading-page-indicator { margin-inline-start: auto; color: var(--muted); font-size: .88rem; font-weight: 700; }
 .audio-credit { color: var(--muted); font-size: .83rem; }
 .passages { font-family: var(--serif); font-size: clamp(1.25rem, 2.3vw, 1.62rem); font-weight: 400; line-height: 1.7; }
 .passages[lang="zh-Hans"] { font-family: system-ui, sans-serif; }

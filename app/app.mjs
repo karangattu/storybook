@@ -7,6 +7,7 @@ import {
   nextStoryForLevel,
   recordLookedUpWord,
   recordProgress,
+  shouldScrollToStory,
   storyProgressBadge,
   storyResumePage,
 } from './reader-state.mjs';
@@ -64,6 +65,7 @@ const clearWords = byId('clear-words');
 const startReading = byId('start-reading');
 const install = byId('install');
 const pageStatus = byId('page-status');
+const readingPageIndicator = byId('reading-page-indicator');
 const pageArt = byId('page-art');
 const artDialog = byId('art-dialog');
 const previousPage = byId('previous-page');
@@ -599,7 +601,11 @@ function openStory(story, page) {
   if (firstWord) setWordFocus(firstWord);
 
   renderPageDots(story, page);
-  pageStatus.textContent = copy.pageStatus(page, story.pages.length);
+  const statusText = copy.pageStatus(page, story.pages.length);
+  pageStatus.textContent = statusText;
+  readingPageIndicator.textContent = statusText;
+  readingPageIndicator.lang = readingLanguages[readingLanguage];
+  readingPage.setAttribute('aria-label', statusText);
   previousPage.hidden = page === 1;
   previousPage.textContent = copy.previousPage;
   if (page > 1) previousPage.href = storyHref(story, page - 1);
@@ -697,11 +703,17 @@ for (const button of levelButtons) {
   });
 }
 
+function scrollToReadingPage() {
+  const top = Math.max(0, Math.round(readingPage.getBoundingClientRect().top + window.scrollY - 12));
+  window.scrollTo(0, top);
+}
+
 function renderRoute(focus) {
   if (artDialog.open) artDialog.close();
   const name = location.hash.slice(1);
   const { story, page } = storyRoute(name);
   const turningPage = !reader.hidden && currentStory === story;
+  const focusStory = Boolean(story && shouldScrollToStory({ turningPage, page }));
   clearPlayback();
   dismissWord();
   document.body.classList.toggle('is-reading', Boolean(story));
@@ -709,7 +721,7 @@ function renderRoute(focus) {
   library.hidden = Boolean(story);
   let destination;
   if (story) {
-    destination = turningPage ? pageStatus : title;
+    destination = focusStory ? readingPage : title;
     openStory(story, page);
     document.title = `${localizedTitle(story)} · Storybook`;
   } else {
@@ -721,8 +733,16 @@ function renderRoute(focus) {
     document.title = 'Storybook';
   }
   if (focus) destination.focus({ preventScroll: true });
-  if (name === 'stories') destination.scrollIntoView({ block: 'start' });
-  else window.scrollTo(0, 0);
+  if (name === 'stories') {
+    destination.scrollIntoView({ block: 'start' });
+  } else if (focusStory) {
+    scrollToReadingPage();
+    requestAnimationFrame(() => {
+      if (currentStory === story && currentPage === page) scrollToReadingPage();
+    });
+  } else {
+    window.scrollTo(0, 0);
+  }
 }
 
 window.addEventListener('hashchange', () => renderRoute(true));

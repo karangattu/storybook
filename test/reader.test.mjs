@@ -8,6 +8,7 @@ import {
   nextStoryForLevel,
   recordLookedUpWord,
   recordProgress,
+  shouldScrollToStory,
   storyProgressBadge,
   storyResumePage,
 } from '../app/reader-state.mjs';
@@ -109,4 +110,11 @@ test('looked-up words deduplicate per story, preserve phrase context, and clear 
   clearStoryWords('the-first-coat', storage);
   assert.deepEqual(loadStoryWords('the-first-coat', storage), []);
   assert.equal(loadStoryWords('saturday-by-the-bay', storage).length, 1);
+});
+
+test('shouldScrollToStory focuses story content on page turns and resumed pages, not fresh page 1 opens', () => {
+  assert.equal(shouldScrollToStory({ turningPage: false, page: 1 }), false);
+  assert.equal(shouldScrollToStory({ turningPage: true, page: 2 }), true);
+  assert.equal(shouldScrollToStory({ turningPage: true, page: 1 }), true);
+  assert.equal(shouldScrollToStory({ turningPage: false, page: 3 }), true);
 });

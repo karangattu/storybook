@@ -189,3 +189,7 @@ export function clearStoryWords(storyId, storage = defaultStorage()) {
   delete allWords[storyId];
   writeJsonMap(WORDS_KEY, allWords, storage);
 }
+
+export function shouldScrollToStory({ turningPage, page }) {
+  return Boolean(turningPage || page > 1);
+}
