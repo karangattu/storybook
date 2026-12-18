@@ -26,6 +26,18 @@ palettes = {
     'little-garage': ((44, 54, 40), (140, 108, 66)),
     'great-hangars': ((24, 62, 92), (96, 148, 152)),
     'secret-doors': ((52, 36, 54), (150, 98, 70)),
+    'santa-clara-depot': ((88, 34, 34), (178, 122, 72)),
+    'cupertino-apricots': ((68, 84, 42), (204, 126, 54)),
+    'milpitas-ridge': ((42, 78, 52), (112, 160, 188)),
+    'los-gatos-train': ((28, 64, 50), (146, 114, 72)),
+    'fremont-niles-cinema': ((46, 36, 62), (168, 118, 68)),
+    'oakland-lake-merritt': ((22, 74, 76), (166, 152, 82)),
+    'berkeley-campanile': ((28, 56, 94), (174, 148, 96)),
+    'alameda-pinball': ((34, 40, 74), (176, 84, 98)),
+    'sunnyvale-cannery': ((96, 52, 38), (192, 142, 76)),
+    'gilroy-garlic': ((74, 64, 44), (176, 144, 88)),
+    'richmond-shipyard': ((34, 50, 68), (156, 108, 68)),
+    'livermore-lightbulb': ((40, 32, 30), (196, 134, 52)),
 }
 
 

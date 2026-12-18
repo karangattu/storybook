@@ -625,4 +625,580 @@ export const translations = {
       ],
     ],
   },
+  "the-tiny-train-depot": {
+    titles: { es: "La pequeña estación de tren", zh: "小小的火车站" },
+    places: { es: "Santa Clara", zh: "圣克拉拉" },
+    es: [
+      [
+        "Todos los sábados por la mañana, Sam camina con el abuelo Ray hasta la vieja estación de Santa Clara. La estación roja de madera abrió en 1863. Los trenes reales de Caltrain todavía retumban al pasar por el andén trasero. La banca de la estación tiembla un poco cuando pasa un tren rápido.",
+        "Ray señala una puerta verde al final del edificio. Adentro, un club de trenes opera un pueblo enorme a escala sobre mesas de madera. Vías diminutas pasan junto a huertos de fruta verdes, graneros rojos, torres de agua altas y una pequeña bahía azul.",
+        "Un voluntario llamado Otto los saluda cerca de la puerta principal. —¿Quieres manejar hoy el tren de carga amarillo? —pregunta Otto. Sam sonríe y asiente rápido. Toma el control plateado con las dos manos y se acerca al borde delantero.",
+      ],
+      [
+        "Sam gira la perilla pequeña del control plateado. La locomotora amarilla zumba y jala cinco vagones diminutos por los rieles de latón. Cruza un puente de madera sobre un arroyo pintado. Pequeños excursionistas de plástico están de pie en la orilla cerca de pinos diminutos.",
+        "—Baja la velocidad antes de la curva —le dice Ray. Sam gira la perilla un clic hacia atrás. El tren avanza suave frente a una panadería en miniatura y dos camionetas estacionadas. Luego pasa frente a una pequeña estación roja igual que la estación real de afuera.",
+        "Después viene la montaña alta de yeso en la esquina del salón. La locomotora amarilla entra directo al túnel oscuro. Sam cuenta hasta cinco. Pasan diez segundos. Pasan quince segundos y el tren no sale por el otro lado.",
+      ],
+      [
+        "Sam rodea la mesa y mira hacia la entrada del túnel. Solo ve oscuridad dentro de la montaña. —¿Se detuvo? —pregunta Sam. Otto se acerca con una gran sonrisa y toca con un dedo la ladera gris de yeso.",
+        "Otto levanta una puerta oculta hecha justo en la roca gris. Dentro del túnel, la locomotora amarilla está quieta sobre las vías de latón. Justo enfrente de la locomotora hay una vaquita de plástico blanca y negra.",
+        "—Esa vaca se cayó de la loma ayer durante la limpieza —dice Otto. Recoge la vaca con dos dedos. —Hasta los trenes pequeños necesitan vías despejadas. Sam se ríe y pone la vaca a salvo dentro de un granero de madera junto a los rieles.",
+      ],
+      [
+        "Otto cierra la puerta de yeso y le hace a Sam una gran seña de pulgar arriba. Sam vuelve a girar la perilla plateada. La locomotora amarilla vuelve a zumbar. Sale del túnel oscuro con los cinco vagones de carga detrás.",
+        "Afuera de la ventana, un silbato real suena dos veces. Una locomotora alta de Caltrain retumba frente a la estación de 1863 y hace vibrar el vidrio frontal. Sam ve moverse los dos trenes al mismo tiempo, un tren plateado enorme afuera y un trenecito amarillo adentro.",
+        "Al mediodía, Ray revisa su reloj de bolsillo. —Hora de almorzar, maquinista —dice. Sam estaciona el tren de carga amarillo junto a la pequeña estación roja. Cuelga el control en su gancho. —La próxima semana, ten cuidado con las vacas —le dice a Otto.",
+      ],
+    ],
+    zh: [
+      [
+        "每个星期六早上，山姆都和雷爷爷一起走到圣克拉拉的老火车站。这座红色的木制车站建于1863年。真正的加州通勤火车依然从后面的站台轰隆驶过。有快车经过时，车站的长椅还会微微颤动。",
+        "雷爷爷指着大楼尽头的一扇绿门。屋里有一个火车俱乐部，他们在木桌上搭起了一座巨大的微缩模型小镇。细小的铁轨穿过绿色果园、红色谷仓、高高的水塔和一片小小蓝湾。",
+        "名叫奥托的志愿者在前门附近向他们打招呼。“今天想开那列黄色货运火车吗？”奥托问。山姆笑着连忙点头。他双手捧起银色控制器，站到了桌边。",
+      ],
+      [
+        "山姆转动银色控制器上的小旋钮。黄色火车头嗡嗡响起来，拉着五节小车厢沿着铜轨往前走。它驶过涂了彩绘的小溪木桥。岸边的小松树旁站着几个小塑料徒步者。",
+        "“进弯道前先减速。”雷爷爷提醒他。山姆把旋钮往回拧了一格。小火车平稳地驶过微缩面包店和两辆停着的小卡车，接着经过一座和窗外真车站一模一样的小红车站。",
+        "前面就是房间角落里那座高高的石膏大山。黄色火车头直接钻进了黑漆漆的隧道。山姆数到五。十秒过去了。十五秒过去了，小火车还是没有从另一头开出来。",
+      ],
+      [
+        "山姆绕过桌子，朝隧道口里张望。山体里面黑乎乎的，什么也看不见。“它停了吗？”山姆问。奥托微笑着走过来，用一根手指敲了敲灰色的石膏山坡。",
+        "奥托掀开嵌在灰岩石里的一扇暗门。隧道里，黄色火车头稳稳停在铜铁轨上。紧挨着火车头前面，正站着一头黑白相间的小塑料牛。",
+        "“那头牛是昨天打扫卫生时从山坡上滚下来的。”奥托说着，用两根手指把小牛拎起来。“再小的火车也得把铁轨清干净才行。”山姆笑起来，把小牛安稳地放进铁轨旁的一座木谷仓里。",
+      ],
+      [
+        "奥托关上石膏暗门，向山姆竖起大拇指。山姆再次拧动银色旋钮。黄色火车头立刻重新嗡嗡作响，拖着五节货车厢驶出了黑漆漆的隧道。",
+        "窗外，真火车鸣响了两声汽笛。高大的加州通勤列车轰隆驶过1863年的老车站，把前窗玻璃震得直响。山姆同时看着两列火车行驶——窗外是一列巨大的银色真火车，屋里是一列小小的黄火车。",
+        "到了中午，雷爷爷看了看怀表。“该吃午饭啦，小司机。”他说。山姆把黄色货运火车停在微缩红车站旁，把控制器挂回挂钩上。“下个星期，小心牛哦。”他对奥托说。",
+      ],
+    ],
+  },
+  "the-last-apricot-tree": {
+    titles: { es: "El último árbol de chabacano", zh: "最后一棵杏树" },
+    places: { es: "Cupertino", zh: "库比蒂诺" },
+    es: [
+      [
+        "Cada mañana de junio, cae fruta anaranjada al pequeño patio de Ken en Cupertino. Plaf. Plaf. Una rama gruesa cuelga justo sobre la cerca trasera de madera desde el patio de al lado. La fruta brillante cubre los ladrillos grises y tibios cerca de su puerta trasera.",
+        "Ken llena una bolsa de papel café con chabacanos golpeados antes de barrer los ladrillos. Se mudó aquí el invierno pasado y todavía casi no conoce a nadie en esta calle tranquila. Lleva la bolsa a la vuelta de la esquina y toca la puerta blanca de enfrente.",
+        "Una mujer mayor con trenzas plateadas abre la puerta y sonríe. —Soy Ken, el vecino de al lado —dice—. Su árbol me sigue dejando el desayuno en mi patio. Ella se ríe y le hace una seña para que pase a su fresco pasillo.",
+      ],
+      [
+        "Se llama señora Silva. Lleva a Ken por la cocina hasta su patio trasero soleado. Un árbol nudoso se alza cerca de la cerca trasera, cargado de fruta anaranjada brillante. —Mi abuelo plantó ochenta árboles frutales en este terreno —dice.",
+        "Hace años, Cupertino estaba lleno de huertos verdes y largos bastidores de madera para secado. Las familias pizcaban fruta todo el verano bajo el sol cálido. Ahora filas de casas y calles tranquilas ocupan el lugar de la granja. Solo queda este único árbol de chabacano.",
+        "—Las ramas de arriba ya están muy altas para mí —dice la señora Silva. Señala una escalera plateada junto al cobertizo del jardín. —A mis rodillas ya no les gustan las escaleras. ¿Quieres la fruta madura de mi lado también?",
+      ],
+      [
+        "Ken sube tres escalones de la escalera plateada. Jala una fruta verde y dura de una ramita, y el pequeño tallo café se quiebra fuerte. —Espera —grita la señora Silva desde abajo—. No los jales. Dales un giro suave a los anaranjados blanditos.",
+        "Ken toca un chabacano tibio y anaranjado cerca de su mano derecha. Lo gira una vez y cae limpio en su palma. Pronto llenan una gran canasta tejida hasta el borde con fruta dulce y la llevan adentro.",
+        "La señora Silva lava los chabacanos frescos en el fregadero. Corta cada fruta a la mitad y deja caer los huesos cafés en un tazón. Luego una gran olla de acero con azúcar y fruta empieza a burbujear en la estufa caliente.",
+      ],
+      [
+        "El olor dulce de la fruta cocida llena toda la cocina. La señora Silva revuelve la mermelada espesa con una cuchara larga de madera. Vierte la mermelada caliente en cuatro frascos de vidrio limpios y deja uno sobre la barra.",
+        "—Para tu pan tostado de mañana —le dice a Ken. Él toma una probadita de la cuchara de madera. Sabe brillante y ácida, como sol tibio de verano dentro de un frasco. —Esta es la mejor mermelada de Cupertino —dice.",
+        "El sábado siguiente por la mañana, Ken oye un golpe suave en los ladrillos de su patio. Sale en pantuflas. Recoge un chabacano maduro, sonríe mirando la rama verde de arriba y pone su cafetera a calentar.",
+      ],
+    ],
+    zh: [
+      [
+        "每年六月的早晨，库比蒂诺肯家的小露台上总会有橙黄色的水果掉下来。啪嗒。啪嗒。一根粗壮的树枝从隔壁院子越过木栅栏垂下来，熟透的果子落在他后门附近暖乎乎的灰砖地上。",
+        "肯在把砖地扫干净之前，用牛皮纸袋装了一袋摔软的杏子。他去年冬天才搬到这里，这条安静的街道上他几乎谁也不认识。他拎着纸袋绕到街角，敲响了隔壁的白漆前门。",
+        "一位梳着银色辫子的老太太开了门，露出微笑。“我是隔壁的肯，”他说，“您的树天天往我家露台送早饭呢。”她笑起来，挥手请他走进凉爽的门厅。",
+      ],
+      [
+        "老太太姓席尔瓦。她领着肯穿过厨房，来到阳光明媚的后院。后栅栏旁立着一棵老态虬曲的大树，枝头挂满了亮橙橙的果子。“我爷爷当年在这片地上种了八十棵果树。”她说。",
+        "多年前，库比蒂诺到处是绿油油的果园和长长的木头晒果架。一家老小整个夏天都在暖洋洋的太阳底下摘果子。如今，大片农场变成了成排的住宅和安静的街道，只留下这一棵杏树。",
+        "“上面的树枝对我来说太高了。”席尔瓦太太说。她指着园艺棚旁的一把银色梯子。“我的膝盖受不了爬梯子了。我这边熟了的果子，你也摘去吃吧？”",
+      ],
+      [
+        "肯顺着银梯子往上爬了三级。他伸手去扯一颗硬邦邦的青杏，褐色的小果蒂啪地折断了。“等等，”席尔瓦太太在下面喊，“别硬拽，挑软软的橙色杏子轻轻一拧。”",
+        "肯碰了碰右手边一颗温热的橙色杏子。他轻轻转了一下，杏子就干干净净地落进手心。很快，他们把一只大竹篮装得满满当当，一起端进屋里。",
+        "席尔瓦太太在水槽里洗净新鲜的杏子。她把每颗果子切成两半，把褐色果核丢进碗里。接着，一大口盛满白糖和杏肉的钢锅在滚烫的炉子上咕嘟咕嘟冒起泡来。",
+      ],
+      [
+        "熬煮水果的香甜气息飘满了整间厨房。席尔瓦太太用长木勺搅动浓稠的橙色杏酱。她把热腾腾的果酱倒进四个干净玻璃罐里，把其中一罐放在台面上。",
+        "“留着明天早上抹烤面包吃。”她对肯说。肯用木勺尝了一小口。味道酸甜爽口，就像把夏天暖暖的阳光装进了罐子里。“这是库比蒂诺最好吃的果酱。”他说。",
+        "下一个星期六早上，肯听见露台砖地上传来一声轻轻的落地声。他穿着拖鞋走出去，捡起一颗熟杏子，仰头冲树枝笑了笑，回屋烧水煮咖啡去了。",
+      ],
+    ],
+  },
+  "kites-above-the-ridge": {
+    titles: { es: "Papalotes sobre la loma", zh: "山脊上的风筝" },
+    places: { es: "Milpitas", zh: "米尔皮塔斯" },
+    es: [
+      [
+        "Altas lomas verdes se elevan empinadas detrás del parque Ed Levin en Milpitas. Maya lleva un papalote rojo en forma de rombo que construyó en casa con palitos de madera y papel. El tío Gabe trae una cobija azul para día de campo y un termo de té caliente.",
+        "Maya sostiene el carrete de hilo y corre rápido por el pasto. El papalote rojo sube diez pies, gira a la izquierda y choca de nariz contra el trébol. Una ardilla de tierra asustada se mete rápido en su madriguera cerca de la cerca de roble.",
+        "Lo intenta dos veces más y tropieza con un montículo de tuza. —Mi papalote odia esta loma —dice Maya. Se limpia la tierra de las rodillas. El tío Gabe señala alto hacia la loma. —Mira a los verdaderos voladores allá arriba.",
+      ],
+      [
+        "Muy arriba de los robles oscuros, tres alas brillantes planean despacio por la loma verde. Son planeadores de ala delta que aprovechan el viento cálido de la tarde. Ese viento constante sube directo desde el valle plano de abajo.",
+        "Un planeador amarillo da la vuelta despacio lejos de las lomas hacia el campo amplio de aterrizaje. La piloto baja las piernas e inclina hacia arriba el ala amarilla ancha. Pisa suavemente el pasto a veinte pies de Maya y del tío Gabe.",
+        "Se desabrocha su casco blanco y camina hacia ellos con una sonrisa amable. —Bonito papalote rojo —dice la piloto. Se llama Claire. —Ese viento de ladera es engañoso cuando tu papalote hecho en casa no tiene cola abajo.",
+      ],
+      [
+        "Claire saca dos listones blancos de tela de repuesto de su mochila. Amarra los dos listones con cuidado en la esquina inferior del papalote rojo de Maya. —Una cola añade un poco de peso para que la punta mire hacia arriba —explica Claire.",
+        "—Ahora deja de correr por el campo —dice Claire. Maya parpadea sorprendida. —¿No correr? Claire niega con la cabeza. —Quédate quieta y mira hacia la brisa que viene de la loma. Deja que el viento fuerte levante el papalote por ti.",
+        "El tío Gabe sostiene el papalote rojo a la altura del pecho bajo la brisa. Maya da diez pasos hacia atrás y tensa el hilo blanco. Una ráfaga constante barre el pasto verde y atrapa el cuadro de papel rojo.",
+      ],
+      [
+        "El papalote rojo sube recto sin girar ni una vez. Los dos listones blancos de la cola chasquean y bailan en el aire fresco. Maya suelta más hilo del carrete de madera y el rombo rojo sube muy por encima de los robles.",
+        "Pronto su papalote rojo flota firme junto a un halcón café que aprovecha la misma brisa de la loma. Claire guarda su planeador amarillo en el portabultos del carro y dice adiós con la mano. —¡Buen vuelo, joven piloto! —grita desde el pasto.",
+        "Maya se sienta en la cobija azul junto al tío Gabe y bebe una taza de té tibio. Sostiene el carrete con una mano y ve su papalote rojo trazar círculos lentos contra el cielo azul brillante.",
+      ],
+    ],
+    zh: [
+      [
+        "米尔皮塔斯的埃德·莱文公园后面，高高的绿色山坡陡峭地耸立着。玛雅抱着一只自己在家用木条和纸做的红菱形风筝。加布叔叔带了一条蓝色野餐毯和一壶热茶。",
+        "玛雅握紧线轴，在草地上飞快奔跑。红风筝往上窜了十英尺，往左一转，一头栽进了三叶草丛里。一只受惊的地松鼠嗖地钻进了橡树栅栏旁的洞里。",
+        "她又试了两次，还被一个地鼠土堆绊了一跤。“我的风筝讨厌这座山。”玛雅说着拍掉膝盖上的土。加布叔叔朝山脊高处指了指。“看看上面那些真正会飞的家伙吧。”",
+      ],
+      [
+        "在深色橡树的高空，三副鲜亮的翅膀正沿着绿色山脊缓缓滑翔。那是借助午后暖风飞行的悬挂滑翔翼。稳定上升的风正从下面平坦的谷地直吹上来。",
+        "一架黄色滑翔翼慢慢转向，离开山坡，飞向宽阔的草坪降落场。飞行员放下双腿，向上拉起宽大的黄机翼，轻巧地落在了离玛雅和加布叔叔二十英尺远的草地上。",
+        "她解开白色头盔，面带友善的微笑走过来。“漂亮的红风筝，”这位名叫克莱尔的飞行员说，“你自制的风筝底下没有尾巴，遇上山坡上的风可不好掌握。”",
+      ],
+      [
+        "克莱尔从背包里掏出两条备用的白布丝带，工工整整地系在玛雅红风筝的底角上。“尾巴能增加一点重量，这样风筝头就会一直朝上指。”克莱尔解释道。",
+        "“现在别在草地上瞎跑了。”克莱尔说。玛雅惊讶地眨眨眼。“不跑吗？”克莱尔摇摇头。“站着别动，迎着从山坡吹来的微风。让强风自己把风筝托起来。”",
+        "加布叔叔在风中把红风筝举到胸口高。玛雅向后退了十步，把白风筝线拉紧。一阵稳稳的强风掠过绿草地，正巧兜住了那片红纸。",
+      ],
+      [
+        "红风筝笔直地升上了天空，一次也没打转。两条白色风筝尾在凉爽的空气里噼啪舞动。玛雅从木线轴上放出更多线，红菱形高高飞过了橡树梢。",
+        "很快，她的红风筝稳稳停在半空，旁边是一只乘着同一股山风的棕鹰。克莱尔把黄色滑翔翼收上车顶架，挥手告别。“飞得真棒，小飞行员！”她隔着草地喊道。",
+        "玛雅坐在加布叔叔身边的蓝毯子上，喝着温热的茶。她一只手握着线轴，看着她的红风筝在蔚蓝的天空上画出一个个缓慢的圆圈。",
+      ],
+    ],
+  },
+  "the-steam-train-in-the-park": {
+    titles: { es: "El tren de vapor en el parque", zh: "公园里的蒸汽小火车" },
+    places: { es: "Los Gatos", zh: "洛斯加托斯" },
+    es: [
+      [
+        "Vapor blanco sale en bocanadas al aire fresco de la mañana en el parque Oak Meadow en Los Gatos. Owen y su hermana Hannah suben a un vagón abierto de madera detrás de una locomotora negra reluciente. Los asientos rojos pequeños huelen ligeramente a pino tibio.",
+        "Owen lleva puesta su gorra verde favorita de béisbol. La campana de latón suena dos veces. El maquinista Walt jala una palanca plateada. El trenecito avanza bufando despacio frente a secuoyas altas y un parque infantil soleado lleno de niños.",
+        "Junto a la vía metálica, las familias almuerzan cerca del lago Vasona. Tres patos cafés nadan cerca del pasto verde. Owen se asoma con cuidado para saludar a un bebé sonriente en una carriola azul.",
+      ],
+      [
+        "Justo cuando el tren cruza un puente angosto sobre el arroyo, una ráfaga fuerte baja rápido de las lomas. Levanta la gorra verde de Owen directo de su cabeza antes de que pueda agarrar el borde.",
+        "—¡Mi gorra! —grita Owen sobre el traqueteo de la locomotora. La gorra verde vuela sobre el barandal de madera y cae dentro de un arbusto alto de zarzamora junto al agua. Hannah extiende la mano, pero el tren sigue rodando hacia adelante.",
+        "De vuelta en la pequeña estación, Owen camina despacio hacia la locomotora negra. Walt baja de la cabina con un trapo grueso en la mano. —¿Se te perdió algo junto al puente del arroyo? —pregunta Walt con amabilidad.",
+      ],
+      [
+        "—Sí, mi gorra verde cayó en los arbustos pasando el puente pequeño —dice Owen. Walt asiente y se limpia una mancha de grasa negra de su manga azul. —Quédate junto a la banca durante un viaje rápido —les dice.",
+        "Walt vuelve a subir a la pequeña cabina y echa carbón negro en la caja de fuego caliente. El silbato de latón lanza una nota corta. Pronto los vagones vacíos de madera traquetean de regreso por la vía hacia los árboles altos.",
+        "Owen y Hannah se sientan en una banca sombreada de madera cerca del andén. Cinco minutos pasan despacio. Hannah compra dos paletas de hielo de limón amarillas en el puesto del parque. Juntos observan la curva cerrada en los rieles de acero.",
+      ],
+      [
+        "Pronto un silbato fuerte de vapor resuena entre los robles altos. Humo negro se alza sobre las secuoyas oscuras mientras la pequeña locomotora da la vuelta a la curva. Hannah apunta hacia la vía y empieza a reírse en voz alta.",
+        "El maquinista Walt se asoma por la ventana de la cabina con una gran sonrisa en la cara. Encima de su gorra azul a rayas viene apilada la gorra verde de béisbol de Owen, completamente a salvo y seca.",
+        "Walt le entrega la gorra verde a Owen. También le da a Owen una calcomanía brillante con forma de locomotora negra de vapor. Owen se baja bien la gorra sobre las orejas. —La próxima vez me amarro un cordón —dice.",
+      ],
+    ],
+    zh: [
+      [
+        "洛斯加托斯的橡树草甸公园里，白茫茫的蒸汽一团团喷向清凉的晨空。奥文和妹妹汉娜爬进一辆漆黑发亮的小火车头后面的敞篷木车厢。小小的红木座位散发着淡淡的暖松木味。",
+        "奥文戴着他最喜欢的绿色棒球帽。黄铜铃铛叮当响了两声。司机沃尔特拉下银色拉杆。小火车突突地慢慢向前开去，驶过高大的红杉树和挤满孩子的阳光游乐场。",
+        "铁轨旁边，一家家游客正坐在瓦索纳湖畔吃午饭。三只棕鸭在绿草边划水。奥文小心地探出身子，向蓝色婴儿车里一个爱笑的小宝宝挥手。",
+      ],
+      [
+        "就在小火车驶过横跨小溪的窄木桥时，山坡上突然刮下一阵强风。奥文还没来得及按住帽檐，绿帽子就被风直接从头上掀飞了。",
+        "“我的帽子！”奥文盖过火车头的突突声大喊。绿帽子飞过木栏杆，掉进了水边一丛高高的黑莓灌木里。汉娜伸手去够，可小火车一直在往前开。",
+        "回到小车站后，奥文慢吞吞地走到黑火车头旁。沃尔特手里拿着一块厚抹布走下驾驶室。“在小溪桥那儿丢了东西吗？”沃尔特和蔼地问。",
+      ],
+      [
+        "“是的，我的绿帽子掉进小桥那头的灌木丛里了。”奥文说。沃尔特点点头，擦掉蓝袖子上的一块黑油污。“就在长椅这儿等一趟车的时间。”他对兄妹俩说。",
+        "沃尔特爬回小驾驶室，往滚烫的火箱里铲进黑煤。黄铜汽笛短促地鸣了一声。很快，空荡荡的木车厢沿着铁轨哐当哐当朝大树方向开去。",
+        "奥文和汉娜坐在站台旁树荫下的木长椅上。五分钟慢慢过去。汉娜在公园小吃摊买了两根黄柠檬冰棍，两人一起盯着钢轨的急弯处。",
+      ],
+      [
+        "没多久，高大的橡树林间回荡起一声响亮的蒸汽汽笛。小火车头转过弯道，深色红杉树梢上方飘起一缕黑烟。汉娜指着铁轨方向大笑起来。",
+        "司机沃尔特从驾驶室窗户口探出头，脸上带着大大的笑容。在他那顶蓝条纹司机帽的正上方，稳稳叠戴着奥文的绿色棒球帽，一点儿没脏也没湿。",
+        "沃尔特把绿帽子递下来还给奥文，还送给他一张亮晶晶的黑蒸汽火车头贴纸。奥文把帽子紧紧往下压过耳朵。“下回我系一根绳子。”他说。",
+      ],
+    ],
+  },
+  "the-silent-movie-piano": {
+    titles: { es: "El piano del cine mudo", zh: "默片时代的钢琴" },
+    places: { es: "Fremont", zh: "弗里蒙特" },
+    es: [
+      [
+        "Un pequeño cine de ladrillo se alza en una calle tranquila del barrio de Niles en Fremont. Hace más de cien años, Charlie Chaplin caminó por estas mismas banquetas. Filmó graciosas comedias mudas justo en este vecindario.",
+        "Cada sábado por la noche, el viejo cine todavía muestra películas clásicas en blanco y negro. Ningún actor habla en la pantalla. En cambio, el señor Park toca un piano vertical en vivo justo debajo de la gran pantalla blanca mientras corre el proyector.",
+        "Hoy es ensayo de tarde, y el señor Park lleva una venda elástica en su muñeca derecha. —Me la torcí cargando mandado pesado —le dice a Chloe, su alumna de dieciséis años—. ¿Puedes tocar el segundo rollo por mí?",
+      ],
+      [
+        "Chloe se sienta en la banca redonda del piano y abre un libro grueso de partituras impresas. El proyector hace clic en la cabina oscura muy arriba de las filas vacías. Un panadero en la pantalla deja caer tres sacos blancos de harina.",
+        "Chloe lee las notas impresas de música con cuidado. Con demasiado cuidado. En la pantalla, dos cocineros enojados empiezan a lanzar pasteles de crema por una cocina pequeña. La persecución se acelera rápido, pero Chloe pierde su renglón en la página.",
+        "La música del piano se detiene dos tiempos incómodos mientras un pastel enorme golpea al alcalde en la cara. —No leas el libro —le susurra el señor Park junto a ella—. ¡Mira arriba y sigue los pies del panadero!",
+      ],
+      [
+        "Chloe cierra el pesado libro de música y mira directo hacia la pantalla iluminada. El alcalde resbala en betún blanco y se desliza por el piso de la cocina. Chloe deja que su mano derecha resbale rápido hacia arriba por las teclas blancas suaves.",
+        "Cuando el panadero corre por una puerta batiente de madera, ella golpea fuerte notas bajas y rápidas en los bajos. Cuando un perrito despeinado trota lejos con una salchicha larga, toca una melodía alegre en lo alto.",
+        "Sus dedos vuelan por las teclas blancas sin leer ni una sola nota impresa. Arriba en la cabina oscura, el proyeccionista se asoma por la pequeña ventana de vidrio. Mira la pantalla y se ríe en voz alta de la alocada persecución.",
+      ],
+      [
+        "La comedia muda termina con cada cocinero cubierto de crema blanca espesa. Chloe toca un último acorde fuerte y levanta ambas manos de las teclas. El señor Park aplaude fuerte junto al escenario de madera.",
+        "—Eso sí fue verdadera música de cine mudo —dice. Señala la silla vacía junto a él para el sábado por la noche. —Mi muñeca necesita otra semana de descanso. ¿Quieres tocar el rollo de los pasteles?",
+        "Chloe asiente y abre más la tapa de madera del piano para un mejor sonido. Afuera en la banqueta soleada de Niles, viejas vías de tren brillan en la luz de la tarde. Ella ya escucha la siguiente melodía graciosa en su cabeza.",
+      ],
+    ],
+    zh: [
+      [
+        "弗里蒙特奈尔斯老街区一条安静的街道上，立着一座红砖小电影院。一百多年前，查理·卓别林走过同一条人行道，就在这个街区里拍过滑稽的无声喜剧片。",
+        "每个星期六晚上，这座老电影院依然会放映经典的黑白电影。银幕上的演员一句台词也不说，放映机转动时，朴先生就在大白银幕正下方现场弹奏一架立式钢琴。",
+        "今天下午是排练，朴先生的右手腕上缠着弹性护腕。“提重菜篮时扭伤了。”他对自己十六岁的学生克洛伊说，“你能替我弹第二卷胶片吗？”",
+      ],
+      [
+        "克洛伊坐到圆钢琴凳上，翻开厚厚的印刷乐谱书。空荡荡的座椅上方，黑漆漆的放映室里响起放映机的咔嗒声。银幕上，一位面包师手一滑，摔了三大袋白面粉。",
+        "克洛伊小心翼翼地照着乐谱上的音符弹。她太拘谨了。银幕上，两个愤怒的厨师开始在小厨房里互砸奶油派。追逐戏越来越快，克洛伊却在乐谱页上找不着行了。",
+        "琴声尴尬地停了两拍，这时一个大奶油派正好砸在市长脸上。“别看谱子了！”朴先生在她身旁小声说，“抬头看着面包师的脚！”",
+      ],
+      [
+        "克洛伊合上沉重的乐谱书，直勾勾地盯住发亮的银幕。市长踩在白糖霜上滑了一跤，哧溜滑过厨房地板。克洛伊让右手顺着光滑的白琴键飞快往高音区滑去。",
+        "面包师冲过一扇摇摆木门时，她在低音区咚咚敲出急促的低音。一只毛茸茸的小狗叼着一根长香肠跑走时，她又在高音区弹出轻快的旋律。",
+        "她的手指在琴键上飞舞，一个印刷音符都没看。头顶黑漆漆的放映室里，放映员从小玻璃窗探出头来，看着银幕上乱成一团的追逐戏哈哈大笑。",
+      ],
+      [
+        "无声喜剧片结束时，每个厨师脸上都糊满了厚厚的白奶油。克洛伊重重按下最后一个和弦，双手抬离琴键。朴先生在木舞台边大声鼓起掌来。",
+        "“这才叫真正的默片音乐！”他说着指了指星期六晚上他身旁的那把空椅子。“我的手腕还得再歇一个星期。你想来弹这一卷扔派的胶片吗？”",
+        "克洛伊点点头，把木琴盖支得更开好让声音更响亮。外面阳光照耀的奈尔斯人行道上，老铁轨在傍晚的余晖里闪闪发光。她脑海里已经响起了下一段滑稽的旋律。",
+      ],
+    ],
+  },
+  "pedal-boat-on-lake-merritt": {
+    titles: { es: "Bote de pedales en el lago Merritt", zh: "梅里特湖上的脚踏船" },
+    places: { es: "Oakland", zh: "奥克兰" },
+    es: [
+      [
+        "Cada sábado por la mañana, los corredores rodean el lago Merritt justo en medio de Oakland. Devon y su prima Kayla caminan desde el mercado callejero. Llevan una bolsa de papel café tibia llena de empanadas de res.",
+        "En el muelle de madera de la caseta de botes, Héctor les entrega dos chalecos salvavidas anaranjados brillantes. —Tomen el bote número cuatro —dice. Suben a un bote amarillo con cuatro pedales de plástico y una palanca plateada entre los asientos.",
+        "—Yo manejo primero —dice Kayla. Empuja la palanca a la izquierda como manubrio de bicicleta. Devon pedalea fuerte con ambos pies. En vez de salir hacia el lago, el bote amarillo gira directo de regreso hacia el muelle de madera.",
+      ],
+      [
+        "—¡Al otro lado! —se ríe Devon y deja de pedalear. Héctor grita desde la orilla: —¡Empuja la palanca a la derecha para doblar a la izquierda! Kayla intenta de nuevo. Esta vez, el bote amarillo avanza suave sobre el agua verde.",
+        "Al otro lado del lago ancho, los altos edificios de vidrio del centro de Oakland brillan bajo el sol de la mañana. Cerca de la orilla lejana hay cinco pequeñas islas de madera rodeadas de boyas amarillas. Los letreros advierten a los botes que se queden fuera de las cuerdas.",
+        "—Este es un refugio de aves —lee Devon en el mapa de su teléfono—. El lago Merritt fue el primer refugio de vida silvestre en América del Norte. Garzas blancas están inmóviles en las islas, a salvo de perros ladrando y bicicletas rápidas.",
+      ],
+      [
+        "Kayla dirige lejos de las boyas amarillas. A mitad del regreso al muelle, un pelícano café enorme planea bajo sobre el agua. Aterriza con alas pesadas sobre un poste grueso de madera a diez pies de distancia.",
+        "El pelícano abre su largo pico y mira fijo directo a la bolsa del almuerzo en el regazo de Devon. Devon esconde la bolsa tibia de papel detrás de sus rodillas. —Lo siento, pájaro —dice—. Ve a buscar tu propio pez.",
+        "Kayla pedalea más rápido hacia la orilla. Una fuerte salpicadura rompe el agua detrás de ellos cuando el pelícano se zambulle desde el poste tras un pez plateado real. Devon se asoma por el borde. —Buena pesca —le grita.",
+      ],
+      [
+        "Se acercan al muelle de madera y amarran la cuerda amarilla a un anillo de hierro. Héctor los ayuda a bajar y recoge ambos chalecos salvavidas anaranjados. —¿Lograron ir derecho? —pregunta con una gran sonrisa.",
+        "—Solo después de dar una vuelta completa —admite Kayla. Llevan su bolsa de papel del almuerzo a una banca soleada junto al sendero del lago. Corredores pasan en tenis brillantes mientras una brisa fresca riza el agua verde.",
+        "Devon parte una empanada tibia y dorada y le da la mitad a Kayla. En el agua tranquila, cuatro pelícanos blancos planean frente a las islas de madera en una fila ordenada. —El mejor lugar para almorzar en Oakland —dice Devon feliz.",
+      ],
+    ],
+    zh: [
+      [
+        "每个星期六早上，跑步的人都会绕着奥克兰市中心的梅里特湖奔跑。德文和表妹凯拉从街头集市走过来，手里拎着一个装满牛肉馅饼的暖烘烘的牛皮纸袋。",
+        "在船屋的木码头边，赫克托递给他们两件亮橙色的救生衣。“坐四号船吧。”他说。两人跨进一艘黄色脚踏船，船上有四个塑料踏板，座位中间有一根银色舵杆。",
+        "“我先来掌舵。”凯拉说。她像拧自行车车把一样把舵杆往左推。德文双脚使劲猛蹬。结果黄船非但没驶向湖心，反而滴溜转着圈退回了木码头。",
+      ],
+      [
+        "“方向反啦！”德文笑着停下踩踏。赫克托在岸上大声喊：“想往左转，就把杆往右推！”凯拉又试了一次。这一回，黄船平稳地滑进了绿油油的湖水里。",
+        "宽阔的湖对岸，奥克兰市中心高大的玻璃大楼在朝阳下闪闪发光。远处的湖岸边有五座小木岛，四周圈着黄色浮标，告示牌提醒船只别越过浮绳。",
+        "“这里是鸟类保护区。”德文在手机地图上念道，“梅里特湖可是北美第一个野生动物保护区呢。”白色的苍鹭一动不动地立在小岛上，躲开了吠叫的小狗和疾驰的自行车。",
+      ],
+      [
+        "凯拉小心避开黄色浮标。划回码头半路上，一只巨大的褐鹈鹕贴着水面低空滑翔而来，拍打着沉重的翅膀落在十英尺外一根粗木桩上。",
+        "鹈鹕张开长嘴，直勾勾地盯着德文腿上的午餐纸袋。德文赶紧把热乎乎的纸袋藏到膝盖后面。“对不起啦，大鸟，”他说，“自己找鱼吃去吧。”",
+        "凯拉加快脚步往岸边蹬。身后水花扑通一响，那只鹈鹕从木桩上一头扎进水里，叼起一条货真价实的银色小鱼。德文探出船边喊道：“捕得漂亮！”",
+      ],
+      [
+        "他们靠上木码头，把黄绳系在铁环上。赫克托扶他们上岸，收回两件橙色救生衣。“后来开直了吗？”他咧嘴笑着问。",
+        "“转完一整圈之后才算开直。”凯拉老实承认。两人拎着午餐纸袋坐到湖边小径旁一张阳光充足的长椅上。穿着鲜亮跑鞋的跑者擦身而过，凉爽的微风吹皱了碧绿的湖水。",
+        "德文掰开一只金黄酥脆的热馅饼，把一半递给凯拉。平静的水面上，四只白鹈鹕排成整齐的一列滑过木岛。“奥克兰最棒的午餐座位。”德文高兴地说。",
+      ],
+    ],
+  },
+  "music-from-the-tower": {
+    titles: { es: "Música desde la torre", zh: "钟楼传来的音乐" },
+    places: { es: "Berkeley", zh: "伯克利" },
+    es: [
+      [
+        "Tessa y su amigo Ben están sentados en un pasto verde de la universidad en Berkeley. Sobre los techos rojos de la biblioteca se alza una torre blanca alta con forma de lápiz de piedra. Todos en el campus la llaman el Campanile.",
+        "Al mediodía, doce campanadas graves resuenan por todo el pasto verde. Entonces pasa algo sorprendente. Las pesadas campanas de bronce empiezan a tocar una melodía alegre de la película espacial favorita de Tessa. Los estudiantes dejan de caminar para escuchar.",
+        "—Una computadora debe tocar esas campanas —dice Ben con un gran bocado de sándwich. Tessa niega con la cabeza. —El ritmo se acelera en las notas rápidas. Una persona real está allá arriba en esa torre ahorita mismo.",
+      ],
+      [
+        "Guardan las envolturas del almuerzo y caminan rápido hacia la base de piedra de la torre blanca. Un elevador los lleva muy arriba de los robles, hasta el mirador de piedra soleado.",
+        "Lejos al oeste, la niebla blanca flota despacio bajo el puente Golden Gate. Debajo de ellos, estudiantes diminutos cruzan la plaza de ladrillo como hormigas ocupadas. Justo sobre sus cabezas, las últimas notas de la película se pierden en la brisa fresca.",
+        "Un joven con suéter gris sale de una puerta angosta de escalera con un cuaderno grueso. —Hola —dice con una sonrisa—. Me llamo Jin. ¿Oyeron ustedes dos el concierto del mediodía?",
+      ],
+      [
+        "—¡Tocaste la canción del espacio! —dice Tessa. Jin se ríe y abre la pesada puerta de madera detrás de él. Los guía un tramo corto de escaleras arriba hasta un cuarto pequeño justo debajo de sesenta y un enormes campanas de bronce.",
+        "En el centro hay un instrumento extraño de madera con filas de palancas gruesas de roble en vez de teclas de piano. Jin empuja una palanca de madera hacia abajo con su puño y pisa un pedal. Una campana brillante suena arriba.",
+        "—Sin bocinas, sin computadora —le dice Jin a Ben. Alambres delgados de acero van directo de las palancas de roble a pesados badajos de hierro dentro de las campanas. —Algunas de estas campanas de bronce pesan más que un carro pequeño.",
+      ],
+      [
+        "Jin toca una canción corta de cumpleaños en las palancas de madera para que Tessa vea brincar los alambres de acero. Hasta el piso de piedra zumba bajo sus zapatos. Ben levanta ambas manos en señal de rendición. —Tú ganas, Tessa.",
+        "Abajo en el elevador, el viento de la tarde sopla fresco desde la bahía. Tessa anota el nombre del gran instrumento en las notas de su teléfono: carillón. Ya quiere escuchar también las campanas de la tarde.",
+        "Afuera en el pasto soleado, estudiantes lanzan un frisbi amarillo bajo los árboles de eucalipto. Tessa mira la alta torre blanca una última vez. La próxima vez que Ben adivine que es una computadora, ella lo hará subir las escaleras.",
+      ],
+    ],
+    zh: [
+      [
+        "苔莎和朋友本坐在伯克利大学的一片绿草坪上。图书馆红色屋顶上方，高高耸立着一座像石铅笔一样的白色高塔。校园里人人都管它叫钟楼。",
+        "到了中午，十二声低沉的钟声回荡在绿草坪上。接着意想不到的事情发生了。沉重的青铜大钟奏响了一首轻快的曲子，正是苔莎最喜欢的那部太空电影里的音乐。路过的学生们纷纷停下脚步聆听。",
+        "“一定是电脑在放这些钟声。”本嘴里嚼着一大口三明治说。苔莎摇了摇头。“弹到快音符时节奏变快了。那座塔上面现在肯定坐着个活生生的人。”",
+      ],
+      [
+        "两人收起午餐包装纸，快步走到白塔的石底座下。电梯把他们送到高高的橡树梢上方，一直升到阳光明媚的石砌观景台。",
+        "往西远望，白雾正从金门大桥底下缓缓飘过。脚下，小巧的学生们像忙碌的蚂蚁一样穿过红砖广场。就在他们头顶上方，电影曲子的最后几个音符消散在凉爽的微风里。",
+        "一个穿灰色毛衣的年轻小伙抱着厚笔记本从窄窄的楼梯门里走了出来。“你们好，”他微笑着说，“我叫金。你们刚才听到午间音乐会了吗？”",
+      ],
+      [
+        "“那首太空曲子是你弹的！”苔莎说。金笑起来，推开身后的厚木门。他领着他们爬上短短一段楼梯，走进六十一口巨大铜钟正下方的小房间。",
+        "房间正中摆着一台奇怪的木制乐器，上面没有钢琴键，而是一排排粗壮的橡木手杆。金用拳头往下一砸其中一根木杆，同时踩下脚踏板。头顶一口响亮的大钟嗡地鸣响。",
+        "“没有音响，也没有电脑。”金对本说。细钢丝直接从橡木手杆连向大钟里面的重铁钟锤。“其中几口青铜大钟比一辆小汽车还重呢。”",
+      ],
+      [
+        "金用木手杆弹了一小段生日歌，好让苔莎看清钢丝是怎么跳动的。连石头地板都在他们鞋底嗡嗡震动。本举起双手认输。“你赢了，苔莎。”",
+        "乘电梯回到地面，午后的海湾吹来凉爽的微风。苔莎在手机记事本里记下这个大家伙的名字：排钟。她已经想听傍晚的钟声了。",
+        "在外面阳光照耀的草坪上，学生们在桉树下抛着黄色飞盘。苔莎最后仰望了一眼高高的白塔。下回本要是再猜是电脑放的，她非得让他自己爬楼梯不可。",
+      ],
+    ],
+  },
+  "queen-of-the-pinball-arcade": {
+    titles: { es: "La reina del salón de pinball", zh: "弹球厅女王" },
+    places: { es: "Alameda", zh: "阿拉米达" },
+    es: [
+      [
+        "La lluvia golpea suave la puerta de vidrio de un museo de pinball en la calle Webster en Alameda. Adentro, largas filas de máquinas coloridas repican, destellan y suenan como una feria eléctrica tibia fuera de la lluvia fría.",
+        "Luis, de doce años, guarda su teléfono en el bolsillo delantero y suelta un pequeño suspiro. —¿Por qué estos juegos viejos no tienen palancas? —le pregunta a la abuela Bea—. Se ven algo lentos comparados con mi teléfono.",
+        "La abuela Bea escoge una máquina espacial brillante de 1978 con cohetes plateados pintados en el vidrio alto. —Échale una moneda, listillo —dice—. Vamos a ver qué tan lenta es de verdad una bolita plateada.",
+      ],
+      [
+        "Luis jala el resorte plateado y dispara la bola de acero sobre el tablero brillante de madera. ¡Tilín! ¡Tilín! ¡Tilín! Antes de poder parpadear, la bola plateada rápida sale disparada directo por el hueco central. Fin del juego en doce segundos.",
+        "—Tu turno, abuela —dice Luis, medio sonriendo. Bea apoya su paraguas contra la pared. Descansa las palmas con suavidad en ambas esquinas metálicas y lanza la primera bola con un toque rápido de su muñeca.",
+        "¡Tilín! Campanas de latón resuenan cuando manda la bola de acero directo arriba por una rampa angosta. Apenas mueve las manos, pero cada rebote cae cerca de los blancos brillantes. Su puntuación anaranjada brinca rápido arriba de veinte mil.",
+      ],
+      [
+        "—¿Cómo evitas que la bola caiga por el centro? —pregunta Luis. —Deja de golpear las dos paletas al mismo tiempo —le dice Bea—. Mantén una paleta levantada y atrapa la bola con suavidad como una pelota en un guante de béisbol.",
+        "En su siguiente bola, Luis se obliga a esperar. La bola de acero rueda suave sobre su paleta izquierda levantada y se detiene en seco. Por primera vez, de verdad tiene tiempo para apuntar su tiro.",
+        "—Ahora toca suave el lado de la mesa cuando la bola se quede atorada cerca de un rebote redondo —añade Bea—. Nomás no empujes muy fuerte, o la máquina grita FALTA y traba las dos paletas.",
+      ],
+      [
+        "Luis apunta con cuidado y manda la bola plateada por el carril brillante del cohete. ¡Destello! Dos luces rojas giran rápido y duplican sus puntos de bono. Su puntuación anaranjada sube arriba de cinco mil, y luego directo arriba de diez mil.",
+        "Cuando su última bola plateada rueda a casa, la abuela Bea toca su reloj plateado. —Hora de tomar el autobús de regreso cruzando el puente —dice. Luis revisa la lista brillante de mejores puntuaciones cerca del vidrio delantero.",
+        "Las iniciales de Bea siguen en primer lugar por seis mil puntos. Luis se sube el cuello de su chamarra mojada contra la lluvia fría. —El próximo sábado —le dice—, te voy a quitar el primer lugar.",
+      ],
+    ],
+    zh: [
+      [
+        "阿拉米达韦伯斯特街上，雨水轻轻敲打着一家弹球博物馆的玻璃门。屋子里面，一长排五颜六色的机器叮咚闪烁、叮当作响，就像一座躲在冷雨外面的温暖电子游乐场。",
+        "十二岁的路易斯把手机塞进前兜，轻轻叹了口气。“这些老游戏怎么连个摇杆都没有呀？”他问贝娅奶奶，“跟我的手机比起来，它们看起来慢吞吞的。”",
+        "贝娅奶奶挑了一台亮闪闪的一九七八年太空主题机台，高高的玻璃背板上画着银色火箭。“投枚硬币进去吧，小机灵鬼。”她说，“咱们来看看一颗小银球到底有多慢。”",
+      ],
+      [
+        "路易斯往后拉动银色弹簧，把钢球弹上鲜亮的木制台面。叮！叮！叮！他眨眼的工夫都不到，飞快的银球就顺着正中间的空隙直直掉了下去。十二秒，游戏结束。",
+        "“该你了，奶奶。”路易斯半笑着说。贝娅把雨伞靠在墙边，双手手掌轻轻搭在两个金属边角上，手腕轻快地一抖，发射了第一颗球。",
+        "叮！黄铜铃铛铿锵作响，她一发就把钢球直接送上一条窄斜坡。她的双手几乎没怎么动，可每一次弹跳都落在发光得分靶附近。橙色计分牌上的分数飞快跳过了两万分。",
+      ],
+      [
+        "“你怎么拦住球不让它从中间漏下去的？”路易斯问。“别同时乱拍两边挡板，”贝娅告诉他，“把一边挡板按住抬起来，像用棒球手套接球那样轻轻稳住它。”",
+        "轮到下一颗球时，路易斯强迫自己耐住性子等。钢球顺着他抬起的左挡板滑落，稳稳停住。他生平头一回真正有了瞄准出击的时间。",
+        "“等球卡在圆形弹柱附近时，再轻轻拍一下桌边，”贝娅补充道，“千万别使劲猛撞，不然机器会亮起犯规红灯，把两边挡板全锁死。”",
+      ],
+      [
+        "路易斯仔细瞄准，把银球送进了发亮的火箭滑道。刷的一闪！两盏红灯飞快旋转，把他的加分翻了倍。他的橙色分数先是冲过五千，接着直接跨过一万大关。",
+        "等最后一颗银球滚回槽底，贝娅奶奶拍了拍她的银手表。“该坐公交车过桥回家了。”她说。路易斯凑近前玻璃，看了看发亮的最高分排行榜。",
+        "贝娅的姓名缩写依然排在第一名，比第二名高出六千分。路易斯竖起湿夹克的领子挡住冷雨。“下个星期六，”他对奶奶说，“第一名我拿定了。”",
+      ],
+    ],
+  },
+  "the-cannery-whistle": {
+    titles: { es: "El silbato de la empacadora", zh: "罐头厂的汽笛" },
+    places: { es: "Sunnyvale, 1962", zh: "1962年的森尼维尔" },
+    es: [
+      [
+        "Todas las mañanas de agosto de 1962, un silbato de fábrica sonaba por los huertos de chabacano y durazno de Sunnyvale. Dolores Vega, de diecinueve años, cruzaba las vías del ferrocarril con zapatos gruesos de hule. Detrás de ella, el sol subía tras una torre de agua pintada como una lata gigante de coctel de frutas. Necesitaba sesenta dólares más para clases nocturnas de contabilidad en San Jose, y la empacadora Libby pagaba en efectivo cada viernes.",
+        "Dentro de la amplia nave de ladrillo, el vapor subía de las calderas de cobre y los pisos mojados de concreto olían a almíbar de azúcar y duraznos maduros. Cientos de mujeres estaban hombro con hombro junto a largas bandas de acero con mandiles blancos y redes para el cabello. Arriba, latas vacías de hojalata traqueteaban por rieles de alambre como lluvia plateada. El ruido de la línea nunca se detenía durante ocho horas seguidas.",
+        "Dolores trabajaba en la mesa cuatro junto a Beatriz, una cortadora experimentada y rápida que no desperdiciaba ni un movimiento. Su primera mañana, los duraznos amarillos aterciopelados pasaban frente a Dolores más rápido de lo que ella cortaba las partes golpeadas. Beatriz estiró el brazo sin levantar la vista y le tocó la muñeca a Dolores. Señaló el cuchillo mondador curvo. —Gira el cuchillo, no el durazno —gritó sobre el ruido.",
+      ],
+      [
+        "Al mediodía, el calor pesado bajaba debajo del techo de lámina. Dolores bebió agua fría en un cono de papel durante el descanso de diez minutos y estiró sus dedos adoloridos. Le ardían los hombros y el almíbar dulce manchaba el frente de su mandil blanco. Al otro lado del pasillo, el jefe de piso, el señor Crane, caminaba rápido con una tabla de madera con pinza. Revisaba cajas de fruta pelada contra la cuota diaria de envío.",
+        "De vuelta en la banda, Dolores siguió el truco de Beatriz y encontró un ritmo limpio. Su mano izquierda giraba la mitad amarilla mientras la mano derecha sacaba la marca del hueso. Luego el durazno limpio caía en el carril rápido del centro. A las dos en punto, ninguna fruta golpeada pasaba de su lugar. Beatriz hizo un breve asentimiento y deslizó toallas limpias de tela hacia Dolores.",
+        "Entonces sonó un chirrido metálico fuerte desde la esquina lejana cerca de la máquina selladora. Dos filas de latas vacías se atascaron contra un riel guía doblado en la vía aérea. En tres segundos, las latas brillantes de hojalata empezaron a rebotar fuera del conducto de alambre sobre el piso de concreto junto a la banda en movimiento. Las trabajadoras saltaron hacia atrás. El señor Crane quedó atrapado detrás de dos pesados carros de almíbar.",
+      ],
+      [
+        "Si la vía aérea seguía empujando latas, la pesada compuerta de acero sobre la mesa cuatro estaba lista para romperse justo encima de la línea de selección. Dolores recordó el recorrido de seguridad de la mañana del lunes. La palanca de corte de emergencia estaba en la columna de ladrillo frente a su estación. Quedaba directamente debajo de la ruidosa banda de regreso donde todavía caían latas de hojalata.",
+        "Dolores apretó bien su mandil blanco, se agachó bajo la banda de acero en movimiento y se deslizó por el concreto mojado con sus suelas de hule. Dos latas cayendo le rozaron el hombro al llegar a la columna de ladrillo. Agarró la palanca roja de hierro con ambos guantes mojados y la jaló directo hacia abajo hasta que trabó el seguro pesado.",
+        "El ruido metálico de las latas cayendo se fue apagando. Solo el siseo constante de las calderas de vapor lejanas llenaba el enorme salón. El silencio se sentía extraño después de seis horas de bandas rugiendo. El señor Crane se abrió paso entre los carros de almíbar y se apresuró hacia la columna con la cara pálida. Miró el riel guía doblado, miró el montón de hojalata abollada y soltó un largo suspiro.",
+      ],
+      [
+        "Un mecánico subió a una escalera con ruedas y martilló el riel guía hasta enderezarlo en diez minutos. Antes de encender otra vez las bandas, el señor Crane pasó por la mesa cuatro y anotó una línea rápida en su tabla. —Ojos agudos, Vega —le dijo a Dolores—. Ven a la oficina del frente a las cinco si quieres un asiento revisando hojas de envío la próxima semana.",
+        "Al final del turno, Dolores se desamarró su mandil manchado de almíbar y lo echó al cesto de lavandería. Beatriz se lavó las manos en el largo fregadero de acero junto a ella. —Qué bueno que te quedaste agachada bajo esa banda —dijo Beatriz. Le entregó a Dolores una toalla de papel seca. —Mis tobillos ya están muy tiesos para deslizarse por el piso.",
+        "Dolores salió caminando más allá de las vías del ferrocarril cuando el silbato de la tarde sonó por el valle de Santa Clara. Su sobre de pago iba guardado dentro de su cuaderno de contabilidad, oliendo todavía ligeramente a duraznos tibios y vapor. Adelante, la torre de agua gigante con forma de lata de fruta brillaba rosa bajo el sol tardío. Por una vez, traía las manos bastante limpias para abrir su libro en el autobús.",
+      ],
+    ],
+    zh: [
+      [
+        "1962年8月的每个早晨，森尼维尔的杏园和桃园上空都会响起工厂的汽笛。十九岁的多洛雷斯·维加穿着厚底胶鞋跨过铁路道口。在她身后，太阳从漆成巨大水果拼盘罐头模样的水塔后面升起。她还差六十美元就能交上圣何塞夜校会计课的学费，而利比罐头厂每个星期五都发真金白银的现金。",
+        "宽敞的红砖车间里，铜制熬煮锅升起阵阵白汽，湿漉漉的水泥地面散发着糖浆和熟桃子的气味。数百名女工穿着白围裙、戴着发网，肩并肩站在长长的钢制传送带旁。头顶上方，空铁皮罐头沿着铁丝滑轨哗啦作响，就像下起一场银色的雨。流水线的轰鸣一响就是整整八个小时。",
+        "多洛雷斯在四号台干活，身旁是经验丰富、手脚利落的修果老手贝娅特丽丝，她从不浪费半点动作。第一天早上，毛茸茸的黄桃从多洛雷斯眼前滑过的速度，比她削掉磕伤部分的速度快多了。贝娅特丽丝头也不抬地伸过手，轻拍了一下多洛雷斯的手腕，指了指弧形削皮小刀。“转刀，别转桃子！”她盖过轰鸣声喊道。",
+      ],
+      [
+        "到了中午，闷热的暑气在铁皮屋顶下沉甸甸地压下来。十分钟休息时间里，多洛雷斯用纸杯喝了口凉水，活动了一下酸痛的手指。她的肩膀火辣辣的，甜糖浆斑斑点点沾在她白围裙的胸前。过道对面，车间工头克兰先生拿着木记录夹板快步走着，把剥好皮的桃箱和当天的发货定额一一核对。",
+        "回到传送带旁，多洛雷斯照着贝娅特丽丝的窍门做，果然找到了顺手的节奏。左手转动半颗黄桃，右手飞快挑出果核印，接着把干净的桃肉丢进中间的快道。到了两点钟，一颗碰伤的桃子也没从她手边溜过去。贝娅特丽丝轻轻点点头，把一摞干净布巾推向多洛雷斯。",
+        "就在这时，远处封罐机那头的角落里传出一声刺耳的金属摩擦声。头顶轨道上，两排空罐头卡在了一根弯掉的导轨上。不到三秒钟，亮晶晶的铁皮罐头开始蹦出铁丝滑槽，噼里啪啦砸在运转的传送带旁的水泥地上。女工们纷纷跳开，克兰先生被两辆沉重的糖浆推车堵在后面动弹不得。",
+      ],
+      [
+        "要是头顶轨道继续往前推罐头，四号台上方的沉重钢闸门随时会扯断并砸进分拣流水线。多洛雷斯记起了星期一早上的安全巡检。紧急停机拉杆就在她工位对面的砖柱子上，正好位于那条仍在不断掉下铁皮罐头的嘈杂回程传送带正下方。",
+        "多洛雷斯勒紧白围裙，弯腰钻到运转的钢传送带底下，脚蹬胶底鞋顺着湿水泥地滑了过去。两只掉下来的罐头擦过她的肩膀，她冲到了砖柱旁。她用两只湿手套死死抓住红色铁手杆，笔直往下猛拉，直到沉重的卡扣咔嗒锁紧。",
+        "铁皮罐头掉落的哐当声渐渐平息。巨大的车间里只剩下远处蒸汽锅稳定的嘶嘶声。连着轰鸣了六个钟头的传送带突然停下来，安静得让人发愣。克兰先生从糖浆车旁挤过来，脸色苍白地快步走到柱子前。他看了看弯掉的导轨，又看了看那堆砸瘪的铁皮罐头，长舒了一口气。",
+      ],
+      [
+        "一名机修工爬上带轮子的梯子，十分钟就把导轨敲平了。重新启动传送带之前，克兰先生走到四号台旁，在记录夹板上飞快写下一行字。“眼神真亮，维加，”他对多洛雷斯说，“下星期要是想坐办公室核对发货单，五点钟来前厅办公室找我。”",
+        "下班时，多洛雷斯解下沾满糖浆的围裙扔进洗衣筐。贝娅特丽丝在旁边的长钢水槽洗手。“幸好你矮着身子钻到了传送带下面。”贝娅特丽丝说着递给她一张干纸巾，“我这双老脚踝可硬邦邦的，滑不动地板喽。”",
+        "傍晚的汽笛在圣克拉拉谷地上空吹响，多洛雷斯迈步走过铁路道口。她的工资信封安稳夹在会计笔记本里，隐约还带着温热桃子和蒸汽的气息。前方，巨大的水果罐头水塔在夕阳余晖里泛着粉红。这一回，她的手干净得终于能在公交车上翻开书了。",
+      ],
+    ],
+  },
+  "the-july-harvest": {
+    titles: { es: "La cosecha de julio", zh: "七月的收成" },
+    places: { es: "Gilroy", zh: "吉尔罗伊" },
+    es: [
+      [
+        "Cualquiera que manejara hacia el sur por la autopista 101 rumbo a Gilroy en julio olía los campos mucho antes de ver el pueblo. El calor seco del verano cocía la tierra café del valle. Las cuadrillas trabajaban desde el amanecer sacando cabezas de ajo blanco de la tierra antes de que el sol del mediodía llegara a los cien grados. Javier Morales, de dieciséis años, pasaba sus mañanas de verano barriendo el piso polvoso del cobertizo de empaque de la tía Lupe al lado del camino.",
+        "Javier amaba el futbol, los refrescos fríos y los jerseys limpios, y odiaba oler a ajo en la práctica de la tarde. Por más jabón de limón que se tallara en las palmas, el olor fuerte se le pegaba a los dedos y a los tenis. Su compañero Diego bromeaba con probar salsa de pasta cada vez que Javier pasaba el balón. Javier juró que iba a renunciar en cuanto sanara el tobillo torcido de Lupe.",
+        "El miércoles por la tarde, un restaurante a la orilla del camino pidió treinta cuerdas de ajo trenzadas para el techo de su comedor. Lupe estaba sentada en una caja alta de madera con su pie hinchado apoyado en un costal de cebollas rojas. Cortaba tallos rápido, pero necesitaba dos manos fuertes de pie sobre la mesa para tejer cuerdas gruesas a toda prisa. Miró directo a Javier y levantó tres cabezas secas.",
+      ],
+      [
+        "—Qué lástima que te molesten tus compañeros —dijo Lupe con suavidad—. Panaderos y cocineros pagan el doble por una trenza limpia, y necesito ayuda antes del mercado del sábado. Javier frunció el ceño y recogió tres tallos secos. Cuando intentó cruzar los tallos, dos cabezas blancas se soltaron y rodaron al piso de tierra barrido. Su primera trenza parecía una vieja escoba enredada.",
+        "Lupe se rió y puso un costal pesado de arpillera junto a los zapatos de él para mantener firmes los tallos. —Sostén tres tallos firmes como si fuera cabello —le dijo—. Cruza el tallo de afuera sobre el del medio y mete una cabeza fresca debajo de cada vuelta. Los tallos flojos dejan caer ajos en los zapatos del cliente. Mantén los pulgares firmes.",
+        "Javier volvió a intentar despacio. Sus manos todavía se sentían torpes, pero la quinta cabeza blanca quedó bien trabada sin tambalearse. Después de una hora, colgó una trenza corta de doce cabezas de un clavo oxidado en la viga del cobertizo. Se inclinaba un poco a la izquierda, como una sonrisa chueca, y olía bastante fuerte para despejar un resfriado.",
+      ],
+      [
+        "Esa noche después de la práctica de futbol, Diego pasó frente al porche delantero donde Javier estaba sentado con una cubeta fresca de tallos secos. —¿Ahora haciendo collares de ajo? —bromeó Diego desde la banqueta. Javier le lanzó una cabeza suelta y señaló la mesa de madera. —Te apuesto una horchata grande a que hago una trenza derecha de veinte cabezas antes del sábado por la mañana.",
+        "Diego se apoyó en el barandal del porche y sonrió. —Trato hecho. Cada cabeza se queda firme cuando la sacudo de arriba, o me debes dos. El jueves y el viernes por la mañana, Javier llegó al cobertizo media hora antes de que el calor cayera sobre el valle. Primero clasificó las cabezas por tamaño. Puso cabezas gordas en la base y unas pequeñas y parejas cerca de la punta.",
+        "Para el mediodía del viernes le dolían los pulgares, pero sus dedos se movían más rápido con cada nueva cuerda. Lupe revisó su novena trenza, le dio un jalón fuerte al lazo de mecate en la punta y asintió una vez. Ni una sola cabeza seca se movió de su línea. Hasta el nudo polvoso de mecate rojo en la punta quedó justo en el centro.",
+      ],
+      [
+        "Temprano el sábado por la mañana, los compradores se reunieron alrededor del puesto de madera de Lupe bajo los árboles con sombra. Largas hileras de ajo morado y blanco se mecieron suavemente en la brisa tibia sobre canastas de elote dulce y chiles rojos. Diego apareció a las nueve en punto con las manos en los bolsillos. Señaló directo la trenza más pareja de veinte cabezas de Javier en el gancho del centro.",
+        "Diego levantó la cuerda pesada y le dio al lazo de mecate tres sacudidas fuertes sobre el mostrador. Cada cabeza siguió trabada con firmeza contra la trenza. Diego soltó un silbido bajo y sacó cinco billetes arrugados de un dólar de su pantalón de mezclilla. —Está bien, maestro agricultor —dijo—. Acompáñame al puesto de bebidas antes de que la fila se haga larga.",
+        "Javier caminó de vuelta a la sombra cargando dos vasos altos de horchata fría cubiertas con canela molida. Le entregó uno a Lupe en su caja y se tomó el otro junto a una pila de costales vacíos de ajo. En la práctica de la tarde, Diego no mencionó ni una vez la salsa de pasta, aunque sí le preguntó a Javier cómo amarrar el nudo de mecate.",
+      ],
+    ],
+    zh: [
+      [
+        "七月里，凡是沿着101号公路往南朝吉尔罗伊开车的人，还没看见小镇，老远就先闻到了田野的味道。干燥的夏热烤着褐色的谷地泥土，工人们天刚亮就下地干活，赶在正午太阳飙到一百度前把白大蒜从土里拔出来。十六岁的哈维尔·莫拉莱斯整个暑假早上都在路边露佩阿姨的包装棚里清扫满是灰尘的地面。",
+        "哈维尔喜欢足球、冰汽水和干净球衣，最讨厌下午练球时一身大蒜味。不管他用柠檬肥皂把手心搓得多用力，那股冲鼻的气味还是死死粘在手指和球鞋上。每次哈维尔传球，队友迭戈就打趣说仿佛尝到了意面酱。哈维尔发过誓，只要露佩阿姨扭伤的脚踝一好，他马上就辞工不干。",
+        "星期三下午，一家路边餐厅订了三十串编好的大蒜辫，准备挂在餐厅天花板上。露佩坐在一只高木箱上，把肿胀的脚架在一袋红洋葱上。她剪蒜梗剪得飞快，可站在桌边快速编粗蒜辫需要一双有力气的手。她直直望向哈维尔，举起了三头晒干的大蒜。",
+      ],
+      [
+        "“真遗憾你的队友老拿你打趣，”露佩慢条斯理地说，“面包师和厨师出双倍价钱买编得工整的蒜辫，星期六集市前我可正缺人手。”哈维尔皱起眉头，拿起三根干蒜梗。他试着把蒜梗交叉编在一起，两头白蒜一下子滑脱出来，咕噜滚到了扫净的泥地上。他编出的第一条蒜辫活像一把乱糟糟的旧扫帚。",
+        "露佩笑起来，往他脚边放了一只沉重的粗麻袋好压住蒜梗。“像编头发一样把三股梗攥紧，”她教他，“把外侧的梗压过中间那一股，每绕一圈就在下面掖进一颗新蒜头。梗松了，蒜头就会掉到客人鞋面上。大拇指得用稳劲。”",
+        "哈维尔放慢速度又试了一次。他的双手依然有点笨拙，不过第五颗白蒜稳稳卡进了位子，一点也不晃动。忙活了一个小时后，他把一条十二头蒜的小蒜辫挂在棚屋横梁的生锈铁钉上。辫子有点向左歪，像张歪嘴笑脸，可那股冲味足能把鼻塞通开。",
+      ],
+      [
+        "那天晚上踢完足球，迭戈路过前门廊，看见哈维尔正守着一桶新晒的干蒜梗坐着。“现在改行做大蒜项链啦？”迭戈站在人行道上打趣道。哈维尔朝他扔过去一颗散蒜，指指木桌。“敢不敢打赌一杯大杯米浆饮品？星期六早上前我能编出一条笔直的二十头蒜辫。”",
+        "迭戈靠在门廊栏杆上咧嘴一笑。“一言为定。我拎着顶头摇晃时每颗蒜都纹丝不动才算，不然你欠我两杯。”星期四和星期五早上，赶在热浪笼罩山谷前半小时，哈维尔就到了棚屋。他先按大小分拣蒜头，把饱满的大蒜放在底座，小巧整齐的排在顶端。",
+        "到了星期五中午，他的大拇指又酸又胀，可手指越编越快。露佩检查了他编的第九条蒜辫，伸手用力拽了拽顶端的麻绳扣，点了一下头。没有一颗干蒜歪出队列，就连最顶上那只沾灰的红麻绳结也正好落在正中间。",
+      ],
+      [
+        "星期六一大早，树荫下露佩的木摊位周围就挤满了顾客。长长的紫皮和白皮大蒜串在暖风里轻轻摇晃，下面摆着一篮篮甜玉米和红辣椒。九点整，迭戈双手插兜准时出现，伸手直指正中挂钩上哈维尔编得最工整的那条二十头蒜辫。",
+        "迭戈拎起沉甸甸的蒜辫，在台面上方抓着绳扣用力抖了三下。每一颗大蒜都牢牢锁在辫子里纹丝不动。迭戈低声吹了个口哨，从牛仔裤兜里掏出五张皱巴巴的一美元纸币。“行啊，农夫大师，”他说，“趁排队人还没多，陪我去买饮料吧。”",
+        "哈维尔拎着两大杯撒满肉桂粉的冰凉米浆饮品走回树荫下。他递给木箱上的露佩一杯，自己靠在一摞空蒜袋旁喝着另一杯。下午训练时，迭戈一次也没再提意面酱，倒是在一旁虚心请教哈维尔那个麻绳结是怎么打的。",
+      ],
+    ],
+  },
+  "welding-at-yard-three": {
+    titles: { es: "Soldando en el Astillero Tres", zh: "三号船厂的焊花" },
+    places: { es: "Richmond, 1943", zh: "1943年的里士满" },
+    es: [
+      [
+        "Todas las mañanas de noviembre de 1943, Ruth Álvarez tomaba el tranvía lleno del ferry desde Oakland hasta el Astillero Tres de Kaiser en Richmond. Seis meses antes, cosía pesados abrigos de lana para invierno en un taller tranquilo de ropa en el centro. Ahora llevaba el cabello café metido bajo una gorra de cuero, y los cascos de acero de los barcos se alzaban como acantilados grises en las marismas ventosas de la bahía de San Francisco.",
+        "En el Astillero Tres, tres turnos trabajaban día y noche convirtiendo placas planas de acero en enormes barcos de tropa. Las grúas mecían paredes de veinte toneladas sobre los diques secos mientras sonaban campanas sobre el agua. Ruth entrenó dos semanas en la cabina de soldadura. Entrecerraba los ojos tras el vidrio verde oscuro de la careta hasta que le lloraron los ojos y sus mangas de cuero olieron para siempre a hierro caliente.",
+        "Su jefa de cuadrilla, una mujer alta de Texas llamada Grace, revisaba cada soldadura con una punta fría de acero. En el segundo día de Ruth en el casco del barco, una hilera de burbujas arruinó su costura. —Apresuraste la esquina como si estuvieras haciendo bastillas en lana —dijo Grace detrás de su careta—. El acero no espera a nadie, Ruth. Mantén un charco fundido firme y cuenta despacio.",
+      ],
+      [
+        "Ruth arregló la costura dispareja con un disco esmeril ruidoso que lanzó chispas anaranjadas sobre sus botas pesadas. Pensó en abrigos de lana y en hilo limpio. Durante diez minutos quiso renunciar y tomar el ferry directo a casa. Luego una ráfaga fría desde el Golden Gate sacudió el andamio alto. Recordó a su hermano menor destinado en un barco en el Pacífico.",
+        "Bajó su careta oscura, encendió un arco nuevo y contó tiempos lentos en su cabeza. Uno, dos, tres. El charco azul brillante siguió su electrodo en una onda plateada pareja sobre la placa. Cuando quitó la escoria áspera con su martillo picador, Grace pasó un pulgar con guante sobre el metal y asintió. —Eso sí aguanta agua salada —dijo Grace.",
+        "Para diciembre, Ruth subía escaleras altas sin mirar abajo hacia la bahía fría. El viernes por la tarde, cuatro días antes de la botadura de un gran barco, el inspector Hal le asignó revisar las últimas placas de esquina dentro de un compartimiento angosto de proa. El cuarto de hierro apenas era ancho para dos trabajadores agachados. El aire adentro olía fuerte a pintura base y ozono.",
+      ],
+      [
+        "Ruth alumbró con su linterna de bolsillo las costuras de esquina que dejó el turno de la noche. La mayoría de las soldaduras se veían sólidas y lisas bajo la pintura gris. Sin embargo, cerca del tubo del piso, una sombra oscura llamó su atención detrás de un soporte metálico grueso. Limpió el polvo gris con su guante y miró más de cerca. Una grieta muy fina corría cuatro pulgadas derecha por la costura inferior.",
+        "Alguien del turno nocturno pintó base justo encima de una soldadura fría que nunca fundió profundo en la placa. Sobre el dique, sonó la campana de la tarde para despejar los compartimientos inferiores antes de las pruebas de presión. A Ruth se le acalambraron las rodillas en la caja de hierro. Tenía tiempo para subir rápido y culpar al turno nocturno, o quedarse en la oscuridad estrecha y limpiarlo.",
+        "Se arrastró hacia afuera solo lo bastante para gritarle a Grace y al inspector Hal. Hal se metió por la escotilla redonda con su lámpara, golpeó suave dos veces el soporte metálico con su martillo y silbó bajo. —En el mar, esa costura de cuatro pulgadas se abre de par en par con agua brava —les dijo Hal—. Buena vista, Álvarez. Pule eso y haz dos pasadas limpias.",
+      ],
+      [
+        "Ruth volvió a meterse adentro con la esmeriladora pesada mientras Grace sostenía una lámpara brillante cerca del soporte metálico. Chispas anaranjadas rebotaron en las paredes estrechas de acero como luciérnagas atrapadas. Una vez que el metal agrietado desapareció, Ruth dio dos pasadas lentas y calientes muy dentro de la esquina. Pronto el hierro brilló rojo cereza y se enfrió completamente liso.",
+        "Hal firmó la marca de inspección con gis justo al lado del soporte metálico y ayudó a Ruth a subir su caja de herramientas por la escotilla. Afuera, niebla gris de la bahía colgaba baja sobre las grúas altas y las bocinas de los barcos resonaban hacia el condado de Marin. Ruth se limpió el hollín negro de la frente con el dorso del antebrazo y se sentó sobre una pila pesada de madera.",
+        "Grace le entregó una taza de hojalata con café negro caliente de un termo abollado. Abajo en el dique seco, los pintores retocaron las placas grises de la proa una última vez antes de la botadura del lunes. Ruth sorbió el café amargo y miró sus guantes de cuero quemados. —Qué chistoso —le dijo a Grace—. Todavía coso más derecho que cualquier hombre en este dique.",
+      ],
+    ],
+    zh: [
+      [
+        "1943年11月的每个早晨，露丝·阿尔瓦雷斯都会从奥克兰搭乘拥挤的渡轮有轨电车，前往里士满的凯泽三号船厂。六个月前，她还在市中心一家安静的服装店里缝制厚重的羊毛冬大衣。如今，她的棕发塞在皮帽里，灰色的钢铁船体沿着旧金山湾多风的泥滩如峭壁般耸立起来。",
+        "三号船厂里，三个班次日夜轮转，把一块块平钢板变成巨大的运兵船。起重机吊着二十吨重的船壁在干船坞上空摆动，水面上钟声铛铛作响。露丝在电焊隔间里培训了两个星期。她隔着护目面罩的深绿玻璃眯着眼看焊花，直到眼泪直流，皮袖子上永远沾满烫铁的味道。",
+        "她的班长是来自得克萨斯的格蕾丝，个子高高的，每次都要用冷钢尖锤检验每条焊缝。露丝上船体干活的第二天，一串气泡毁了她的焊缝。“你急着赶过拐角，当是给羊毛衣缝边呢？”格蕾丝在面罩后面说道，“钢铁可不等人，露丝。把熔池稳住，心里慢慢数拍子。”",
+      ],
+      [
+        "露丝用吵闹的砂轮机磨掉不平整的焊缝，橙色火花四溅，落在她厚重的靴子上。她想起柔软的羊毛大衣和干净的线头，有十分钟真想辞工，坐渡轮直接回家。就在这时，一股从金门海峡吹来的冷风把高高的脚手架吹得直晃。她想起了驻扎在太平洋一艘军舰上的弟弟。",
+        "她放下深色面罩，重新起弧，在心里慢慢数着拍子。一、二、三。亮蓝色的熔池顺着焊条，在钢板上留下一道均匀的银色波纹。等她用敲渣锤敲掉粗糙的焊渣，格蕾丝戴着手套的大拇指从金属上摸过，点了点头。“这下挡得住海水了。”格蕾丝说。",
+        "到了十二月，露丝爬起高梯已经敢不往下看冰冷的海湾了。星期五下午，离盛大的新船下水仪式还有四天，检验员哈尔派她去狭窄的船首舱室检查最后几块角钢板。这间铁屋窄得刚够两个工人蹲着干活，空气里弥漫着刺鼻的底漆味和臭氧味。",
+      ],
+      [
+        "露丝用手电筒照着夜班留下的角落焊缝。灰漆下面，大多数焊缝看起来都很结实平整。不过，靠近底板管道的一根厚钢支架后面，一道暗影引起了她的注意。她用手套抹去灰尘凑近细看：一道细如发丝的裂纹沿着下边焊缝笔直延伸了四英寸。",
+        "夜班里有谁直接把底漆涂在了根本没熔透钢板的冷焊上。船坞上方响起了下午的铃声，通知在水压测试前清空下层舱室。露丝蹲在铁盒子里，膝盖阵阵发酸。她完全来得及快步爬上去把责任推给夜班，也可以留在这窄小的暗处把它彻底烧焊干净。",
+        "她往外爬了一点，刚好能喊到格蕾丝和检验员哈尔。哈尔提着灯钻进圆舱口，用小锤在支架上轻敲了两下，吹了声低沉的口哨。“到了海上遇上大风浪，这条四英寸的焊缝会整条裂开。”哈尔对她们说，“眼力不错，阿尔瓦雷斯。磨掉重焊，来两道干净的焊缝。”",
+      ],
+      [
+        "露丝拎着沉重的砂轮机重新钻进去，格蕾丝在支架旁举着亮灯照明。橙色的火花在狭窄的钢壁间弹来弹去，像一群被困住的萤火虫。磨掉开裂的金属后，露丝往角落深处慢慢走了两道滚烫的焊缝。很快，铁块烧得樱桃红，冷却后变得无比平滑。",
+        "哈尔在支架旁边用粉笔签下检验记号，帮露丝把工具箱拉出舱口。外面，灰色的海湾雾气低低罩着高大的起重机，船笛声向马林县方向回荡。露丝用小臂背面擦掉额头上的黑灰，坐到一堆厚木头上。",
+        "格蕾丝从磕瘪的保温瓶里倒出一铁皮杯滚烫的黑咖啡递给她。下面的干船坞里，油漆工们正赶在星期一下水前最后一次给灰色船首补漆。露丝抿了口苦咖啡，低头看着自己烤焦的皮手套。“说来好笑，”她对格蕾丝说，“我缝起线来，还是比这船坞上任何男人都笔直。”",
+      ],
+    ],
+  },
+  "the-bulb-that-never-went-out": {
+    titles: { es: "El foco que nunca se apagó", zh: "永不熄灭的灯泡" },
+    places: { es: "Livermore, 1976", zh: "1976年的利弗莫尔" },
+    es: [
+      [
+        "En mayo de 1976, la Estación Seis de Bomberos de Livermore estaba lista para mudarse a un edificio nuevo y flamante de concreto al otro lado del pueblo. Camiones, mangueras, boquillas de latón y camas se subieron a las camionetas de mudanza sin problemas. Solo un objeto cerca del techo alto le daba noches sin dormir al capitán Roy. Era un foco polvoso y soplado a mano que ardía casi sin parar desde 1901.",
+        "En aquel entonces, el dueño de una compañía local de agua y energía donó el foco grueso de filamento de carbono para que los bomberos vieran bien sus carros en la oscuridad. Durante setenta y cinco años, las cuadrillas movieron el foco de la caseta de mangueras al palacio municipal y por fin a la Estación Seis. Venían reporteros desde San Francisco a fotografiar su brillo ámbar suave. Nadie quería ser el bombero que lo rompiera.",
+        "Pete, novato de veintidós años, estaba bajo la escalera aguantando la respiración mientras Don, electricista de la ciudad, subía con guantes de hule. Desenroscar la vieja base de latón arriesgaba quebrar el cuello de vidrio frágil o soltar el filamento delicado. —No lo gires —advirtió Roy desde el piso—. Corta el cable y mueve todo el portalámparas de latón.",
+      ],
+      [
+        "Don se inclinó con cuidado con unas pinzas de corte pesadas. Por primera vez en décadas, el brillo anaranjado cálido parpadeó y se apagó. La Estación Seis quedó extrañamente tenue bajo la luz fresca de la mañana. Nadie aplaudió ni habló hasta que Don bajó y puso con suavidad el foco tibio dentro de una caja de madera hecha a la medida y forrada con espuma verde gruesa.",
+        "El capitán Roy entregó la caja de madera abierta a Pete en la cabina delantera del Carro Cuatro. Afuera, dos patrullas de policía esperaban con luces azules girando en silencio junto a la banqueta. —Sin sirenas, sin golpes y quédense debajo de diez millas por hora —le dijo Roy al chofer—. Cada bache de Livermore hoy nos pertenece.",
+        "Una pequeña multitud de escolares y jubilados se formó en la avenida East para ver el desfile de camiones de bomberos más lento en la historia del condado de Alameda. El Carro Cuatro avanzó despacio frente a ferreterías y árboles de nogal. Pete sostuvo la caja de madera sin apoyarla en sus rodillas para que los muelles del camión absorbieran cada rebote. El sudor le corrió por el cuello aun con la ventana de la cabina bien abierta.",
+      ],
+      [
+        "Después de veinte largos minutos, el Carro Cuatro retrocedió con cuidado hacia la entrada alta y abierta de la nueva estación de bomberos en la avenida East. Adentro, las cámaras destellaron y dos docenas de vecinos esperaban detrás de una cuerda amarilla junto al nuevo gancho del techo. Don aguardaba encima de una escalera de aluminio nueva con una caja de energía limpia y cinta negra eléctrica en su cinturón.",
+        "Pete bajó del estribo como un hombre cargando huevos frescos sobre hielo. Subió hasta la mitad de la escalera y le pasó la caja de espuma verde arriba a Don. Un golpe contra el riel de acero significaba convertir setenta y cinco años de historia brillante en polvo gris en el piso. Ambos hombres se quedaron inmóviles mientras Don levantaba el cable de tela.",
+        "Don peló las puntas deshilachadas de tela, las empalmó con suavidad en una línea dedicada de respaldo y apretó la abrazadera de latón. Todos en el garaje miraron hacia arriba la punta de vidrio que colgaba muy alto sobre los camiones rojos. Don accionó el interruptor de pared con un pulgar. Durante dos segundos terribles, el cuarto tenue siguió completamente oscuro.",
+      ],
+      [
+        "Entonces el grueso lazo de carbono dentro del vidrio transparente se calentó a un rojo cereza opaco, brilló anaranjado y se asentó en su brillo ámbar conocido. Veintidós minutos de oscuridad terminaron ahí mismo. Los vecinos aplaudieron, las cámaras hicieron clic y el capitán Roy palmeó tan fuerte a Pete en el hombro que el pesado casco casi se le deslizó sobre las cejas.",
+        "El cocinero de la estación sacó rodando una olla grande de café negro y platos de papel apilados con roles tibios de canela. Pete se quedó cerca de la escalera un minuto completo y miró fijo hacia arriba el pequeño lazo de carbono brillante. No era más brillante que una vela pequeña, pero duró más que los caballos, los carros y tres estaciones viejas.",
+        "Esa noche, cuando apagaron las luces brillantes de arriba del garaje a las diez en punto, el foco de 1901 siguió brillando con firmeza sobre los carros rojos de bomberos. Pete pasó junto a la cabina en su primera guardia nocturna, revisó el brillo cálido allá arriba y sonrió para sí mismo. Por lo menos no se le cayó en la avenida East.",
+      ],
+    ],
+    zh: [
+      [
+        "1976年5月，利弗莫尔第六消防站准备搬进镇子另一头一栋崭新的混凝土大楼。消防车、水带、黄铜水枪喷头和床铺都顺顺利利装上了搬家卡车。高高的天花板附近只有一样物件让罗伊队长几夜睡不好觉——那是一只沾满灰尘的手工吹制灯泡，自1901年以来几乎一天未停地亮到了今天。",
+        "当年，当地一家水电公司的老板捐出这只粗碳丝灯泡，好让消防员在黑夜里看清救火车。七十五年来，消防员们把灯泡从水带棚搬到市政厅，最后又搬进六号站。旧金山来的记者专门拍过它柔和的琥珀色光芒，谁也不想成为那个把灯泡摔碎的消防员。",
+        "二十二岁的新兵皮特站在梯子下面屏住呼吸，市政电工唐戴着橡胶手套爬了上去。要是硬拧下老旧的黄铜灯头，很可能会掰断脆玻璃颈，或者把娇嫩的灯丝震松。“别拧它，”罗伊队长在地上提醒，“直接把电线剪断，连整个黄铜灯座一起搬。”",
+      ],
+      [
+        "唐拿着沉重的断线钳小心探过身去。几十年来头一回，那抹暖橙色的光闪烁了一下熄灭了。清晨凉爽的微光里，六号消防站变得出奇地昏暗。大家既没欢呼也没说话，一直等到唐爬下梯子，轻轻把还温热的灯泡放进一个垫着厚绿泡棉的定做木盒里。",
+        "罗伊队长把敞口木盒交到四号消防车前驾驶室的皮特手里。门外路边，两辆警车闪着蓝色警灯静静等着。“不拉警笛、不颠簸，时速别超过十英里。”罗伊叮嘱司机，“今天利弗莫尔的每一个路面坑洼都归咱们管。”",
+        "一群小学生和退休老人站到东大街两旁，观看阿拉米达县历史上最慢的一场消防车游行。四号车缓缓驶过五金店和核桃树。皮特把木盒端离膝盖，让消防车的钢板弹簧吃下每一次颠簸。哪怕驾驶室窗户敞得大大的，汗水还是顺着他的衣领淌了下来。",
+      ],
+      [
+        "走了漫长的二十分钟后，四号车小心翼翼地倒进了东大街新消防站高大的敞开式车库。屋里照相机闪光灯闪烁，二十来位邻居站在黄色警戒线后面，守在新的天花板挂钩底下。唐已经爬上一把新铝梯等着了，腰带上别着干净的电源盒和黑电工胶带。",
+        "皮特走下车踏板，动作轻得像捧着冰面上的鲜鸡蛋。他爬到梯子半腰，把绿泡棉盒子向上递给唐。只要碰一下钢梯扶手，七十五年长明的传奇就会变成地上一摊灰尘。唐拎起布包电线时，两个人都屏住气一动不动。",
+        "唐剥开磨损发毛的布包线头，稳稳接上一条专用备用线路，拧紧了黄铜卡箍。车库里所有人都仰头望着高高悬在红色消防车上方的玻璃泡尖。唐用大拇指拨下了墙上的断路开关。揪心的两秒钟过去了，昏暗的房间里依然漆黑一片。",
+      ],
+      [
+        "就在这时，透明玻璃里面那圈粗碳丝先是泛起暗淡的樱桃红，接着越来越亮变成橙色，最后稳定在人们熟悉的琥珀色光芒里。二十二分钟的黑暗就此结束。邻居们鼓起掌，相机咔嚓响成一片，罗伊队长狠狠拍了一把皮特的肩膀，把皮特的厚重头盔拍得差点滑到眉毛上。",
+        "消防站厨师推出一大桶黑咖啡和几摞装着热肉桂卷的纸盘。皮特在梯子旁站了整整一分钟，仰头望着那圈小小发亮的碳丝。它并不比一根小蜡烛亮多少，却熬过了马匹、马拉车和三座老消防站。",
+        "那天晚上十点整，车库顶上明亮的大灯啪地关掉了，那只1901年的老灯泡依然稳稳亮在红色消防车上方。皮特第一次夜班巡逻走过驾驶室旁，抬头望了望头顶暖洋洋的微光，自己咧嘴笑了起来。好歹他没把灯泡摔在东大街上。",
+      ],
+    ],
+  },
 };

@@ -15,7 +15,10 @@ test('each story has four substantial pages and word help throughout', async () 
   assert.deepEqual(stories.map(({ id }) => id), [
     'the-first-coat', 'saturday-by-the-bay', 'under-the-arches', 'a-table-for-four', 'wings-over-the-marsh',
     'two-friends-and-a-garage', 'the-great-hangars', 'the-house-with-secret-doors',
+    'the-tiny-train-depot', 'the-last-apricot-tree', 'kites-above-the-ridge', 'the-steam-train-in-the-park',
+    'the-silent-movie-piano', 'pedal-boat-on-lake-merritt', 'music-from-the-tower', 'queen-of-the-pinball-arcade',
     'the-night-the-city-shook', 'building-the-golden-gate', 'poems-on-the-wall', 'morning-at-the-ferry-building', 'under-the-bay',
+    'the-cannery-whistle', 'the-july-harvest', 'welding-at-yard-three', 'the-bulb-that-never-went-out',
   ]);
   for (const story of stories) {
     assert.ok(story.pages?.length >= 4, `Missing reading pages for ${story.title}`);
@@ -39,8 +42,8 @@ test('each story has four substantial pages and word help throughout', async () 
 test('stories are labelled by level and intermediate pages are longer', async () => {
   const { stories } = await storiesModule();
   assert.deepEqual(stories.map(({ level }) => level), [
-    ...Array(8).fill('beginner'),
-    ...Array(5).fill('intermediate'),
+    ...Array(16).fill('beginner'),
+    ...Array(9).fill('intermediate'),
   ]);
   for (const story of stories.filter(({ level }) => level === 'intermediate')) {
     for (const page of story.pages) {
@@ -94,6 +97,15 @@ test('word lookups retain apostrophes, distinguish senses and explain phrases', 
   assert.equal(find(ikea, 'Mugs of coffee.', 'coffee').chinese, '咖啡');
   assert.equal(find(baylands, 'Brown feathers.', 'Brown').chinese, '棕色的');
   assert.equal(find(baylands, 'A black-necked stilt.', 'stilt').chinese, '黑颈长脚鹬');
+  const apricots = stories.find(({ id }) => id === 'the-last-apricot-tree');
+  const lakeMerritt = stories.find(({ id }) => id === 'pedal-boat-on-lake-merritt');
+  const lightbulb = stories.find(({ id }) => id === 'the-bulb-that-never-went-out');
+  assert.equal(find(apricots, 'Fresh apricots.', 'apricots').spanish, 'chabacanos');
+  assert.equal(find(apricots, 'Fresh apricots.', 'apricots').chinese, '杏子');
+  assert.equal(find(lakeMerritt, 'Beef empanadas.', 'empanadas').spanish, 'empanadas');
+  assert.equal(find(lakeMerritt, 'Beef empanadas.', 'empanadas').chinese, '馅饼');
+  assert.equal(find(lightbulb, 'The carbon-filament bulb.', 'carbon-filament').spanish, 'filamento de carbono');
+  assert.equal(find(lightbulb, 'The carbon-filament bulb.', 'carbon-filament').chinese, '碳丝');
 });
 
 test('all word pronunciations and story narrations have bundled audio cues', async () => {

@@ -1,6 +1,6 @@
 # Storybook
 
-Storybook is a reading app for people learning English. It works well on a tablet and has thirteen stories about Bay Area history and everyday life. Eight stories are for beginners. Five are for intermediate readers.
+Storybook is a reading app for people learning English. It works well on a tablet and has twenty-five stories about Bay Area history and everyday life. Sixteen stories are for beginners. Nine are for intermediate readers.
 
 Each story has four pages. You can filter the library by reading level: Beginner, Intermediate, or All stories. Tap a page illustration to enlarge it. Tap an English word to see its Mexican Spanish and Simplified Chinese meanings, an English pronunciation guide, and audio in all three languages. Storybook remembers your level, your language, and where you left off.
 
@@ -14,6 +14,14 @@ Each story has four pages. You can filter the library by reading level: Beginner
 - Two Friends and a Garage (Palo Alto)
 - The Great Hangars (Mountain View)
 - The House With Secret Doors (San Jose)
+- The Tiny Train Depot (Santa Clara)
+- The Last Apricot Tree (Cupertino)
+- Kites Above the Ridge (Milpitas)
+- The Steam Train in the Park (Los Gatos)
+- The Silent Movie Piano (Fremont)
+- Pedal Boat on Lake Merritt (Oakland)
+- Music From the Tower (Berkeley)
+- Queen of the Pinball Arcade (Alameda)
 
 ### Intermediate
 
@@ -22,6 +30,10 @@ Each story has four pages. You can filter the library by reading level: Beginner
 - Poems on the Wall (Angel Island)
 - Morning at the Ferry Building (Embarcadero, San Francisco)
 - Under the Bay (Transbay Tube)
+- The Cannery Whistle (Sunnyvale, 1962)
+- The July Harvest (Gilroy)
+- Welding at Yard Three (Richmond, 1943)
+- The Bulb That Never Went Out (Livermore, 1976)
 
 ## Screenshots
 
