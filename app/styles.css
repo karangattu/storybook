@@ -95,27 +95,8 @@ body.is-reading .site-header { display: none; }
 .button-primary:hover { background: #1c3e2f; }
 .icon-button { min-width: 2.75rem; padding: .65rem; }
 
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-top: 2rem;
-  min-height: 25.25rem;
-  border: 1px solid #dddccb;
-  border-radius: 1.15rem;
-  background: #f2efdf;
-}
-
-.hero-art { position: absolute; inset: 0 0 0 31%; z-index: -1; }
-.hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 53%; }
-.hero-art::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #f2efdf 0%, #f2efdf 2%, #f2efdfec 10%, #f2efdf75 26%, transparent 49%);
-}
-
-.hero-copy { padding: 2.65rem 3.1rem 2.75rem; max-width: 39rem; }
+.continue-reading { margin-top: 1.75rem; }
+.continue-reading .button { min-height: 3.05rem; padding-inline: 1.15rem; }
 .eyebrow {
   display: flex;
   align-items: center;
@@ -129,11 +110,6 @@ body.is-reading .site-header { display: none; }
 }
 
 .eyebrow svg { width: 1rem; height: 1rem; }
-.hero h1 { margin-top: 1rem; font-size: clamp(3.2rem, 5.8vw, 4.65rem); line-height: .99; letter-spacing: -.054em; }
-.hero h1 em { color: #4a6f58; font-weight: 500; }
-.intro { max-width: 23.8rem; margin: 1.18rem 0 1.4rem; color: #3d5147; font-size: 1.06rem; line-height: 1.55; }
-.hero .button { min-height: 3.05rem; padding-inline: 1.15rem; }
-
 .shelf { padding-block: 2.35rem 3.5rem; }
 .section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.4rem; margin-bottom: 1.1rem; }
 .section-head h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.14; letter-spacing: -.032em; }
@@ -384,9 +360,6 @@ dialog p { margin-block: .75rem 1.2rem; line-height: 1.55; }
 
 @media (max-width: 950px) {
   .wrap { width: calc(100% - 3rem); }
-  .hero { min-height: 23rem; }
-  .hero-copy { padding: 2.2rem 2.2rem 2.35rem; }
-  .intro { max-width: 21rem; }
   .story-grid { gap: .85rem; }
   .card-copy { padding: .85rem; }
   .reading-layout { gap: .9rem; }
@@ -428,13 +401,7 @@ dialog p { margin-block: .75rem 1.2rem; line-height: 1.55; }
   .header-inner { min-height: 4rem; }
   .brand { font-size: 1.25rem; gap: .5rem; }
   .brand img { width: 36px; height: 36px; }
-  .hero { display: flex; flex-direction: column; min-height: auto; margin-top: 1rem; }
-  .hero-art { position: relative; inset: auto; order: 1; height: clamp(8rem, 32vw, 13rem); margin-top: -.35rem; }
-  .hero-art img { object-position: 50% 49%; }
-  .hero-art::after { background: linear-gradient(#f2efdf, #f2efdf33 43%, transparent 70%); }
-  .hero-copy { padding: 1.55rem 1.35rem 1.15rem; }
-  .hero h1 { font-size: clamp(2.75rem, 11vw, 3.8rem); margin-top: .7rem; }
-  .intro { font-size: 1rem; margin: .85rem 0 1rem; }
+  .continue-reading { margin-top: 1rem; }
   .shelf { padding-block: 1.6rem 2.2rem; }
   .story-grid { grid-template-columns: minmax(0, 1fr); }
   .story-card { display: grid; grid-template-columns: minmax(7rem, .82fr) minmax(0, 1fr); }

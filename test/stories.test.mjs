@@ -149,9 +149,9 @@ test('every reading page has a distinct illustration and localized alt text', as
   }
 });
 
-test('the hero and every story cover have valid WebP artwork', async () => {
+test('every story cover has valid WebP artwork', async () => {
   const { stories } = await storiesModule();
-  for (const slug of ['hero', ...stories.map(({ cover }) => cover)]) {
+  for (const slug of stories.map(({ cover }) => cover)) {
     const file = new URL(`../app/media/${slug}.webp`, import.meta.url);
     assert.ok((await stat(file)).size > 5000, `Cover artwork too small: ${slug}.webp`);
     const bytes = await readFile(file);

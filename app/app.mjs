@@ -729,7 +729,7 @@ function renderRoute(focus) {
     const last = storyRoute(preference('last-story'));
     startReading.href = storyHref(last.story ?? stories[0], last.page);
     startReading.lastElementChild.textContent = last.story ? 'Continue reading' : 'Start reading';
-    destination = byId(name === 'stories' ? 'shelf-title' : 'library-title');
+    destination = byId('shelf-title');
     document.title = 'Storybook';
   }
   if (focus) destination.focus({ preventScroll: true });

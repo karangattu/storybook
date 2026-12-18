@@ -16,7 +16,6 @@ const assets = [
   'fonts/dm-sans.woff2',
   'fonts/fraunces.woff2',
   'fonts/fraunces-italic.woff2',
-  'media/hero.webp',
   'media/stucco.webp',
   'media/east-palo-alto.webp',
   'media/stanford.webp',
