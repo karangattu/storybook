@@ -1,0 +1,75 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: 'platforms;android-36 build-tools;36.1.0'
+      - uses: gradle/actions/setup-gradle@v6.4.1
+      - name: Build and lint
+        working-directory: android
+        run: ./gradlew --no-daemon :app:lintRelease :app:assembleDebug
+      - name: Check the signed APK and package the release files
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          tools="$ANDROID_HOME/build-tools/36.1.0"
+          node scripts/check-apk.mjs "$apk"
+          "$tools/apksigner" verify --verbose "$apk"
+          permissions=$("$tools/aapt2" dump permissions "$apk")
+          if [[ "$permissions" == *android.permission.INTERNET* ]]; then
+            echo "The offline reader must have no internet permission." >&2
+            exit 1
+          fi
+          mkdir -p artifacts
+          cp "$apk" "artifacts/storybook-${version}.apk"
+          (cd artifacts && sha256sum "storybook-${version}.apk" > "storybook-${version}.apk.sha256")
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          tag="$GITHUB_REF_NAME"
+          version="${tag#v}"
+          prev=$(git tag --sort=-v:refname | grep -vx "$tag" | head -n 1 || true)
+          {
+            echo "Storybook v${version} is ready to download."
+            echo
+            if [ -n "$prev" ]; then
+              changes=$(git log --no-merges --invert-grep --grep='^chore(release): bump Android version' --pretty='- %s' "$prev..$tag" || true)
+              if [ -n "$changes" ]; then
+                echo "What's changed since $prev:"
+                echo
+                echo "$changes"
+                echo
+              fi
+            fi
+            echo "[Open Storybook on the web](https://karangattu.github.io/storybook/)"
+            if [ -n "$prev" ]; then
+              echo
+              echo "This test APK uses a different signing certificate from $prev. Android requires the same certificate for an in-place update."
+            fi
+          } > release-notes.md
+          cat release-notes.md
+          gh release create "$tag" --title "Storybook $tag" --notes-file release-notes.md --verify-tag "artifacts/storybook-${version}.apk" "artifacts/storybook-${version}.apk.sha256"
